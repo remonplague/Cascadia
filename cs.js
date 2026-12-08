@@ -79,7 +79,7 @@ var CS_MONDO = {
       p: "Alture, clan e ghiacciai. Ogni primavera i cadetti del Bastione salgono le Cime Bianche: qualcuno torna Legato a un drago, qualcuno non torna. I clan obbediscono all'Imperatore quando fa comodo.",
       motto: "Chi sale, sale da solo." },
     { k: "marenzia", t: "Marenzia", s: "La repubblica dei mercanti", cap: "Marenzia dei Canali", fid: "65123602",
-      p: "Una citt\u00e0 di canali governata da dodici mercanti che si odiano con grande cortesia. Banche, gilde, spie, debiti. \u00c8 l'unico regno che commercia apertamente con l'Oltrevelo: vino d'estate, fascino in fiale, anni in bottiglia.",
+      p: "Una citt\u00e0 di canali governata da dodici mercanti che si odiano con grande cortesia. Banche, gilde, spie, debiti. \u00c8 l'unica provincia che commercia apertamente con il Reame: vino d'estate, fascino in fiale, anni in bottiglia.",
       motto: "Tutto ha un prezzo, anche il Patto." },
     { k: "lisarna", t: "Lisarna", s: "Il regno della nebbia", cap: "Vadolungo", fid: "65123603",
       p: "Paludi, canneti e villaggi su palafitte, l'ultima provincia prima del grigio. Confina con la Stagione Morta e lo sa: qui stanno la Rocca dei Guardiani e i traghettatori, gli unici che attraversano il grigio per mestiere. Povera, testarda, da due anni perde terra.",

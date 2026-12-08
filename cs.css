@@ -279,8 +279,12 @@ html.cs-skin .title, html.cs-skin .title2{background:none!important;border:0!imp
 html.cs-skin .title a, html.cs-skin .title2 a{color:var(--tx)!important}
 html.cs-skin body:not(#board) .skin_tbl{margin:14px 18px!important}
 /* elenco delle discussioni */
-html.cs-skin .big_list>li.cs-topic{display:grid!important;grid-template-columns:44px minmax(0,1fr) auto minmax(170px,220px);gap:14px;align-items:center;padding:12px 16px!important;margin:0 0 8px!important;border:1px solid var(--ln)!important;background:var(--pan)!important;min-height:0!important;height:auto!important}
-html.cs-skin .big_list>li.cs-topic>div{float:none!important;width:auto!important;margin:0!important;padding:0!important;border:0!important;background:none!important;text-align:left!important}
+html.cs-skin .big_list>li.cs-topic{display:flex!important;flex-wrap:nowrap;gap:16px;align-items:center;padding:12px 16px!important;margin:0 0 8px!important;border:1px solid var(--ln)!important;background:var(--pan)!important;min-height:0!important;height:auto!important}
+html.cs-skin .big_list>li.cs-topic>div{float:none!important;width:auto!important;margin:0!important;padding:0!important;border:0!important;background:none!important;text-align:left!important;flex:none}
+html.cs-skin .big_list>li.cs-topic>.aa{width:34px!important}
+html.cs-skin .big_list>li.cs-topic>.bb{flex:1 1 auto;min-width:0}
+html.cs-skin .big_list>li.cs-topic>.xx{font:600 11px/1.4 var(--f-ui)!important;text-transform:uppercase;letter-spacing:.4px}
+html.cs-skin .big_list>li.cs-topic>.zz{width:190px!important}
 html.cs-skin .big_list>li.cs-topic .aa img{filter:grayscale(1);opacity:.6}
 html.cs-skin .big_list>li.cs-topic h3.web{margin:0!important;font:500 20px/1.15 var(--f-cap)!important;text-transform:uppercase;letter-spacing:.02em}
 html.cs-skin .big_list>li.cs-topic h3.web a{color:var(--hd)!important;text-shadow:var(--glow)}
@@ -320,7 +324,7 @@ html.cs-skin .darkbar{background:none!important;border:0!important;padding:14px 
 html.cs-skin body.error .msg{max-width:620px;margin:40px auto!important;text-align:center}
 
 /* ============ 8. IL PIEDE, LE PORTE CHIUSE ============ */
-.cs-foot{position:relative;z-index:2;max-width:var(--w);margin:0 auto;padding:30px 20px 28px;text-align:center;background:var(--bg2);border-top:1px solid var(--ln);box-shadow:0 0 0 1px var(--ln)}
+.cs-foot{box-sizing:border-box;position:relative;z-index:2;max-width:var(--w);margin:0 auto;padding:30px 20px 28px;text-align:center;background:var(--bg2);border-top:1px solid var(--ln);box-shadow:0 0 0 1px var(--ln)}
 .cs-foot q{display:block;font:italic 400 18px/1.45 var(--f-rd);color:var(--hd);quotes:"\201C" "\201D"}
 .cs-foot small{display:block;margin-top:6px;font:600 10px/1 var(--f-ui);letter-spacing:.5px;text-transform:uppercase;color:var(--mu)}
 .cs-cred{margin:18px 0 0;font:500 14px/1 var(--f-cap);letter-spacing:.06em;text-transform:uppercase;color:var(--tx2)}
@@ -524,7 +528,8 @@ html.cs-light .cs-atl-head h2{color:#2b2b2b}
   html.cs-skin .big_list.cs-grid{grid-template-columns:1fr}
   .cs-sc{grid-template-columns:70px minmax(0,1fr)}
   .cs-sc-t{font-size:40px!important}
-  html.cs-skin .big_list>li.cs-topic{grid-template-columns:1fr}
+  html.cs-skin .big_list>li.cs-topic{flex-wrap:wrap!important}
+  html.cs-skin .big_list>li.cs-topic>.zz{width:100%!important;border-left:0!important;padding-left:0!important}
   html.cs-skin li.post td.left, html.cs-skin li.post td.right{display:block;width:auto;border-right:0!important}
   .cs-atl-frame{grid-template-columns:1fr}
   .cs-atl-side{border-right:0;border-bottom:1px solid var(--ln)}
