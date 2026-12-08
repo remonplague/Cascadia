@@ -526,7 +526,7 @@ var CS_ATLANTE = [
       '<div class="cs-p-txt"><h3>Il mondo</h3><div class="cs-scroll"><p>' + esc(M.lede) + "</p><p>" + esc(M.motto) + ' Si gioca con personaggi originali; l\'ambientazione \u00e8 ancora un concept, da decidere insieme.</p></div></div>' +
       '<div class="cs-p-txt"><h3>Aggiornamenti</h3><div class="cs-scroll"><p><b>' + esc(T.t) + ".</b> " + esc(T.p[0]) + "</p><p>" + esc(T.p[1]) + "</p></div></div>" +
       '<aside class="cs-p-corti" style="' + bgv("primavera", 700) + '"><h3>Le Corti</h3><div class="cs-p-sq">' + corti + '</div><small class="cs-p-crown">' + ico("hourglass") + "la Corona \u00e8 incrinata</small></aside>" +
-      '<button type="button" class="cs-guide" data-cs-atl="patto" style="' + bgv("velo", 1400) + '"><span class="cs-guide-w">atlante</span><span class="cs-guide-bar">conosci il mondo prima di giurargli fedelt\u00e0</span></button>' +
+      guideHTML(draftVal("fascia", FASCE)) +
       '<div class="cs-p-cells">' + cell("staff", "bacheca", S.bacheca, "Annunci e presentazioni") + cell("volti", "prestavolti", S.prestavolti, "I volti e le prenotazioni") + "</div>" +
       '<div class="cs-p-alm"><div class="cs-alm-day"><big>' + t.d + "</big><span><b>" + t.m + "</b><small>" + t.s.t + " &middot; anno " + t.y + " d.P.</small></span></div>" +
       '<p class="cs-alm-line">' + esc(t.s.line) + "</p>" +
@@ -536,6 +536,67 @@ var CS_ATLANTE = [
       '<nav class="cs-p-links"><a href="/?f=' + S.approvate + '">approvate</a><a href="/?f=' + S.richieste + '">richieste</a><a href="/?f=' + S.chiacchiere + '">chiacchiere</a><a href="/?f=' + S.alleanze + '">alleanze</a><button type="button" data-cs-atl="decidere">da decidere</button></nav></div>' +
       "</div></section>";
     return h;
+  }
+
+  /* ---------- 5b. bozze: la fascia dell'atlante e le barre (le vede solo l'admin, finche' non scegliamo) ---------- */
+  var FASCE = [["attuale", "attuale"], ["velo", "A \u00b7 il velo"], ["fiume", "B \u00b7 il fiume"], ["libro", "C \u00b7 il libro"]];
+  var BARRE = [["tagliati", "angoli tagliati"], ["scavati", "angoli scavati"], ["onda", "bordo a onda"]];
+  function draftVal(k, list) { var v = store(k); return list.some(function (x) { return x[0] === v; }) ? v : list[0][0]; }
+  var ROM = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
+  function fiumeSVG() {
+    return '<svg viewBox="0 0 660 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>' +
+      '<pattern id="csHatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0v7" class="ht"/></pattern>' +
+      '<linearGradient id="csRv" x1="0" x2="1"><stop offset="0" class="s0"/><stop offset=".5" class="s1"/><stop offset="1" class="s2"/></linearGradient></defs>' +
+      '<path class="band" d="M286 -5C298 40 280 80 294 120S282 170 292 195H372C362 160 378 120 366 80S380 30 370 -5Z"/>' +
+      '<path class="rv0" d="M-10 122C80 100 150 146 240 126S312 104 330 116 420 146 500 124 610 98 670 112"/>' +
+      '<path class="rv" d="M-10 122C80 100 150 146 240 126S312 104 330 116 420 146 500 124 610 98 670 112"/>' +
+      '<path class="rv2" d="M-10 122C80 100 150 146 240 126S312 104 330 116 420 146 500 124 610 98 670 112"/>' +
+      '<path id="csWline" d="M70 98C200 66 460 66 590 98" fill="none"/>' +
+      '<text class="w"><textPath href="#csWline" startOffset="50%" text-anchor="middle">atlante</textPath></text>' +
+      '<g class="cty"><circle cx="330" cy="116" r="4.5"/><circle class="c2" cx="330" cy="116" r="10"/><path d="M324 128v8M330 128v11M336 128v8"/></g>' +
+      '<text class="lab" x="346" y="146">cascadia</text>' +
+      '<text class="lab" x="22" y="26">a nord \u00b7 il ferro</text><text class="lab" x="638" y="26" text-anchor="end">a sud \u00b7 le stagioni</text>' +
+      '<text class="lab dim" x="314" y="146" text-anchor="end">il grigio</text></svg>';
+  }
+  function guideHTML(v) {
+    var cap = "conosci il mondo prima di giurargli fedelt\u00e0";
+    if (v === "velo") return '<button type="button" class="cs-guide cs-gv" data-cs-atl="patto" style="' + bgv("hero", 1400) + '"><span class="cs-gv-rain"></span><span class="cs-gv-w">atlante</span><span class="cs-gv-cap">' + STAR + "<span>" + cap + "</span>" + STAR + "</span></button>";
+    if (v === "fiume") return '<button type="button" class="cs-guide cs-gf" data-cs-atl="patto">' + fiumeSVG() + '<span class="cs-gf-cap">' + cap + "</span></button>";
+    if (v === "libro") {
+      var ind = CS_ATLANTE.slice(0, 5).map(function (c, i) {
+        return '<li><button type="button" data-cs-atl="' + c.id + '"><span>' + esc(c.t.split(",")[0]) + "</span><i></i><b>" + ROM[i] + "</b></button></li>";
+      }).join("");
+      return '<div class="cs-guide cs-gl" style="' + bgv("velo", 1400) + '">' +
+        '<div class="cs-gl-pg l"><span class="cs-gl-w">atlante</span><em>' + cap + '</em><button type="button" class="cs-gl-go" data-cs-atl="patto">apri il libro</button></div>' +
+        '<div class="cs-gl-pg r"><small>indice</small><ol>' + ind + '<li class="more"><button type="button" data-cs-atl="magia"><span>e altri ' + (CS_ATLANTE.length - 5) + " capitoli</span><i></i><b>&rsaquo;</b></button></li></ol></div></div>";
+    }
+    return '<button type="button" class="cs-guide" data-cs-atl="patto" style="' + bgv("velo", 1400) + '"><span class="cs-guide-w">atlante</span><span class="cs-guide-bar">' + cap + "</span></button>";
+  }
+  function setBarre(v) {
+    BARRE.forEach(function (x) { H.classList.remove("cs-bar-" + x[0]); });
+    H.classList.add("cs-bar-" + v);
+  }
+  function buildDrafts() {
+    if (!isAdmin() || $(".cs-bozze")) return;
+    var p = D.createElement("aside");
+    p.className = "cs-bozze" + (store("bozzemin") === "1" ? " is-min" : "");
+    function row(k, list) {
+      var cur = draftVal(k, list);
+      return '<div><small>' + k + "</small>" + list.map(function (x) {
+        return '<button type="button" data-cs-bz="' + k + '" data-v="' + x[0] + '"' + (x[0] === cur ? ' class="on"' : "") + ">" + esc(x[1]) + "</button>";
+      }).join("") + "</div>";
+    }
+    p.innerHTML = '<b data-cs-bzmin="1">bozze</b>' + ($(".cs-guide") ? row("fascia", FASCE) : "") + row("barre", BARRE) + "<em>Le vedi solo tu. Prova, poi dimmi quale tenere.</em>";
+    D.body.appendChild(p);
+    p.addEventListener("click", function (e) {
+      if (e.target.closest("[data-cs-bzmin]")) { p.classList.toggle("is-min"); store("bozzemin", p.classList.contains("is-min") ? "1" : "0"); return; }
+      var b = e.target.closest("[data-cs-bz]"); if (!b) return;
+      var k = b.getAttribute("data-cs-bz"), v = b.getAttribute("data-v");
+      store(k, v);
+      $$('[data-cs-bz="' + k + '"]', p).forEach(function (x) { x.classList.toggle("on", x === b); });
+      if (k === "barre") setBarre(v);
+      else { var g = $(".cs-guide"); if (g) g.outerHTML = guideHTML(v); }
+    });
   }
 
   /* ---------- 6. le sezioni: divisori e schede ---------- */
@@ -909,6 +970,7 @@ var CS_ATLANTE = [
   /* ---------- avvio ---------- */
   function start() {
     H.classList.add("cs-on");
+    setBarre(draftVal("barre", BARRE));
     buildSky(); buildRail(); dressBar();
     var home = isHome();
     if (home && !canSee()) { mountClosed(); mountFoot(); return; }
@@ -922,6 +984,7 @@ var CS_ATLANTE = [
     decorateBoard();
     if (home) buildIndex();
     mountFoot();
+    buildDrafts();
     if (/^#atlante/.test(location.hash)) openAtlante(location.hash.replace(/^#atlante-?/, "") || "patto");
   }
   D.addEventListener("click", function (e) {
