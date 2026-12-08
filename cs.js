@@ -588,6 +588,27 @@ var CS_ATLANTE = [
     });
   }
 
+  /* il segnalibro a destra: un rombo per categoria, si accende quella che stai guardando */
+  function buildIndex() {
+    var cats = $$("ul.board > li.skin_tbl[data-cs]"); if (!cats.length || $(".cs-idx")) return;
+    var nav = D.createElement("nav");
+    nav.className = "cs-idx"; nav.setAttribute("aria-label", "Le categorie");
+    var items = [["cs-panel", "cascadia"]].concat(cats.map(function (c) { var i = CS_CONF.cat[c.id]; return [c.id, i ? i[0] : c.id]; }));
+    nav.innerHTML = items.map(function (it) { return '<a href="#' + it[0] + '" data-cs-idx="' + it[0] + '"><i></i><span>' + esc(it[1]) + "</span></a>"; }).join("");
+    D.body.appendChild(nav);
+    nav.addEventListener("click", function (e) {
+      var a = e.target.closest("a"); if (!a) return; e.preventDefault();
+      var t = D.getElementById(a.getAttribute("data-cs-idx")); if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 20, behavior: "smooth" });
+    });
+    function spy() {
+      var cur = items[0][0];
+      items.forEach(function (it) { var el = D.getElementById(it[0]); if (el && el.getBoundingClientRect().top < window.innerHeight * .45) cur = it[0]; });
+      $$("a", nav).forEach(function (a) { a.classList.toggle("on", a.getAttribute("data-cs-idx") === cur); });
+      nav.classList.toggle("show", window.scrollY > window.innerHeight * .5);
+    }
+    window.addEventListener("scroll", spy, { passive: true }); spy();
+  }
+
   /* ---------- 7. la Ruota (menu) ---------- */
   var ruota;
   function openRuota() {
@@ -658,16 +679,16 @@ var CS_ATLANTE = [
   var MAP;
   function mapData() {
     if (MAP) return MAP;
-    var W = wiggle([[40, 0], [46, 60], [40, 112], [34, 200], [40, 290], [46, 340], [40, 398], [32, 460], [40, 522], [48, 600], [40, 660]], 11, 5, 14);
-    var E = wiggle([[960, 0], [952, 50], [960, 110], [968, 170], [960, 232], [960, 284], [954, 340], [960, 394], [968, 460], [960, 520], [952, 590], [960, 660]], 13, 5, 14);
-    var Sc = wiggle([[40, 660], [160, 668], [300, 656], [420, 666], [505, 662], [620, 670], [760, 658], [880, 668], [960, 660]], 17, 4, 14);
-    var R = wiggle([[500, 0], [488, 60], [506, 120], [492, 180], [510, 240], [500, 300], [505, 340], [498, 390], [512, 450], [496, 520], [514, 590], [505, 662]], 7, 4, 14);
-    var h1 = wiggle([[40, 112], [260, 126], [330, 119], [520, 108], [760, 122], [960, 110]], 19, 5, 16);
-    var v1 = wiggle([[330, 119], [322, 228], [336, 286]], 23, 4, 14);
-    var h2 = wiggle([[322, 228], [520, 236], [740, 222], [960, 232]], 29, 4, 16);
-    var g1 = wiggle([[40, 290], [200, 280], [336, 286], [505, 276], [700, 292], [960, 284]], 31, 6, 14);
-    var g2 = wiggle([[40, 398], [240, 404], [498, 390], [760, 402], [960, 394]], 37, 6, 14);
-    var h3 = wiggle([[40, 522], [250, 530], [496, 520], [740, 532], [960, 520]], 41, 5, 16);
+    var W = wiggle([[40, 0], [62, 60], [40, 112], [18, 170], [44, 230], [40, 290], [70, 340], [40, 398], [16, 460], [40, 522], [74, 590], [40, 660]], 11, 9, 16);
+    var E = wiggle([[960, 0], [938, 50], [960, 110], [984, 170], [960, 232], [960, 284], [930, 340], [960, 394], [986, 460], [960, 520], [930, 600], [960, 660]], 13, 9, 16);
+    var Sc = wiggle([[40, 660], [160, 684], [300, 650], [420, 676], [505, 662], [620, 688], [760, 650], [880, 680], [960, 660]], 17, 7, 16);
+    var R = wiggle([[500, 0], [476, 60], [512, 120], [486, 180], [522, 240], [494, 300], [505, 340], [498, 390], [526, 450], [496, 520], [528, 590], [505, 662]], 7, 6, 14);
+    var h1 = wiggle([[40, 112], [180, 140], [260, 104], [330, 119], [520, 96], [640, 132], [760, 108], [960, 110]], 19, 8, 18);
+    var v1 = wiggle([[330, 119], [300, 170], [322, 228], [352, 256], [336, 286]], 23, 7, 16);
+    var h2 = wiggle([[322, 228], [420, 248], [520, 236], [640, 214], [740, 236], [960, 232]], 29, 7, 18);
+    var g1 = wiggle([[40, 290], [120, 266], [200, 296], [336, 286], [420, 262], [505, 276], [600, 300], [700, 270], [830, 300], [960, 284]], 31, 9, 16);
+    var g2 = wiggle([[40, 398], [140, 420], [240, 392], [360, 418], [498, 390], [620, 420], [760, 392], [880, 418], [960, 394]], 37, 9, 16);
+    var h3 = wiggle([[40, 522], [150, 546], [250, 512], [380, 540], [496, 520], [620, 548], [740, 512], [860, 540], [960, 520]], 41, 8, 18);
     function rev(a) { return a.slice().reverse(); }
     var P = {
       corvalle: join([[40, 0], [960, 0]], seg(E, [960, 0], [960, 110]), rev(h1), seg(W, [40, 112], [40, 0])),
@@ -746,7 +767,7 @@ var CS_ATLANTE = [
       (I.fid ? '<a href="/?f=' + I.fid + '">la sezione</a>' : '<a href="/#c65123594">i quartieri</a>') + "</div></div>";
   }
   function mountMap(box) {
-    box.innerHTML = '<div class="cs-map"><div class="cs-map-svg">' + mapSVG() + '</div><aside class="cs-info">' + infoHTML("cascadia") + "</aside></div>";
+    box.innerHTML = '<div class="cs-map"><div class="cs-map-svg">' + mapSVG() + '</div><aside class="cs-info">' + infoHTML("cascadia") + '</aside></div><p class="cs-map-hint">passa sopra una regione per leggerne la scheda \u00b7 il grigio \u00e8 la stagione morta</p>';
     var info = box.querySelector(".cs-info"), cur = "cascadia";
     function show(k) {
       if (!k || k === cur) return; cur = k;
@@ -830,7 +851,9 @@ var CS_ATLANTE = [
     if (b.clocks) h += '<div class="cs-clocks">' + M.trama.orologi.map(function (o) { return "<div>" + clock(o.n, o.v) + "<span><b>" + esc(o.t) + " \u00b7 " + o.v + "/" + o.n + "</b><small>" + esc(o.p) + "</small></span></div>"; }).join("") + '</div><div class="cs-quote"><q>' + esc(M.trama.chiusa) + "</q><small>l'inverno spezzato</small></div>";
     if (b.ask) h += '<ol class="cs-ask">' + M.decidere.map(function (d) { return "<li><b>" + esc(d.q) + "</b><span>" + d.o.map(function (o) { return "<em>" + esc(o) + "</em>"; }).join("") + "</span></li>"; }).join("") + "</ol>";
     if (b.inspo) h += '<div class="cs-inspo">' + M.ispirazioni.map(function (x) { return "<span><b>" + esc(x[0]) + "</b><small>" + esc(x[1]) + "</small></span>"; }).join("") + "</div>";
-    return b.h ? framed(b.h, h) : h;
+    var auto = b.map ? "La mappa" : b.courts ? "La Ruota delle Stagioni" : b.time ? "La cronologia" : b.clocks ? "Gli orologi" : b.ask ? "Le scelte aperte" : b.plot ? "Che cosa \u00e8 successo" : (b.districts || b.kingdoms || b.peoples || b.magic || b.cards) ? "" : "";
+    var t = b.h || auto;
+    return t ? framed(t, h, b.map || b.courts ? "is-wide" : "") : h;
   }
   function chapterHTML(i) {
     var c = CS_ATLANTE[i], prev = CS_ATLANTE[i - 1], next = CS_ATLANTE[i + 1];
@@ -897,6 +920,7 @@ var CS_ATLANTE = [
       root.innerHTML = homePanel();
     } else buildStrip();
     decorateBoard();
+    if (home) buildIndex();
     mountFoot();
     if (/^#atlante/.test(location.hash)) openAtlante(location.hash.replace(/^#atlante-?/, "") || "patto");
   }
