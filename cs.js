@@ -775,6 +775,12 @@ var CS_ATLANTE = [
   function mountHome() {
     var root = $("#cs-home"); if (!root || root.getAttribute("data-on")) return;
     root.setAttribute("data-on", "1");
+    /* ForumFree mette il riquadro homepage in una tabella sotto le sezioni: lo portiamo in cima */
+    var board = $("ul.board"), tb = root.closest("table");
+    if (board) {
+      board.parentNode.insertBefore(root, board);
+      if (tb && !tb.textContent.trim()) tb.style.display = "none";
+    }
     root.innerHTML = homeHTML();
     mountMap(root); mountWheel(root);
     root.addEventListener("click", function (e) {
