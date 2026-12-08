@@ -380,6 +380,12 @@ html.cs-skin li.post .avatar img{width:100%!important;max-width:190px;height:aut
 html.cs-skin li.post .details{font:400 12px/1.55 var(--f-ui);color:var(--tx2)}
 html.cs-skin li.post .details dl{display:grid;grid-template-columns:auto 1fr;gap:3px 8px;margin:0}
 html.cs-skin li.post td.right{vertical-align:top;padding:26px 30px!important}
+html.cs-skin li.post .details .u_rank{display:none!important}
+html.cs-skin li.post .details p{margin:0 0 12px;text-align:center}
+html.cs-skin li.post .details .u_title{font:italic 400 15px/1.3 var(--f-rd);color:var(--tx2)}
+html.cs-skin li.post .details dl{padding:6px 0;border-top:1px solid var(--ln)}
+html.cs-skin li.post .details dt{font:600 10px/1.7 var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
+html.cs-skin li.post .details dd{margin:0;text-align:right;color:var(--hd)}
 html.cs-skin li.post table.color, html.cs-skin li.post table.color td{background:none!important;border:0!important}
 html.cs-skin li.post table.color td{font:400 17px/1.75 var(--f-rd)!important;color:#c2c2c2!important;text-align:justify}
 html.cs-light li.post table.color td{color:#2f2f2f!important}
@@ -510,6 +516,7 @@ html.cs-skin :is(.members,.online,.group) .title.bottom form{display:flex;flex-w
 html.cs-skin :is(.members,.online,.group) .title.bottom select{height:32px;padding:0 8px!important}
 /* la ricerca */
 html.cs-skin .search>.skin_tbl ul.list>li{padding:26px 24px!important;text-align:center!important;border:0!important}
+html.cs-skin .search>.skin_tbl ul.list form>br{display:none}
 html.cs-skin .search>.skin_tbl ul.list form{display:grid;grid-template-columns:repeat(4,auto);justify-content:center;align-items:center;gap:14px 4px}
 html.cs-skin .search>.skin_tbl ul.list form>input[type=text]{grid-column:1 / -1;width:min(560px,80vw)!important;box-sizing:border-box;height:46px;margin:0 0 6px!important;font:400 18px/1 var(--f-rd)!important;text-align:center}
 html.cs-skin .search>.skin_tbl ul.list label{display:inline-block;width:auto!important;float:none!important;font:600 10.5px/1 var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--tx2);margin:0 14px 0 6px!important}
