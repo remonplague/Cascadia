@@ -40,3 +40,11 @@ ai nick in `CS_CONF.vedono` (in `cs.js`); tutti gli altri vedono "Le porte sono 
 2. Copiare il codice del nuovo commit nel riquadro "in cima" (tre volte), oppure incollare `forumfree/1-in-cima.html`.
 
 La vecchia skin di prova del forum (tentativiwheeloftime) e' conservata, spenta, in fondo a Colori e stili.
+
+
+## Bozze e pagine di ForumFree
+
+- Il riquadro **bozze** (solo admin) mette a confronto le varianti della fascia "atlante" e delle barre; la scelta resta salvata nel browser.
+- `cs.css` veste anche le pagine di ForumFree: profilo, messenger, pannello di controllo, lista utenti, utenti online, ricerca, editor e risposta rapida.
+- Le pagine d'errore di ForumFree non caricano i riquadri HTML: per quelle vale `forumfree/colori-e-stili.css`, da incollare in "Colori e stili".
+- Chi non e' ammesso vede le porte chiuse su ogni pagina, non solo in homepage.

@@ -345,6 +345,7 @@ html.cs-skin ul.nav{display:flex!important;flex-wrap:wrap;justify-content:center
 html.cs-skin ul.nav li{display:flex;align-items:center;gap:8px;color:var(--mu)!important;float:none!important;background:none!important}
 html.cs-skin ul.nav a{color:var(--tx2)!important}
 html.cs-skin ul.nav img{display:none}
+html.cs-skin ul.nav li+li::before{content:"\2726";font-size:8px;color:var(--mu)}
 html.cs-skin .navsub{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;margin:12px 18px!important;padding:0!important;background:none!important;border:0!important;font:400 12px var(--f-ui)!important;color:var(--tx2)}
 html.cs-skin .navsub a img{display:none}
 html.cs-skin .navsub .buttons a, html.cs-skin a.button, html.cs-skin .buttons a{display:inline-flex!important;align-items:center;height:32px;padding:0 14px!important;border:1px solid var(--ln3)!important;border-radius:0!important;background:var(--pan)!important;color:var(--hd)!important;font:700 11px/1 var(--f-ui)!important;letter-spacing:.8px;text-transform:uppercase}
@@ -509,9 +510,10 @@ html.cs-skin :is(.members,.online,.group) .title.bottom form{display:flex;flex-w
 html.cs-skin :is(.members,.online,.group) .title.bottom select{height:32px;padding:0 8px!important}
 /* la ricerca */
 html.cs-skin .search>.skin_tbl ul.list>li{padding:26px 24px!important;text-align:center!important;border:0!important}
-html.cs-skin .search>.skin_tbl ul.list form{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 16px}
-html.cs-skin .search>.skin_tbl ul.list input[type=text]{flex:1 1 100%;max-width:560px;height:44px;font:400 18px/1 var(--f-rd)!important;text-align:center}
-html.cs-skin .search>.skin_tbl ul.list label{font:600 10.5px/1 var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--tx2);margin-right:8px}
+html.cs-skin .search>.skin_tbl ul.list form{display:grid;grid-template-columns:repeat(4,auto);justify-content:center;align-items:center;gap:14px 4px}
+html.cs-skin .search>.skin_tbl ul.list form>input[type=text]{grid-column:1 / -1;width:min(560px,80vw)!important;box-sizing:border-box;height:46px;margin:0 0 6px!important;font:400 18px/1 var(--f-rd)!important;text-align:center}
+html.cs-skin .search>.skin_tbl ul.list label{display:inline-block;width:auto!important;float:none!important;font:600 10.5px/1 var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--tx2);margin:0 14px 0 6px!important}
+html.cs-skin .search>.skin_tbl ul.list input[type=radio]{float:none!important;margin:0!important}
 html.cs-skin .big_list>li.cs-empty{display:block!important;padding:34px 18px!important;margin:0!important;border:1px dashed var(--ln2)!important;background:none!important;text-align:center!important}
 html.cs-skin .big_list>li.cs-empty>div{float:none!important;width:auto!important;text-align:center!important}
 html.cs-skin .big_list>li.cs-empty b{font:italic 400 17px/1.5 var(--f-rd)!important;color:var(--tx2)}

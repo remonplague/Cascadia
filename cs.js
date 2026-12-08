@@ -977,7 +977,8 @@ var CS_ATLANTE = [
     setBarre(draftVal("barre", BARRE));
     buildSky(); buildRail(); dressBar();
     var home = isHome();
-    if (home && !canSee()) { mountClosed(); mountFoot(); return; }
+    /* chi non e' ammesso vede le porte chiuse su ogni pagina (tranne quelle per entrare) */
+    if (!canSee() && !/^(login|reg|lostpass)$/i.test(params().act || "")) { mountClosed(); mountFoot(); return; }
     if (home) {
       H.classList.add("cs-home");
       buildIntro();
