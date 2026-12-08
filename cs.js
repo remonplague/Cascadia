@@ -485,8 +485,11 @@ var CS_ATLANTE = [
   /* le pagine interne: una fascia piu' bassa con il nome della pagina */
   function buildStrip() {
     var nav = $$("ul.nav li a, .nav a").map(function (a) { return a.textContent.trim(); }).filter(Boolean);
-    var title = (D.title || "").split(/\s[-\u2013|]\s/)[0].trim();
-    if (!title || /cascadia gdr/i.test(title)) title = nav.length ? nav[nav.length - 1] : "Cascadia";
+    var parts = (D.title || "").split(/\s[-\u2013|]\s/).map(function (x) { return x.trim(); }).filter(function (x) { return x && !/^cascadia( gdr)?$/i.test(x); });
+    var title = parts[0] || "";
+    if (/^stai iniziando/i.test(title)) title = "nuova discussione";
+    if (/^benvenuto nel tuo messenger/i.test(title)) title = "messenger";
+    if (!title) title = nav.length && !/^cascadia( gdr)?$/i.test(nav[nav.length - 1]) ? nav[nav.length - 1] : "Cascadia";
     var el = D.createElement("header");
     el.className = "cs-strip";
     el.innerHTML = '<div class="cs-intro-bg" style="' + bgv("velo", 1800) + '"></div><a class="cs-strip-logo" href="/">cascadia</a><div class="cs-hbar"><span>cascadia</span><i>&bull;</i><span>' + esc(title.toLowerCase()) + "</span></div>";
@@ -645,7 +648,8 @@ var CS_ATLANTE = [
     $$(".big_list > li:not([id^=f])").forEach(function (li) {
       if (li.getAttribute("data-cs")) return;
       li.setAttribute("data-cs", "1");
-      li.classList.add("cs-topic");
+      if (li.classList.contains("notification-link")) return;
+      li.classList.add(li.children.length === 1 && !li.querySelector("a[href*='t=']") ? "cs-empty" : "cs-topic");
     });
   }
 
