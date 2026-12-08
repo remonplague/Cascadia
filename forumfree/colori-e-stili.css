@@ -1,19 +1,30 @@
-/* CASCADIA GDR: base di emergenza in "Colori e stili". Vale solo se la grafica vera (cs.css su GitHub) non arriva:
-   quando arriva, la pagina ha la classe cs-skin e queste regole si spengono da sole. */
-html:not(.cs-skin) body{background:#081011!important;color:#d6dfdb!important;font:16px/1.6 Georgia,serif}
-html:not(.cs-skin) a{color:#84bab1!important}
-html:not(.cs-skin) a:hover{color:#a8cfe0!important}
-html:not(.cs-skin) .container{max-width:1200px;margin:0 auto}
-html:not(.cs-skin) .menuwrap{background:#0b1516!important;border-bottom:1px solid rgba(176,208,200,.2)!important}
-html:not(.cs-skin) .menuwrap a{color:#a3b2ad!important}
-html:not(.cs-skin) .skin_tbl, html:not(.cs-skin) li.post{background:#0f1a1c!important;border:1px solid rgba(176,208,200,.14)!important;border-radius:12px;color:#d6dfdb!important}
-html:not(.cs-skin) table.mback, html:not(.cs-skin) .mback_center, html:not(.cs-skin) .mainbg, html:not(.cs-skin) .title, html:not(.cs-skin) .title2{background:none!important;border:0!important;color:#a3b2ad!important}
-html:not(.cs-skin) .mtitle, html:not(.cs-skin) .mtitle a{color:#edf2ef!important;font-weight:400}
-html:not(.cs-skin) .big_list>li{background:#0b1516!important;border-bottom:1px solid rgba(176,208,200,.1)!important}
-html:not(.cs-skin) .big_list .web a{color:#edf2ef!important}
-html:not(.cs-skin) .desc, html:not(.cs-skin) .zz{color:#a3b2ad!important}
-html:not(.cs-skin) li.post table.color td{color:#d6dfdb!important;background:none!important}
-html:not(.cs-skin) input, html:not(.cs-skin) textarea, html:not(.cs-skin) select{background:#081011!important;color:#d6dfdb!important;border:1px solid rgba(176,208,200,.25)!important;border-radius:8px}
-html:not(.cs-skin) input[type=submit], html:not(.cs-skin) input[type=button]{background:#a8cfe0!important;color:#071316!important;border:0!important}
-html:not(.cs-skin) .quote, html:not(.cs-skin) .code{background:#0b1516!important;border-left:3px solid #a8cfe0!important;color:#d6dfdb!important}
-html:not(.cs-skin) .footer{background:none!important;color:#71807b!important}
+@import url("https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=EB+Garamond&family=Open+Sans&display=swap");
+/* CASCADIA GDR: base in "Colori e stili". Serve quando la grafica vera (cs.css su GitHub) non arriva,
+   per esempio nelle pagine d'errore di ForumFree, che non caricano i riquadri HTML.
+   Quando la grafica arriva, la pagina ha la classe cs-skin e queste regole si spengono da sole. */
+html:not(.cs-skin), html:not(.cs-skin) body{background:#0c0c0c!important}
+html:not(.cs-skin) body{color:#aeaeae!important;font:400 14px/1.65 "Open Sans",Arial,sans-serif!important}
+html:not(.cs-skin) a{color:#cfcfcf!important;text-decoration:none!important}
+html:not(.cs-skin) a:hover{color:#e8e8e8!important}
+html:not(.cs-skin) .menuwrap{background:#101010!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.07)!important;box-shadow:none!important}
+html:not(.cs-skin) .menuwrap ul.left>li, html:not(.cs-skin) .menuwrap ul.right>li{margin:0 9px!important}
+html:not(.cs-skin) .menuwrap a{color:#8f8f8f!important;font:600 11px/1 "Open Sans",Arial,sans-serif!important;letter-spacing:.1em;text-transform:uppercase}
+html:not(.cs-skin) .container{max-width:1000px!important;margin:40px auto!important;padding:10px 0 20px!important;background:#101010!important;border:1px solid rgba(255,255,255,.07)!important;box-shadow:0 0 80px rgba(0,0,0,.6)!important}
+html:not(.cs-skin) ul.nav{display:flex;justify-content:center;gap:10px;list-style:none;padding:0;margin:10px 0!important;background:none!important;font:600 11px/1 "Open Sans",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+html:not(.cs-skin) ul.nav img{display:none}
+html:not(.cs-skin) .skin_tbl, html:not(.cs-skin) li.post{background:#141414!important;border:1px solid rgba(255,255,255,.07)!important;border-radius:0!important;box-shadow:none!important;color:#aeaeae!important}
+html:not(.cs-skin) table.mback, html:not(.cs-skin) .mback td, html:not(.cs-skin) .mainbg, html:not(.cs-skin) .title, html:not(.cs-skin) .title2, html:not(.cs-skin) .sunbar, html:not(.cs-skin) .Item, html:not(.cs-skin) .Sub{background:none!important;border-color:rgba(255,255,255,.07)!important;color:#aeaeae!important}
+html:not(.cs-skin) .mtitle, html:not(.cs-skin) .mtitle a{display:block;padding:14px 0 4px;text-align:center;font:400 46px/1.1 "UnifrakturMaguntia",Georgia,serif!important;text-transform:lowercase;color:#cfcfcf!important;text-shadow:0 0 14px rgba(255,255,255,.28),0 0 2px rgba(255,255,255,.35)}
+html:not(.cs-skin) .big_list>li{background:#101010!important;border:1px solid rgba(255,255,255,.07)!important;margin:0 0 6px!important}
+html:not(.cs-skin) .big_list .web a, html:not(.cs-skin) .nick a{font:500 18px/1.2 "EB Garamond",Georgia,serif!important;text-transform:uppercase;color:#cfcfcf!important}
+html:not(.cs-skin) .desc, html:not(.cs-skin) .zz, html:not(.cs-skin) .when{color:#8f8f8f!important}
+html:not(.cs-skin) li.post table.color td{font:400 17px/1.75 "EB Garamond",Georgia,serif!important;color:#c2c2c2!important;background:none!important}
+html:not(.cs-skin) input, html:not(.cs-skin) textarea, html:not(.cs-skin) select{background:#0c0c0c!important;color:#aeaeae!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:0!important;box-shadow:none!important}
+html:not(.cs-skin) input[type=submit], html:not(.cs-skin) input[type=button], html:not(.cs-skin) button.forminput{background:linear-gradient(90deg,#2c4656,#b39a62)!important;color:#0b0b0b!important;border:0!important;padding:8px 16px!important;font:700 11px/1 "Open Sans",Arial,sans-serif!important;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+html:not(.cs-skin) .quote, html:not(.cs-skin) .code{background:#101010!important;border:1px solid rgba(255,255,255,.07)!important;border-left:2px solid #b39a62!important;color:#aeaeae!important}
+html:not(.cs-skin) .msg{max-width:640px!important;margin:30px auto!important}
+html:not(.cs-skin) .msg ul.list{list-style:none;margin:0;padding:22px 28px!important;text-align:center;font:400 17px/1.7 "EB Garamond",Georgia,serif}
+html:not(.cs-skin) .msg .alert{margin:0 0 16px;padding:12px 16px;background:#101010!important;border:1px solid rgba(255,255,255,.12);border-left:2px solid #b39a62;color:#cfcfcf!important}
+html:not(.cs-skin) .msg ul.list ul{list-style:none;padding:0;font:600 11px/2.1 "Open Sans",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+html:not(.cs-skin) .darkbar{background:none!important;border:0!important;text-align:center;padding:10px 0 20px!important}
+html:not(.cs-skin) .footer, html:not(.cs-skin) .copyright{background:none!important;color:#686868!important}
