@@ -517,6 +517,7 @@ html.cs-skin :is(.members,.online,.group) .title.bottom select{height:32px;paddi
 /* la ricerca */
 html.cs-skin .search>.skin_tbl ul.list>li{padding:26px 24px!important;text-align:center!important;border:0!important}
 html.cs-skin .search>.skin_tbl ul.list form>br{display:none}
+html.cs-skin .search>.skin_tbl ul.list form>#as_sitesearch1{grid-area:2/1}html.cs-skin .search>.skin_tbl ul.list form>label:nth-of-type(1){grid-area:2/2}html.cs-skin .search>.skin_tbl ul.list form>#as_sitesearch2{grid-area:2/3}html.cs-skin .search>.skin_tbl ul.list form>label:nth-of-type(2){grid-area:2/4}
 html.cs-skin .search>.skin_tbl ul.list form{display:grid;grid-template-columns:repeat(4,auto);justify-content:center;align-items:center;gap:14px 4px}
 html.cs-skin .search>.skin_tbl ul.list form>input[type=text]{grid-column:1 / -1;width:min(560px,80vw)!important;box-sizing:border-box;height:46px;margin:0 0 6px!important;font:400 18px/1 var(--f-rd)!important;text-align:center}
 html.cs-skin .search>.skin_tbl ul.list label{display:inline-block;width:auto!important;float:none!important;font:600 10.5px/1 var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--tx2);margin:0 14px 0 6px!important}
