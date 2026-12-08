@@ -551,7 +551,7 @@ var CS_ATLANTE = [
       '<path class="rv0" d="M-10 122C80 100 150 146 240 126S312 104 330 116 420 146 500 124 610 98 670 112"/>' +
       '<path class="rv" d="M-10 122C80 100 150 146 240 126S312 104 330 116 420 146 500 124 610 98 670 112"/>' +
       '<path class="rv2" d="M-10 122C80 100 150 146 240 126S312 104 330 116 420 146 500 124 610 98 670 112"/>' +
-      '<path id="csWline" d="M70 98C200 66 460 66 590 98" fill="none"/>' +
+      '<path id="csWline" d="M70 110C210 90 450 90 590 110" fill="none"/>' +
       '<text class="w"><textPath href="#csWline" startOffset="50%" text-anchor="middle">atlante</textPath></text>' +
       '<g class="cty"><circle cx="330" cy="116" r="4.5"/><circle class="c2" cx="330" cy="116" r="10"/><path d="M324 128v8M330 128v11M336 128v8"/></g>' +
       '<text class="lab" x="346" y="146">cascadia</text>' +
