@@ -423,24 +423,120 @@ var CS_ATLANTE = [
     if ($(".cs-rail")) return;
     var S = CS_CONF.sez, r = D.createElement("nav");
     r.className = "cs-rail"; r.setAttribute("aria-label", "Cascadia");
-    r.innerHTML = '<a class="cs-rail-logo" href="/" title="Cascadia">' + ruotaMini(34) + "</a>" +
-      '<button type="button" data-cs-ruota="1" title="La Ruota: tutto il forum">' + ico("compass") + "</button>" +
-      '<button type="button" data-cs-atl="patto" title="L\'Atlante">' + ico("book") + "</button>" +
-      '<a href="/?f=' + S.schedario + '" title="Schedario">' + ico("scroll") + "</a>" +
-      '<a href="/?f=' + S.prestavolti + '" title="Prestavolti">' + ico("mask") + "</a>" +
-      '<a href="/?act=Members" title="Chi c\'\u00e8">' + ico("users") + "</a>" +
+    function tip(t) { return ' title="' + esc(t) + '" data-tip="' + esc(t) + '"'; }
+    r.innerHTML = '<a class="cs-rail-logo" href="/"' + tip("Cascadia") + ">" + ruotaMini(34) + "</a>" +
+      '<button type="button" data-cs-ruota="1"' + tip("La Ruota: tutto il forum") + ">" + ico("compass") + "</button>" +
+      '<button type="button" data-cs-atl="patto"' + tip("L'Atlante") + ">" + ico("book") + "</button>" +
+      '<a href="/?f=' + S.schedario + '"' + tip("Schedario") + ">" + ico("scroll") + "</a>" +
+      '<a href="/?f=' + S.prestavolti + '"' + tip("Prestavolti") + ">" + ico("mask") + "</a>" +
+      '<a href="/?act=Members"' + tip("Chi c'\u00e8") + ">" + ico("users") + "</a>" +
+      '<i class="cs-rail-hr"></i><div class="cs-rail-me"></div>' +
       '<span class="cs-rail-sp"></span>' +
-      '<button type="button" data-cs-go="up" title="Su">' + ico("up") + "</button>" +
-      '<button type="button" data-cs-theme="1" title="Giorno o notte">' + ico(H.classList.contains("cs-light") ? "moon" : "sun") + "</button>" +
-      '<button type="button" data-cs-go="down" title="Gi\u00f9">' + ico("down") + "</button>";
+      '<button type="button" data-cs-go="up"' + tip("Su") + ">" + ico("up") + "</button>" +
+      '<button type="button" data-cs-theme="1"' + tip("Giorno o notte") + ">" + ico(H.classList.contains("cs-light") ? "moon" : "sun") + "</button>" +
+      '<button type="button" data-cs-go="down"' + tip("Gi\u00f9") + ">" + ico("down") + "</button>";
     D.body.appendChild(r);
   }
-  /* la barra di ForumFree diventa un piccolo gruppo in alto a destra */
+  /* il menu di ForumFree entra nel rail: ogni voce apre una finestra di opzioni */
+  var MENU = [];
+  function readMenu() {
+    var mw = $(".menuwrap"); if (!mw) return [];
+    var out = [];
+    $$("ul.left > li", mw).forEach(function (li, i) {
+      var a = li.querySelector(":scope > a"); if (!a) return;
+      var tx = a.textContent.replace(/\d+/g, "").trim(), em = li.querySelector(":scope > a em");
+      var k = !i && !isGuest() ? "me" : /messen/i.test(tx) ? "mail" : /discuss/i.test(tx) ? "chat" : /notific/i.test(tx) ? "bell" : /ammin/i.test(tx) ? "key" : "dot";
+      var items = [];
+      function walk(ul, head) {
+        $$(":scope > li", ul).forEach(function (x) {
+          var st = x.querySelector(":scope > strong"), aa = x.querySelector(":scope > a"), sub = x.querySelector(":scope > ul");
+          if (sub) { items.push({ h: (aa || st || x).textContent.trim() }); walk(sub); return; }
+          if (st && !aa) { items.push({ h: st.textContent.trim() }); return; }
+          if (aa && aa.textContent.trim()) items.push({ t: aa.textContent.trim(), el: aa });
+        });
+      }
+      var ul = li.querySelector(":scope > ul"); if (ul) walk(ul);
+      var img = li.querySelector(":scope > a img");
+      out.push({ k: k, t: k === "me" ? (nick() || tx) : tx, a: a, n: em ? em.textContent.trim() : "", img: img ? img.getAttribute("src") : "", items: items });
+    });
+    return out;
+  }
+  function buildMenu() {
+    var box = $(".cs-rail-me"); if (!box || box.childNodes.length) return;
+    MENU = readMenu();
+    if (isGuest()) {
+      box.innerHTML = MENU.map(function (m, i) { return '<button type="button" data-cs-mi="' + i + '" title="' + esc(m.t) + '" data-tip="' + esc(m.t) + '">' + ico(i ? "scroll" : "key") + "</button>"; }).join("");
+      return;
+    }
+    var h = '<button type="button" data-cs-pop="cerca" title="Cerca" data-tip="Cerca">' + ico("search") + "</button>";
+    MENU.forEach(function (m, i) {
+      if (m.k === "me") return;
+      h += '<button type="button" data-cs-pop="' + i + '" title="' + esc(m.t) + '" data-tip="' + esc(m.t) + '">' + ico(m.k) + (m.n && m.n !== "0" ? '<b class="cs-badge">' + esc(m.n) + "</b>" : "") + "</button>";
+    });
+    var me = MENU.filter(function (m) { return m.k === "me"; })[0];
+    if (me) h += '<button type="button" class="cs-rail-av" data-cs-pop="' + MENU.indexOf(me) + '" title="' + esc(me.t) + '" data-tip="' + esc(me.t) + '">' + (me.img ? '<img src="' + esc(me.img) + '" alt="">' : ico("users")) + "</button>";
+    box.innerHTML = h;
+    H.classList.add("cs-menu-in");
+  }
+  var pop;
+  function popOpen(html) {
+    if (!pop) {
+      pop = D.createElement("div");
+      pop.className = "cs-pop"; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-modal", "true");
+      D.body.appendChild(pop);
+      pop.addEventListener("click", function (e) {
+        if (e.target === pop || e.target.closest(".cs-pop-x")) { popClose(); return; }
+        var o = e.target.closest("[data-cs-mo]");
+        if (o) {
+          var p = o.getAttribute("data-cs-mo").split("."), it = MENU[+p[0]].items[+p[1]];
+          var href = it.el.getAttribute("href") || "";
+          if (!href || /^(javascript|#)/i.test(href)) { e.preventDefault(); popClose(); it.el.click(); }
+        }
+      });
+      pop.addEventListener("submit", function (e) {
+        var f = $("form.search", $(".menuwrap") || D), q = pop.querySelector("input[name=cs-q]");
+        if (!f || !q) return;
+        e.preventDefault();
+        var fq = f.querySelector("input[name=q]"); if (fq) fq.value = q.value;
+        if (f.requestSubmit) f.requestSubmit(); else f.submit();
+      });
+    }
+    pop.innerHTML = '<div class="cs-pop-in">' + html + '<button type="button" class="cs-pop-x" aria-label="Chiudi">' + ico("close") + "</button></div>";
+    pop.classList.add("on");
+    var f = pop.querySelector("input"); if (f) setTimeout(function () { f.focus(); }, 60);
+  }
+  function popClose() { if (pop) pop.classList.remove("on"); }
+  function popMenu(i) {
+    var m = MENU[i]; if (!m) return;
+    var head = m.k === "me"
+      ? '<div class="cs-pop-h is-me">' + (m.img ? '<span class="cs-pop-av"><img src="' + esc(m.img) + '" alt=""></span>' : "") + "<h3>" + esc(m.t) + '</h3><a class="cs-pop-link" href="' + esc(m.a.getAttribute("href")) + '">il tuo profilo</a></div>'
+      : '<div class="cs-pop-h">' + ico(m.k) + "<h3>" + esc(m.t.toLowerCase()) + "</h3>" + (m.n && m.n !== "0" ? "<small>" + esc(m.n) + " da leggere</small>" : "<small>cascadia</small>") + "</div>";
+    var items = m.items.slice();
+    if (m.k === "bell") {
+      MENU.forEach(function (o) { o.items.forEach(function (it) { if (it.t && /centro notifiche|gi(\u00e0|a) lette/i.test(it.t)) items.push(it); }); });
+      items = items.map(function (it) { return it; });
+    }
+    var g = items.map(function (it, j) {
+      if (it.h) return "<h4>" + esc(it.h) + "</h4>";
+      var mi = MENU.indexOf(m), jj = j;
+      if (m.k === "bell") { MENU.forEach(function (o, oi) { var x = o.items.indexOf(it); if (x >= 0) { mi = oi; jj = x; } }); }
+      var href = it.el.getAttribute("href") || "#";
+      return '<a class="cs-pop-o" data-cs-mo="' + mi + "." + jj + '" href="' + esc(/^(javascript|#)/i.test(href) ? "#" : href) + '"' + (it.el.getAttribute("target") ? ' target="' + esc(it.el.getAttribute("target")) + '"' : "") + ">" + esc(it.t) + "</a>";
+    }).join("");
+    if (!g) g = '<a class="cs-pop-o" href="' + esc(m.a.getAttribute("href")) + '">apri</a>';
+    popOpen(head + '<div class="cs-pop-g">' + g + "</div>");
+  }
+  function popSearch() {
+    popOpen('<div class="cs-pop-h">' + ico("search") + '<h3>cerca</h3><small>nelle discussioni di cascadia</small></div>' +
+      '<form class="cs-pop-s"><input type="text" name="cs-q" placeholder="una parola, un nome, un luogo\u2026" autocomplete="off"><button type="submit">cerca</button></form>' +
+      '<div class="cs-pop-g"><a class="cs-pop-o" href="/?act=Search&amp;CODE=getactive">discussioni attive</a><a class="cs-pop-o" href="/?act=Search">ricerca avanzata</a></div>');
+  }
+  /* la barra di ForumFree: resta nascosta (sui telefoni torna in alto a destra) */
   function dressBar() {
     var mw = $(".menuwrap"); if (!mw || mw.getAttribute("data-cs")) return;
     mw.setAttribute("data-cs", "1");
-    if (isGuest()) { H.classList.add("cs-guest"); return; }
-    $$("ul.left > li", mw).forEach(function (li, i) {
+    if (isGuest()) { H.classList.add("cs-guest"); }
+    else $$("ul.left > li", mw).forEach(function (li, i) {
       if (!i) { li.classList.add("cs-me"); return; }
       var a = li.querySelector("a"); if (!a) return;
       var tx = a.textContent.trim(), k = /messen/i.test(tx) ? "mail" : /discuss/i.test(tx) ? "chat" : /notific/i.test(tx) ? "bell" : /ammin/i.test(tx) ? "key" : "dot";
@@ -449,7 +545,7 @@ var CS_ATLANTE = [
     });
     var q = mw.querySelector("form.search input[name=q]");
     if (q) q.setAttribute("placeholder", "Cerca\u2026");
-    window.addEventListener("scroll", function () { mw.classList.toggle("cs-scrolled", window.scrollY > 40); }, { passive: true });
+    buildMenu();
   }
   function toggleTheme() {
     var light = !H.classList.contains("cs-light");
@@ -469,14 +565,25 @@ var CS_ATLANTE = [
   }
 
   /* ---------- 3. l'ingresso: la finestra ad arco ---------- */
+  function archWin(cls, ph, w) {
+    return '<span class="cs-arch-frame' + (cls ? " " + cls : "") + '"><span class="cs-arch-pic" style="' + bgv(ph, w) + '"></span></span>';
+  }
   function buildIntro() {
     var t = today(), el = D.createElement("header");
+    function side(cls, ph, kick, name, sub, cat) {
+      return '<a class="cs-ar ' + cls + '" href="#c' + cat + '" data-cs-cat="c' + cat + '"><span class="cs-ar-win">' + archWin("", ph, 600) + "</span>" +
+        "<small>" + kick + "</small><b>" + name + "</b><em>" + sub + "</em></a>";
+    }
     el.className = "cs-intro";
-    el.innerHTML = '<div class="cs-intro-bg" style="' + bgv("velo", 2000) + '"></div><i class="cs-lily l"></i><i class="cs-lily r"></i>' +
+    el.innerHTML = '<div class="cs-intro-bg" style="' + bgv("velo", 2000) + '"></div>' +
       '<div class="cs-intro-in"><p class="cs-intro-k">gioco di ruolo &middot; fantasy originale</p>' +
-      '<div class="cs-arch">' + haloSVG() + '<div class="cs-arch-glow"></div><div class="cs-arch-frame"><div class="cs-arch-pic" style="' + bgv("hero", 1000) + '"></div></div>' + STAR.replace('class="cs-star"', 'class="cs-star s1"') + STAR.replace('class="cs-star"', 'class="cs-star s2"') + STAR.replace('class="cs-star"', 'class="cs-star s3"') + STAR.replace('class="cs-star"', 'class="cs-star s4"') + "</div>" +
+      '<div class="cs-tri">' +
+      side("is-l", "autunno", "a sud", "le corti", "il reame delle stagioni", "65123604") +
+      '<div class="cs-arch"><div class="cs-arch-glow"></div>' + archWin("is-main", "hero", 1000) + STAR.replace('class="cs-star"', 'class="cs-star s1"') + STAR.replace('class="cs-star"', 'class="cs-star s2"') + "</div>" +
+      side("is-r", "valdemora", "a nord", "l'impero", "i regni del ferro", "65123600") +
+      "</div>" +
       '<h1 class="cs-logo">cascadia</h1>' +
-      '<p class="cs-intro-sub cs-rib">la citt\u00e0 delle cento cascate</p>' +
+      '<p class="cs-intro-sub">la citt\u00e0 delle cento cascate</p>' +
       '<p class="cs-intro-date">' + t.d + " " + t.m + " &middot; " + t.s.t.toLowerCase() + " &middot; anno " + t.y + " del Patto</p>" +
       '<button type="button" class="cs-intro-go" data-cs-go="panel" aria-label="Entra">' + ico("down") + "</button></div>";
     var cont = $(".container");
@@ -492,7 +599,7 @@ var CS_ATLANTE = [
     if (!title) title = nav.length && !/^cascadia( gdr)?$/i.test(nav[nav.length - 1]) ? nav[nav.length - 1] : "Cascadia";
     var el = D.createElement("header");
     el.className = "cs-strip";
-    el.innerHTML = '<div class="cs-intro-bg" style="' + bgv("velo", 1800) + '"></div><a class="cs-strip-logo" href="/">cascadia</a><div class="cs-hbar"><span>cascadia</span><i>&bull;</i><span>' + esc(title.toLowerCase()) + "</span></div>";
+    el.innerHTML = '<div class="cs-intro-bg" style="' + bgv("velo", 1800) + '"></div><a class="cs-strip-logo" href="/">cascadia</a><div class="cs-hbar"><span class="cs-tab"><span>cascadia</span><i>&bull;</i><span>' + esc(title.toLowerCase()) + "</span></span></div>";
     var cont = $(".container");
     cont.parentNode.insertBefore(el, cont);
   }
@@ -519,66 +626,44 @@ var CS_ATLANTE = [
     return '<div class="cs-cell"><small class="cs-when">' + esc(L ? L.when : "ancora nessun messaggio") + '</small><a class="cs-cell-t" href="/?f=' + fid + '">' + esc(title) + "</a>" +
       '<span class="cs-cell-s">' + esc(L ? L.t : sub) + "</span>" + (L && L.who ? '<a class="cs-chip" href="' + esc(L.whoHref) + '">' + esc(L.who) + "</a>" : '<span class="cs-chip is-off">' + esc(kick) + "</span>") + "</div>";
   }
+  function sideCol(cls, kick, title, items, foot, ph) {
+    return '<aside class="cs-tp-side ' + cls + '" style="' + bgv(ph, 700) + '"><div class="cs-tp-h"><small>' + kick + "</small><b>" + title + "</b></div>" +
+      '<div class="cs-tp-list">' + items + '</div><small class="cs-p-crown">' + foot + "</small></aside>";
+  }
   function homePanel() {
     var M = CS_MONDO, T = M.trama, t = today(), S = CS_CONF.sez, k = seasonKey();
     var corti = M.corti.map(function (c) {
-      return '<button type="button" class="cs-court-sq' + (c.k === k ? " on" : "") + '" data-cs-atl="reame" title="' + esc(c.t) + '"><span style="' + bgv(c.k, 300) + '"></span><small>' + esc(c.sede) + "</small></button>";
+      return '<a class="cs-court-sq' + (c.k === k ? " on" : "") + '" href="/?f=' + c.fid + '" title="' + esc(c.t) + '"><span style="' + bgv(c.k, 300) + '"></span><small>' + esc(c.sede) + "</small><em>" + esc(c.t.replace(/^La Corte (di |d')/, "")) + "</em></a>";
     }).join("");
-    var h = '<section class="cs-panel" id="cs-panel"><div class="cs-hbar"><span>cascadia</span></div><div class="cs-frame">' +
-      '<div class="cs-p-grid">' +
-      '<div class="cs-p-txt"><h3>Il mondo</h3><div class="cs-scroll"><p>' + esc(M.lede) + "</p><p>" + esc(M.motto) + ' Si gioca con personaggi originali; l\'ambientazione \u00e8 ancora un concept, da decidere insieme.</p></div></div>' +
-      '<div class="cs-p-txt"><h3>Aggiornamenti</h3><div class="cs-scroll"><p><b>' + esc(T.t) + ".</b> " + esc(T.p[0]) + "</p><p>" + esc(T.p[1]) + "</p></div></div>" +
-      '<aside class="cs-p-corti" style="' + bgv("primavera", 700) + '"><h3>Le Corti</h3><div class="cs-p-sq">' + corti + '</div><small class="cs-p-crown">' + ico("hourglass") + "la Corona \u00e8 incrinata</small></aside>" +
+    var regni = M.regni.map(function (r) {
+      return '<a class="cs-court-sq" href="/?f=' + r.fid + '" title="' + esc(r.s) + '"><span style="' + bgv(r.k, 300) + '"></span><small>' + esc(r.t) + "</small><em>" + esc(r.cap) + "</em></a>";
+    }).join("");
+    var h = '<section class="cs-panel" id="cs-panel"><div class="cs-hbar"><span class="cs-tab"><span>cascadia</span></span></div><div class="cs-frame">' +
+      '<div class="cs-tp">' +
+      sideCol("is-sud", "a sud", "le corti", corti, ico("hourglass") + "la corona \u00e8 incrinata", "primavera") +
+      '<div class="cs-tp-mid">' +
+      '<div class="cs-tp-h is-mid"><small>nel mezzo</small><b>la citt\u00e0</b></div>' +
+      '<div class="cs-p-two"><div class="cs-p-txt"><h3>Il mondo</h3><div class="cs-scroll"><p>' + esc(M.lede) + "</p><p>" + esc(M.motto) + ' Si gioca con personaggi originali; l\'ambientazione \u00e8 ancora un concept, da decidere insieme.</p></div></div>' +
+      '<div class="cs-p-txt"><h3>Aggiornamenti</h3><div class="cs-scroll"><p><b>' + esc(T.t) + ".</b> " + esc(T.p[0]) + "</p><p>" + esc(T.p[1]) + "</p></div></div></div>" +
       guideHTML() +
       '<div class="cs-p-cells">' + cell("staff", "bacheca", S.bacheca, "Annunci e presentazioni") + cell("volti", "prestavolti", S.prestavolti, "I volti e le prenotazioni") + "</div>" +
+      "</div>" +
+      sideCol("is-nord", "a nord", "l'impero", regni, ico("spark") + esc(M.regni[0].motto.toLowerCase()), "ferro") +
+      "</div>" +
       '<div class="cs-p-alm"><div class="cs-alm-day"><big>' + t.d + "</big><span><b>" + t.m + "</b><small>" + t.s.t + " &middot; anno " + t.y + " d.P.</small></span></div>" +
       '<p class="cs-alm-line">' + esc(t.s.line) + "</p>" +
       '<div class="cs-alm-clocks">' + T.orologi.map(function (o) { return '<span title="' + esc(o.p) + '">' + clock(o.n, o.v) + "<small>" + esc(o.t) + "</small></span>"; }).join("") + "</div></div>" +
-      "</div>" +
       '<div class="cs-p-foot"><div class="cs-p-sched"><small class="cs-when">lo schedario</small><a class="cs-cell-t" href="/?f=' + S.schedario + '">scrivi la scheda</a><span class="cs-cell-s">Leggi l\'Atlante, scegli un volto, presenta il tuo personaggio.</span></div>' +
       '<nav class="cs-p-links"><a href="/?f=' + S.approvate + '">approvate</a><a href="/?f=' + S.richieste + '">richieste</a><a href="/?f=' + S.chiacchiere + '">chiacchiere</a><a href="/?f=' + S.alleanze + '">alleanze</a><button type="button" data-cs-atl="decidere">da decidere</button></nav></div>' +
       "</div></section>";
     return h;
   }
 
-  /* ---------- 5b. la fascia dell'atlante: una miniatura del mese, la parola vermiglia ---------- */
-  /* miniature dei Tr\u00e8s Riches Heures (XV sec., pubblico dominio), una per stagione */
-  var MINIA = {
-    inverno: "Les_Tr%C3%A8s_Riches_Heures_du_duc_de_Berry_f%C3%A9vrier.jpg",
-    primavera: "Les_Tr%C3%A8s_Riches_Heures_du_duc_de_Berry_avril.jpg",
-    estate: "Les_Tr%C3%A8s_Riches_Heures_du_duc_de_Berry_juin.jpg",
-    autunno: "Les_Tr%C3%A8s_Riches_Heures_du_duc_de_Berry_octobre.jpg"
-  };
-  function miniaUrl(k, w) { return "https://commons.wikimedia.org/wiki/Special:FilePath/" + (MINIA[k] || MINIA.inverno) + "?width=" + (w || 1200); }
+  /* ---------- 5b. la fascia dell'atlante: la parola e' una finestra sulla cascata a colori ---------- */
   function guideHTML() {
-    var cap = "conosci il mondo prima di giurargli fedelt\u00e0";
-    return '<button type="button" class="cs-guide cs-gm" data-cs-atl="patto" style="--img:url(\'' + miniaUrl(seasonKey(), 1400) + '\')">' +
-      '<span class="cs-gm-w">atlante</span><span class="cs-rib cs-gm-cap">' + cap + "</span></button>";
+    return '<button type="button" class="cs-guide cs-gv" data-cs-atl="patto" style="' + bgv("hero", 1400) + '"><span class="cs-gv-rain"></span><span class="cs-gv-w">atlante</span>' +
+      '<span class="cs-gv-cap">' + STAR + "<span>conosci il mondo prima di giurargli fedelt\u00e0</span>" + STAR + "</span></button>";
   }
-  /* il titolo a lettere ritagliate: ogni lettera un ritaglio diverso */
-  function ransom(txt) {
-    var k = 0;
-    return String(txt).split("").map(function (ch) {
-      if (ch === " ") return '<i class="rs-sp"> </i>';
-      var c = "rs r" + (k % 5), rot = [-3, 2, -1, 3, -2, 1, 0][k % 7];
-      k++;
-      return '<i class="' + c + '" style="--rt:' + rot + 'deg">' + esc(ch) + "</i>";
-    }).join("");
-  }
-  /* l'aureola a vetrata dietro l'arco */
-  function haloSVG() {
-    function P(a, r) { var t = (a - 90) * Math.PI / 180; return (r * Math.cos(t)).toFixed(1) + " " + (r * Math.sin(t)).toFixed(1); }
-    function cell(a0, a1, r0, r1, cls) {
-      return '<path class="' + cls + '" d="M' + P(a0, r0) + "L" + P(a0, r1) + "A" + r1 + " " + r1 + " 0 0 1 " + P(a1, r1) + "L" + P(a1, r0) + "A" + r0 + " " + r0 + " 0 0 0 " + P(a0, r0) + 'Z"/>';
-    }
-    var h = "", i;
-    for (i = 0; i < 24; i++) h += cell(i * 15, i * 15 + 15, 158, 196, "g" + (i % 4));
-    for (i = 0; i < 12; i++) h += cell(i * 30, i * 30 + 30, 62, 158, i % 2 ? "ga" : "gb");
-    for (i = 0; i < 24; i++) h += '<circle class="dot" cx="' + P(i * 15, 203).split(" ")[0] + '" cy="' + P(i * 15, 203).split(" ")[1] + '" r="3"/>';
-    return '<svg class="cs-halo" viewBox="-212 -212 424 424" aria-hidden="true"><circle class="rim" r="209"/>' + h + '<circle class="gc" r="62"/></svg>';
-  }
-
-  /* ---------- 6. le sezioni: divisori e schede ---------- */
   function hexA(h, a) { var n = parseInt(h.slice(1), 16); return "rgba(" + (n >> 16) + "," + (n >> 8 & 255) + "," + (n & 255) + "," + a + ")"; }
   function decorateBoard() {
     $$("ul.board > li.skin_tbl, .skin_tbl[id^=c]").forEach(function (cat) {
@@ -588,7 +673,7 @@ var CS_ATLANTE = [
       var name = info ? info[0] : (t ? t.textContent.trim().toLowerCase() : "");
       var div = D.createElement("div");
       div.className = "cs-div";
-      div.innerHTML = '<i class="cs-arrow" aria-hidden="true"></i><span><b class="cs-ransom" aria-label="' + esc(name) + '">' + ransom(name) + "</b>" + (info ? "<small>" + esc(info[1]) + "</small>" : "") + "</span>";
+      div.innerHTML = '<span class="cs-tab"><b>' + esc(name) + "</b>" + (info ? "<small>" + esc(info[1]) + "</small>" : "") + "</span>";
       cat.insertBefore(div, cat.firstChild);
       if (info) { cat.style.setProperty("--g1", info[2]); cat.style.setProperty("--g2", info[3]); }
       if (t) t.setAttribute("data-cs-name", name);
@@ -609,13 +694,13 @@ var CS_ATLANTE = [
       if (P.g) { li.style.setProperty("--g1", P.g[0]); li.style.setProperty("--g2", P.g[1]); }
       var card = D.createElement("div");
       card.className = "cs-sc";
-      card.innerHTML = '<a class="cs-sc-strip" href="' + esc(a.getAttribute("href")) + '" style="' + bgv(P.p, 400) + '" tabindex="-1" aria-hidden="true"></a>' +
+      card.innerHTML = '<a class="cs-sc-win" href="' + esc(a.getAttribute("href")) + '" tabindex="-1" aria-hidden="true">' + archWin("", P.p, 400) + "</a>" +
         '<div class="cs-sc-in"><a class="cs-sc-t" href="' + esc(a.getAttribute("href")) + '">' + esc(a.textContent.trim().toLowerCase()) + "</a>" +
         '<div class="cs-sc-chips"><span>' + esc(tp ? tp.textContent.trim() : "0") + " discussioni</span><span>" + esc(rp ? rp.textContent.trim() : "0") + " risposte</span>" + (li.classList.contains("on") ? '<span class="is-new">nuovo</span>' : "") + "</div>" +
         (desc ? '<p class="cs-sc-d">' + desc.innerHTML + "</p>" : "") +
         (subs.length ? '<div class="cs-sc-subs">' + subs.map(function (s) { return '<a href="' + esc(s.getAttribute("href")) + '">' + esc(s.textContent.trim()) + "</a>"; }).join("") + "</div>" : "") +
-        (w ? '<a class="cs-last" href="' + esc(w.getAttribute("href")) + '"><span class="cs-last-av" style="' + bgv(P.p, 160) + '"></span><span class="cs-last-bar"><b>' + esc(w.textContent.trim()) + "</b><small>" + esc(who ? who.textContent.trim() : "") + (when ? " \u2726 " + esc(when.textContent.trim()) : "") + "</small></span></a>"
-           : '<span class="cs-last is-empty"><span class="cs-last-av" style="' + bgv(P.p, 160) + '"></span><span class="cs-last-bar"><b>nessuna giocata, per ora</b></span></span>') +
+        (w ? '<a class="cs-last" href="' + esc(w.getAttribute("href")) + '"><small>ultima</small><b>' + esc(w.textContent.trim()) + "</b><em>" + esc(who ? who.textContent.trim() : "") + (when ? " &middot; " + esc(when.textContent.trim()) : "") + "</em></a>"
+           : '<span class="cs-last is-empty"><small>ultima</small><b>nessuna giocata, per ora</b></span>') +
         "</div>";
       li.appendChild(card);
       li.classList.add("cs-sec");
@@ -909,7 +994,7 @@ var CS_ATLANTE = [
       var side = '<aside class="cs-atl-side"><a class="cs-atl-logo" href="/">cascadia</a>' + GROUPS.map(function (g) {
         return "<h3>" + esc(g[0]) + "</h3><ul>" + g[1].map(function (cid) { var i = chIndex(cid); return '<li><button type="button" data-go="' + i + '">' + STAR + "<span>" + esc(CS_ATLANTE[i].t) + "</span></button></li>"; }).join("") + "</ul>";
       }).join("") + "</aside>";
-      atl = overlay("cs-atl-ov", '<div class="cs-atl"><div class="cs-hbar"><span>cascadia</span><i>&bull;</i><span>atlante</span></div><div class="cs-atl-frame">' + side + '<main class="cs-atl-main"></main></div></div>', "L'Atlante di Cascadia");
+      atl = overlay("cs-atl-ov", '<div class="cs-atl"><div class="cs-hbar"><span class="cs-tab"><span>cascadia</span><i>&bull;</i><span>atlante</span></span></div><div class="cs-atl-frame">' + side + '<main class="cs-atl-main"></main></div></div>', "L'Atlante di Cascadia");
       atl.addEventListener("click", function (e) {
         var b = e.target.closest("[data-go]"); if (b) { showCh(+b.getAttribute("data-go")); return; }
         var c = e.target.closest("[data-go-ch]"); if (c) showCh(chIndex(c.getAttribute("data-go-ch")));
@@ -924,7 +1009,7 @@ var CS_ATLANTE = [
     main.innerHTML = chapterHTML(i);
     var m = main.querySelector("[data-cs-map]"); if (m) mountMap(m);
     var w = main.querySelector("[data-cs-wheel]"); if (w) mountWheel(w);
-    atl.querySelector(".cs-atl").scrollTop = 0; main.scrollTop = 0;
+    atl.querySelector(".cs-atl").scrollTop = 0; main.scrollTop = 0; var bd = main.querySelector(".cs-atl-body"); if (bd) bd.scrollTop = 0;
     $$(".cs-atl-side [data-go]", atl).forEach(function (b) { b.classList.toggle("on", +b.getAttribute("data-go") === i); });
     if (history.replaceState) history.replaceState(null, "", location.pathname + location.search + "#atlante-" + CS_ATLANTE[i].id);
   }
@@ -971,6 +1056,12 @@ var CS_ATLANTE = [
     if (a) { e.preventDefault(); openAtlante(a.getAttribute("data-cs-atl")); return; }
     if (e.target.closest("[data-cs-ruota]")) { e.preventDefault(); openRuota(); return; }
     if (e.target.closest("[data-cs-theme]")) { e.preventDefault(); toggleTheme(); return; }
+    var pp = e.target.closest("[data-cs-pop]");
+    if (pp) { e.preventDefault(); var v = pp.getAttribute("data-cs-pop"); if (v === "cerca") popSearch(); else popMenu(+v); return; }
+    var gm = e.target.closest("[data-cs-mi]");
+    if (gm) { e.preventDefault(); var mm = MENU[+gm.getAttribute("data-cs-mi")]; if (mm) mm.a.click(); return; }
+    var ct = e.target.closest("[data-cs-cat]");
+    if (ct) { var cc = D.getElementById(ct.getAttribute("data-cs-cat")); if (cc) { e.preventDefault(); cc.scrollIntoView({ behavior: "smooth", block: "start" }); } return; }
     var g = e.target.closest("[data-cs-go]");
     if (g) {
       var k = g.getAttribute("data-cs-go");
@@ -980,7 +1071,7 @@ var CS_ATLANTE = [
     }
   });
   D.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") $$(".cs-ov.on").forEach(function (o) { close(o); });
+    if (e.key === "Escape") { popClose(); $$(".cs-ov.on").forEach(function (o) { close(o); }); }
     if (atl && atl.classList.contains("on") && (e.key === "ArrowRight" || e.key === "ArrowLeft") && !/input|textarea/i.test(e.target.tagName || "")) {
       var n = atlCur + (e.key === "ArrowRight" ? 1 : -1);
       if (n >= 0 && n < CS_ATLANTE.length) showCh(n);
