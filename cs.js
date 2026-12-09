@@ -368,6 +368,7 @@ var CS_ATLANTE = [
     mail: "M3 6h18v12H3zM3 7l9 6 9-6",
     chat: "M4 5h16v11H9l-5 4zM8 9h8M8 12h5",
     key: "M14 10a4 4 0 1 0-3.5 4L9 15.5V18H7v2H4v-3l6.5-6.5M15 7h.01",
+    fx: "M12 3l1.6 5.4L19 10l-5.4 1.6L12 17l-1.6-5.4L5 10l5.4-1.6zM18.5 15l.7 2.3 2.3.7-2.3.7-.7 2.3-.7-2.3-2.3-.7 2.3-.7zM5.5 2.5l.5 1.6 1.6.5-1.6.5-.5 1.6-.5-1.6-1.6-.5 1.6-.5z",
     sun: "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4",
     moon: "M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z",
     close: "M6 6l12 12M18 6L6 18",
@@ -434,6 +435,7 @@ var CS_ATLANTE = [
       '<span class="cs-rail-sp"></span>' +
       '<button type="button" data-cs-go="up"' + tip("Su") + ">" + ico("up") + "</button>" +
       '<button type="button" data-cs-theme="1"' + tip("Giorno o notte") + ">" + ico(H.classList.contains("cs-light") ? "moon" : "sun") + "</button>" +
+      '<button type="button" data-cs-fx="1"' + (fxOff() ? ' class="off"' : "") + tip(fxOff() ? "effetti: spenti" : "effetti: accesi") + ">" + ico("fx") + "</button>" +
       '<button type="button" data-cs-go="down"' + tip("Gi\u00f9") + ">" + ico("down") + "</button>";
     D.body.appendChild(r);
   }
@@ -505,7 +507,7 @@ var CS_ATLANTE = [
     pop.classList.add("on");
     var f = pop.querySelector("input"); if (f) setTimeout(function () { f.focus(); }, 60);
   }
-  function popClose() { if (pop) pop.classList.remove("on"); }
+  function popClose() { if (pop) pop.classList.remove("on"); if (startFx.wake) startFx.wake(); }
   function popMenu(i) {
     var m = MENU[i]; if (!m) return;
     var head = m.k === "me"
@@ -559,26 +561,41 @@ var CS_ATLANTE = [
     if ($(".cs-sky")) return;
     var s = D.createElement("div");
     s.className = "cs-sky"; s.setAttribute("aria-hidden", "true");
-    s.innerHTML = '<i class="cs-sky-img" style="' + bgv("velo", 2000) + '"></i><i class="cs-mist m1"></i><i class="cs-mist m2"></i><i class="cs-mist m3"></i><i class="cs-tint"></i><i class="cs-shade"></i><canvas class="cs-fx"></canvas>';
+    s.innerHTML = '<i class="cs-sky-img" style="' + bgv("velo", 1600) + '"></i><i class="cs-mist m1"></i><i class="cs-mist m2"></i><i class="cs-tint"></i><i class="cs-shade"></i><i class="cs-dark"></i><canvas class="cs-fx"></canvas>';
     D.body.insertBefore(s, D.body.firstChild);
-    var raf = 0;
+    /* lo scroll muove solo questi cinque pezzi, con transform e opacity: niente ricalcolo della pagina */
+    var img = $(".cs-sky-img", s), m = $$(".cs-mist", s), sh = $(".cs-shade", s), dk = $(".cs-dark", s), raf = 0, lastY = -1, lastP = -1;
     function upd() {
       raf = 0;
       var y = window.scrollY, vh = window.innerHeight || 800;
-      H.style.setProperty("--sp", Math.min(1, y / vh).toFixed(3));
-      H.style.setProperty("--m1", (-(y * .18) % vh).toFixed(1) + "px");
-      H.style.setProperty("--m2", (-(y * .32) % vh).toFixed(1) + "px");
-      H.style.setProperty("--m3", (-(y * .5) % vh).toFixed(1) + "px");
+      if (y === lastY) return;
+      lastY = y;
+      var sp = Math.min(1, y / vh);
+      m[0].style.transform = "translate3d(0," + (-(y * .2) % vh).toFixed(0) + "px,0)";
+      m[1].style.transform = "translate3d(0," + (-(y * .45) % vh).toFixed(0) + "px,0)";
+      if (sp === lastP && sp === 1) return;
+      lastP = sp;
+      img.style.transform = "translate3d(0," + (-40 * sp).toFixed(1) + "px,0) scale(" + (1.02 + sp * .07).toFixed(3) + ")";
+      sh.style.opacity = (.55 + sp * .45).toFixed(2);
+      dk.style.opacity = (sp * (H.getAttribute("data-zone") === "grigio" ? .5 : .35)).toFixed(2);
+      m[0].style.opacity = m[1].style.opacity = (.45 + sp * .55).toFixed(2);
     }
     window.addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
-    window.addEventListener("resize", upd);
+    window.addEventListener("resize", function () { lastY = lastP = -1; upd(); });
     upd();
     startFx(s.querySelector(".cs-fx"));
+  }
+  /* effetti: si possono spegnere dal rail; si spengono da soli se il computer arranca */
+  function fxOff() { return H.classList.contains("cs-lite"); }
+  function setLite(on, save) {
+    H.classList.toggle("cs-lite", on);
+    if (save) store("lite", on ? "1" : "0");
+    $$("[data-cs-fx]").forEach(function (b) { b.classList.toggle("off", on); var t = on ? "effetti: spenti" : "effetti: accesi"; b.setAttribute("data-tip", t); b.title = t; });
   }
   /* neve, petali, lucciole, foglie; scintille nell'Impero, cenere nel grigio */
   function startFx(cv) {
     if (!cv || !cv.getContext || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
-    var ctx = cv.getContext("2d"), dpr = Math.min(2, window.devicePixelRatio || 1), W = 0, Hh = 0, P = [], N = window.innerWidth < 820 ? 26 : 64;
+    var ctx = cv.getContext("2d"), dpr = 1, W = 0, Hh = 0, P = [], N = window.innerWidth < 820 ? 18 : 40, last = 0, live = false, ticks = [], t0 = 0;
     function size() { W = cv.width = Math.round(window.innerWidth * dpr); Hh = cv.height = Math.round(window.innerHeight * dpr); }
     size(); window.addEventListener("resize", size);
     function mode() {
@@ -605,13 +622,23 @@ var CS_ATLANTE = [
       if (m === "petal") return "rgba(232,166,186," + (.85 * a) + ")";
       return "rgba(206,118,60," + (.85 * a) + ")";
     }
-    function frame() {
-      if (!D.hidden) {
+    /* 30 fotogrammi al secondo bastano alla neve; si ferma se gli effetti sono spenti, se c'e' una finestra aperta o la scheda e' nascosta */
+    function frame(t) {
+      if (fxOff() || D.hidden || $(".cs-ov.on, .cs-pop.on")) { live = false; ctx.clearRect(0, 0, W, Hh); return; }
+      requestAnimationFrame(frame);
+      /* nei primi secondi misura: se il computer non tiene il passo, spegne gli effetti da solo */
+      if (t0 && t - t0 > 1500 && t - t0 < 4500) ticks.push(t - (frame.p || t));
+      else if (ticks.length > 20 && store("lite") === null) { ticks.sort(function (a, b) { return a - b; }); if (ticks[ticks.length >> 1] > 34) setLite(true, false); ticks = []; }
+      frame.p = t;
+      if (t - last < 32) return;
+      var k = last ? Math.min(3, (t - last) / 16.7) : 2;
+      last = t;
+      {
         ctx.clearRect(0, 0, W, Hh);
         for (var i = 0; i < P.length; i++) {
           var p = P[i];
-          p.a += p.s; p.t += 1; p.rot += .015;
-          p.x += p.vx + Math.sin(p.a) * .35 * dpr; p.y += p.vy;
+          p.a += p.s * k; p.t += k; p.rot += .015 * k;
+          p.x += (p.vx + Math.sin(p.a) * .35) * k; p.y += p.vy * k;
           if (p.y > Hh + 20 * dpr || p.y < -24 * dpr || p.x < -30 || p.x > W + 30) { spawn(p, false); continue; }
           var a = 1;
           if (p.m === "spark") a = Math.max(0, Math.min(1, (p.y / Hh) * 1.3)) * (.6 + .4 * Math.sin(p.t * .3));
@@ -624,13 +651,15 @@ var CS_ATLANTE = [
           if (p.m === "spark" || p.m === "firefly") { ctx.fillStyle = col(p.m, a * .18); ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 4, 0, 6.283); ctx.fill(); }
         }
       }
-      requestAnimationFrame(frame);
     }
-    requestAnimationFrame(frame);
+    function wake() { if (!live && !fxOff() && !D.hidden && !$(".cs-ov.on, .cs-pop.on")) { live = true; requestAnimationFrame(frame); } }
+    startFx.wake = wake;
+    D.addEventListener("visibilitychange", wake);
+    t0 = performance.now(); wake();
   }
   /* un cerchio d'acqua dove clicchi */
   function ripple(e) {
-    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (fxOff()) return;
     var r = D.createElement("i");
     r.className = "cs-drop-ring"; r.style.left = e.clientX + "px"; r.style.top = e.clientY + "px";
     D.body.appendChild(r);
@@ -709,6 +738,52 @@ var CS_ATLANTE = [
     if (f >= 65123608 && f <= 65123609) return "grigio";
     return "acqua";
   }
+  function catOfFid(f) {
+    f = +f || 0;
+    if (f >= 65123594 && f <= 65123599) return "c65123594";
+    if (f >= 65123600 && f <= 65123603) return "c65123600";
+    if (f >= 65123604 && f <= 65123607) return "c65123604";
+    if (f >= 65123608 && f <= 65123609) return "c65123608";
+    if (f >= 65123610) return "c65123610";
+    return "c65102372";
+  }
+  /* la soglia: in cima a ogni sezione, la sua finestra, il suo materiale, la porta per aprire una giocata */
+  function buildSoglia() {
+    var q = params(), fid = q.f, forum = $(".forum"), tbl = forum && forum.querySelector(".skin_tbl");
+    if (!fid || !tbl || $(".cs-soglia")) return;
+    var rl = +fid >= 65123594 && +fid <= 65123609 ? realmOfFid(fid) : "neutro", cid = catOfFid(fid), info = CS_CONF.cat[cid];
+    var P = CS_CONF.pic[fid] || { p: "velo" }, mt = tbl.querySelector(".mtitle"), name = mt ? mt.textContent.trim() : "";
+    var desc = ""; try { desc = (JSON.parse(store("descs") || "{}"))[fid] || ""; } catch (e) {}
+    if (!desc && window.CS_MONDO) {
+      var all = [].concat(CS_MONDO.quartieri || [], CS_MONDO.regni || [], CS_MONDO.corti || []);
+      for (var k = 0; k < all.length; k++) if (all[k].fid === fid) { desc = all[k].s ? all[k].s + "." : ""; break; }
+    }
+    var lab = $(".title.bottom label"), tot = lab ? ((lab.textContent.match(/su\s+(\d+)/) || [])[1] || "") : "";
+    var nt = tot || String($$(".big_list > li.cs-topic", forum).length);
+    var newA = $(".navsub.top .buttons a[href*='act=Post'], .navsub.top .buttons a");
+    var game = rl !== "neutro", word = game ? (nt === "1" ? "giocata" : "giocate") : (nt === "1" ? "discussione" : "discussioni");
+    var deco = rl === "ferro" ? ironCorners() : rl === "fascino" ? vineSVG(+fid % 97 + 3, 300) : rl === "acqua" ? rippleSVG() : rl === "grigio" ? crackSVG() : "";
+    var el = D.createElement("section");
+    el.className = "cs-soglia"; el.setAttribute("data-realm", rl);
+    if (P.g) { el.style.setProperty("--g1", P.g[0]); el.style.setProperty("--g2", P.g[1]); } else if (info) { el.style.setProperty("--g1", info[2]); el.style.setProperty("--g2", info[3]); }
+    el.innerHTML = '<div class="cs-sg-deco" aria-hidden="true">' + deco + "</div>" +
+      '<span class="cs-sc-win cs-sg-win" aria-hidden="true">' + archWin("", P.p, 700) + "</span>" +
+      '<div class="cs-sg-in">' +
+        (info ? '<a class="cs-sg-k" href="/#' + cid + '">' + esc(info[0]) + "<span>&middot;</span>" + esc(info[1].replace(/^si gioca\s*\u00b7\s*/i, "")) + "</a>" : "") +
+        '<h1 class="cs-sc-t cs-sg-t">' + esc(name.toLowerCase()) + "</h1>" +
+        (desc ? '<p class="cs-sg-d">' + esc(desc) + "</p>" : "") +
+        '<div class="cs-sg-foot"><span class="cs-sg-n"><b>' + esc(nt) + "</b>" + word + "</span>" +
+        (newA ? '<a class="cs-sg-go" href="' + esc(newA.getAttribute("href")) + '">' + (game ? "apri una giocata" : "nuova discussione") + "</a>" : "") + "</div>" +
+      "</div>";
+    forum.parentNode.insertBefore(el, forum);
+    H.classList.add("cs-has-soglia");
+    if (game) H.classList.add("cs-game");
+    /* nessuna discussione: un invito, non un vuoto */
+    $$(".big_list > li.cs-empty", forum).forEach(function (li) {
+      li.innerHTML = '<div class="cs-wait"><b>' + (game ? "nessuna giocata, per ora" : "ancora niente qui") + "</b><small>" + (game ? "la porta \u00e8 aperta: la prima storia di questo posto pu\u00f2 essere la tua" : "scrivi tu la prima") + "</small>" +
+        (newA ? '<a href="' + esc(newA.getAttribute("href")) + '">' + (game ? "apri la prima giocata" : "scrivi") + "</a>" : "") + "</div>";
+    });
+  }
   function rnd(seed) { var s = seed; return function () { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
   /* un ramo che sale: fusto, foglie, fiori che sbocciano al passaggio */
   function vineSVG(seed, h) {
@@ -739,7 +814,7 @@ var CS_ATLANTE = [
   }
   /* cerchi d'acqua (la citta') */
   function rippleSVG() {
-    return '<svg class="cs-ripples" viewBox="-100 -30 200 60" aria-hidden="true"><ellipse rx="60" ry="9"/><ellipse rx="60" ry="9"/><ellipse rx="60" ry="9"/></svg>';
+    return '<span class="cs-ripples" aria-hidden="true"><i></i><i></i><i></i></span>';
   }
   /* le crepe del grigio */
   function crackSVG() {
@@ -815,7 +890,10 @@ var CS_ATLANTE = [
       var list = cat.querySelector(".big_list");
       if (list) {
         list.classList.add("cs-grid");
-        if (list.children.length % 2) list.classList.add("cs-odd");
+        var n = list.querySelectorAll(":scope > li[id^=f]").length;
+        /* le sezioni di gioco diventano porte in fila: 3 per riga, 4 se sono quattro, 2 larghe se sono due */
+        if (rl !== "neutro" && n) { list.classList.add("cs-portals"); list.setAttribute("data-n", n === 4 ? 4 : n === 2 ? 2 : n === 1 ? 1 : 3); }
+        else if (list.children.length % 2) list.classList.add("cs-odd");
       }
     });
     $$(".big_list > li[id^=f]").forEach(function (li) {
@@ -827,8 +905,25 @@ var CS_ATLANTE = [
       var subs = $$(".bb a", li).filter(function (x) { return x !== a && /[?&]f=\d+/.test(x.getAttribute("href") || ""); });
       var w = li.querySelector(".zz .where a"), who = li.querySelector(".zz .who a"), when = li.querySelector(".zz .when");
       if (P.g) { li.style.setProperty("--g1", P.g[0]); li.style.setProperty("--g2", P.g[1]); }
+      var portal = li.parentNode && li.parentNode.classList.contains("cs-portals");
+      var nt = tp ? tp.textContent.trim() : "0", nr = rp ? rp.textContent.trim() : "0", isNew = li.classList.contains("on");
+      if (desc) { try { var dd = JSON.parse(store("descs") || "{}"); if (dd[fid] !== desc.textContent.trim()) { dd[fid] = desc.textContent.trim(); store("descs", JSON.stringify(dd)); } } catch (e) {} }
       var card = D.createElement("div");
-      card.className = "cs-sc";
+      card.className = "cs-sc" + (portal ? " cs-portal" : "");
+      if (portal) {
+        var href = esc(a.getAttribute("href"));
+        card.innerHTML = '<a class="cs-sc-win" href="' + href + '" tabindex="-1" aria-hidden="true">' + archWin("", P.p, 600) +
+          '<span class="cs-pt-badge">' + (isNew ? '<i class="cs-pt-new" title="messaggi nuovi"></i>' : "") + "<b>" + esc(nt) + "</b> " + (nt === "1" ? "giocata" : "giocate") + " <span>&middot;</span> <b>" + esc(nr) + "</b> " + (nr === "1" ? "risposta" : "risposte") + "</span></a>" +
+          '<div class="cs-sc-in"><a class="cs-sc-t" href="' + href + '">' + esc(a.textContent.trim().toLowerCase()) + "</a>" +
+          (desc ? '<p class="cs-sc-d">' + desc.innerHTML + "</p>" : "") +
+          (subs.length ? '<div class="cs-sc-subs">' + subs.map(function (s) { return '<a href="' + esc(s.getAttribute("href")) + '">' + esc(s.textContent.trim()) + "</a>"; }).join("") + "</div>" : "") +
+          (w ? '<a class="cs-last" href="' + esc(w.getAttribute("href")) + '"><small>ultima giocata</small><b>' + esc(w.textContent.trim()) + "</b><em>" + esc(who ? who.textContent.trim() : "") + (when ? " &middot; " + esc(when.textContent.trim()) : "") + "</em></a>"
+             : '<span class="cs-last is-empty"><small>ultima giocata</small><b>la porta aspetta la prima</b></span>') +
+          "</div>";
+        li.appendChild(card);
+        li.classList.add("cs-sec");
+        return;
+      }
       card.innerHTML = '<a class="cs-sc-win" href="' + esc(a.getAttribute("href")) + '" tabindex="-1" aria-hidden="true">' + archWin("", P.p, 400) + "</a>" +
         '<div class="cs-sc-in"><a class="cs-sc-t" href="' + esc(a.getAttribute("href")) + '">' + esc(a.textContent.trim().toLowerCase()) + "</a>" +
         '<div class="cs-sc-chips"><span>' + esc(tp ? tp.textContent.trim() : "0") + " discussioni</span><span>" + esc(rp ? rp.textContent.trim() : "0") + " risposte</span>" + (li.classList.contains("on") ? '<span class="is-new">nuovo</span>' : "") + "</div>" +
@@ -861,14 +956,22 @@ var CS_ATLANTE = [
       var a = e.target.closest("a"); if (!a) return; e.preventDefault();
       var t = D.getElementById(a.getAttribute("data-cs-idx")); if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 20, behavior: "smooth" });
     });
+    /* si aggiorna una volta per fotogramma, e tocca la pagina solo quando cambia qualcosa */
+    var els = items.map(function (it) { return D.getElementById(it[0]); }), links = $$("a", nav), was = "", shown = null, sraf = 0;
     function spy() {
-      var cur = items[0][0];
-      items.forEach(function (it) { var el = D.getElementById(it[0]); if (el && el.getBoundingClientRect().top < window.innerHeight * .45) cur = it[0]; });
-      $$("a", nav).forEach(function (a) { a.classList.toggle("on", a.getAttribute("data-cs-idx") === cur); });
-      H.setAttribute("data-zone", REALM[cur] || "acqua");
-      nav.classList.toggle("show", window.scrollY > window.innerHeight * .5);
+      sraf = 0;
+      var cur = items[0][0], lim = window.innerHeight * .45;
+      for (var i = 0; i < els.length; i++) if (els[i] && els[i].getBoundingClientRect().top < lim) cur = items[i][0];
+      if (cur !== was) {
+        was = cur;
+        links.forEach(function (a) { a.classList.toggle("on", a.getAttribute("data-cs-idx") === cur); });
+        var z = REALM[cur] || "acqua";
+        if (H.getAttribute("data-zone") !== z) H.setAttribute("data-zone", z);
+      }
+      var sh = window.scrollY > window.innerHeight * .5;
+      if (sh !== shown) { shown = sh; nav.classList.toggle("show", sh); }
     }
-    window.addEventListener("scroll", spy, { passive: true }); spy();
+    window.addEventListener("scroll", function () { if (!sraf) sraf = requestAnimationFrame(spy); }, { passive: true }); spy();
   }
 
   /* ---------- 7. la Ruota (menu) ---------- */
@@ -914,9 +1017,10 @@ var CS_ATLANTE = [
     D.body.appendChild(o);
     return o;
   }
-  function open(o) { o.classList.add("on"); D.body.style.overflow = "hidden"; }
+  function lockScroll() { D.body.style.overflow = $(".cs-ov.on") ? "hidden" : ""; if (startFx.wake) startFx.wake(); }
+  function open(o) { o.classList.add("on"); lockScroll(); }
   function close(o) {
-    o.classList.remove("on"); D.body.style.overflow = "";
+    o.classList.remove("on"); lockScroll();
     if (/^#atlante/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
   }
 
@@ -1094,7 +1198,7 @@ var CS_ATLANTE = [
     return '<div class="cs-tile' + (o.cls ? " " + o.cls : "") + '">' + (o.img ? '<div class="cs-tile-pic" style="' + bgv(o.img, 700) + '"></div>' : "") + '<div class="cs-tile-in"><b>' + esc(o.t) + "</b>" + (o.s ? "<small>" + esc(o.s) + "</small>" : "") + "<p>" + esc(o.p) + "</p>" + (o.e ? "<em>" + esc(o.e) + "</em>" : "") + "</div></div>";
   }
   function grid(items) { return '<div class="cs-grid2">' + items.join("") + "</div>"; }
-  function framed(title, inner) { return '<div class="cs-box"><div class="cs-box-h"><i>\u25c6</i>' + esc(title) + "<i>\u25c6</i></div>" + '<div class="cs-box-in">' + inner + "</div></div>"; }
+  function framed(title, inner, cls) { return '<section class="cs-at-sec' + (cls ? " " + cls : "") + '"><h3 class="cs-at-h"><span>' + esc(title) + "</span></h3>" + inner + "</section>"; }
   function block(b, first) {
     var M = CS_MONDO, h = "";
     if (b.p) h += '<p' + (first ? ' class="cs-drop"' : "") + ">" + esc(b.p) + "</p>";
@@ -1117,20 +1221,34 @@ var CS_ATLANTE = [
     var t = b.h || auto;
     return t ? framed(t, h, b.map || b.courts ? "is-wide" : "") : h;
   }
+  /* ogni capitolo ha il materiale del suo luogo */
+  var CH_REALM = { patto: "acqua", citta: "acqua", ferro: "ferro", reame: "fascino", grigio: "grigio", trama: "grigio" };
+  function roman(n) { return ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"][n] || String(n + 1); }
   function chapterHTML(i) {
-    var c = CS_ATLANTE[i], prev = CS_ATLANTE[i - 1], next = CS_ATLANTE[i + 1];
-    var intro = '<p class="cs-drop">' + esc(c.lede) + "</p>";
-    return '<div class="cs-atl-head" style="' + bgv(c.foto, 1600) + '"><h2>' + esc(c.t.replace(/^(Il |La |L'|Le |I |Chi )/, function (m) { return m; }).toLowerCase()) + '</h2></div><div class="cs-atl-body">' +
-      framed(c.kick, intro) + c.blocks.map(function (b) { return block(b, false); }).join("") +
-      '<div class="cs-atl-nav">' + (prev ? '<button type="button" data-go="' + (i - 1) + '">' + ico("left") + "<span>" + esc(prev.t) + "</span></button>" : "<span></span>") +
-      (next ? '<button type="button" data-go="' + (i + 1) + '"><span>' + esc(next.t) + "</span>" + ico("right") + "</button>" : "") + '</div><p class="cs-atl-cred">cascadia &middot; atlante del concept</p></div>';
+    var c = CS_ATLANTE[i], prev = CS_ATLANTE[i - 1], next = CS_ATLANTE[i + 1], rl = CH_REALM[c.id] || "neutro";
+    var deco = rl === "ferro" ? ironCorners() : rl === "fascino" ? vineSVG(i * 7 + 5, 420) + vineSVG(i * 7 + 11, 420) : rl === "acqua" ? rippleSVG() : rl === "grigio" ? crackSVG() : "";
+    var left = '<aside class="cs-at-left" data-realm="' + rl + '"><div class="cs-at-deco" aria-hidden="true">' + deco + "</div>" +
+      '<span class="cs-sc-win cs-at-win" aria-hidden="true">' + archWin("", c.foto, 900) + "</span>" +
+      '<small class="cs-at-k">' + esc(c.kick) + "</small>" +
+      '<h2 class="cs-sc-t cs-at-t">' + esc(c.t.toLowerCase()) + "</h2>" +
+      '<p class="cs-at-lede">' + esc(c.lede) + "</p>" +
+      '<nav class="cs-at-pn">' + (prev ? '<button type="button" data-go="' + (i - 1) + '">' + ico("left") + "<span><small>indietro</small>" + esc(prev.t) + "</span></button>" : "<span></span>") +
+      (next ? '<button type="button" data-go="' + (i + 1) + '"><span><small>avanti</small>' + esc(next.t) + "</span>" + ico("right") + "</button>" : "<span></span>") + "</nav></aside>";
+    var right = '<div class="cs-at-right"><i class="cs-at-prog" aria-hidden="true"></i><div class="cs-at-page">' +
+      c.blocks.map(function (b, k) { return block(b, k === 0); }).join("") +
+      '<div class="cs-at-end">' + (next ? '<button type="button" data-go="' + (i + 1) + '"><small>prossimo capitolo</small><b>' + esc(next.t.toLowerCase()) + "</b></button>" : '<span><small>fine dell\'atlante</small><b>buon viaggio</b></span>') + "</div>" +
+      "</div></div>";
+    return left + right;
   }
   function openAtlante(id) {
     if (!atl) {
-      var side = '<aside class="cs-atl-side"><a class="cs-atl-logo" href="/">cascadia</a>' + GROUPS.map(function (g) {
-        return "<h3>" + esc(g[0]) + "</h3><ul>" + g[1].map(function (cid) { var i = chIndex(cid); return '<li><button type="button" data-go="' + i + '">' + STAR + "<span>" + esc(CS_ATLANTE[i].t) + "</span></button></li>"; }).join("") + "</ul>";
-      }).join("") + "</aside>";
-      atl = overlay("cs-atl-ov", '<div class="cs-atl"><div class="cs-hbar"><span class="cs-tab"><span>cascadia</span><i>&bull;</i><span>atlante</span></span></div><div class="cs-atl-frame">' + side + '<main class="cs-atl-main"></main></div></div>', "L'Atlante di Cascadia");
+      var strip = '<nav class="cs-at-strip" aria-label="Capitoli">' + GROUPS.map(function (g) {
+        return '<div class="cs-at-grp"><small>' + esc(g[0]) + "</small><div>" + g[1].map(function (cid) {
+          var i = chIndex(cid), c = CS_ATLANTE[i];
+          return '<button type="button" data-go="' + i + '" title="' + esc(c.t) + '"><span class="cs-at-th" style="' + bgv(c.foto, 160) + '"></span><b>' + esc(/^capitolo/i.test(c.kick) ? c.kick.replace(/^capitolo\s*/i, "") : "?") + "</b><em>" + esc(c.t) + "</em></button>";
+        }).join("") + "</div></div>";
+      }).join("") + "</nav>";
+      atl = overlay("cs-atl-ov", '<div class="cs-atl cs-at2"><header class="cs-at-top"><a class="cs-at-logo" href="/"><b>atlante</b><small>di cascadia</small></a>' + strip + '</header><main class="cs-atl-main"></main></div>', "L'Atlante di Cascadia");
       atl.addEventListener("click", function (e) {
         var b = e.target.closest("[data-go]"); if (b) { showCh(+b.getAttribute("data-go")); return; }
         var c = e.target.closest("[data-go-ch]"); if (c) showCh(chIndex(c.getAttribute("data-go-ch")));
@@ -1145,8 +1263,13 @@ var CS_ATLANTE = [
     main.innerHTML = chapterHTML(i);
     var m = main.querySelector("[data-cs-map]"); if (m) mountMap(m);
     var w = main.querySelector("[data-cs-wheel]"); if (w) mountWheel(w);
-    atl.querySelector(".cs-atl").scrollTop = 0; main.scrollTop = 0; var bd = main.querySelector(".cs-atl-body"); if (bd) bd.scrollTop = 0;
-    $$(".cs-atl-side [data-go]", atl).forEach(function (b) { b.classList.toggle("on", +b.getAttribute("data-go") === i); });
+    var rp = main.querySelector(".cs-at-page"), pg = main.querySelector(".cs-at-prog"), praf = 0;
+    if (rp) {
+      rp.scrollTop = 0;
+      /* il filo a sinistra della pagina si riempie mentre leggi */
+      rp.addEventListener("scroll", function () { if (!praf) praf = requestAnimationFrame(function () { praf = 0; var mx = rp.scrollHeight - rp.clientHeight; pg.style.transform = "scaleY(" + (mx > 0 ? Math.min(1, rp.scrollTop / mx) : 1).toFixed(3) + ")"; }); }, { passive: true });
+    }
+    $$(".cs-at-strip [data-go]", atl).forEach(function (b) { var on = +b.getAttribute("data-go") === i; b.classList.toggle("on", on); if (on && b.scrollIntoView && window.innerWidth < 820) b.scrollIntoView({ block: "nearest", inline: "center" }); });
     if (history.replaceState) history.replaceState(null, "", location.pathname + location.search + "#atlante-" + CS_ATLANTE[i].id);
   }
 
@@ -1171,6 +1294,7 @@ var CS_ATLANTE = [
   /* ---------- avvio ---------- */
   function start() {
     H.classList.add("cs-on");
+    if (store("lite") === "1" || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) H.classList.add("cs-lite");
     buildSky(); buildRail(); dressBar();
     var home = isHome();
     /* chi non e' ammesso vede le porte chiuse su ogni pagina (tranne quelle per entrare) */
@@ -1188,6 +1312,7 @@ var CS_ATLANTE = [
     }
     decorateBoard();
     if (home) buildIndex();
+    else if (D.body.id === "forum") buildSoglia();
     mountFoot();
     if (/^#atlante/.test(location.hash)) openAtlante(location.hash.replace(/^#atlante-?/, "") || "patto");
   }
@@ -1196,6 +1321,7 @@ var CS_ATLANTE = [
     if (a) { e.preventDefault(); openAtlante(a.getAttribute("data-cs-atl")); return; }
     if (e.target.closest("[data-cs-ruota]")) { e.preventDefault(); openRuota(); return; }
     if (e.target.closest("[data-cs-theme]")) { e.preventDefault(); toggleTheme(); return; }
+    if (e.target.closest("[data-cs-fx]")) { e.preventDefault(); setLite(!fxOff(), true); if (startFx.wake) startFx.wake(); return; }
     var pp = e.target.closest("[data-cs-pop]");
     if (pp) { e.preventDefault(); var v = pp.getAttribute("data-cs-pop"); if (v === "cerca") popSearch(); else popMenu(+v); return; }
     var gm = e.target.closest("[data-cs-mi]");

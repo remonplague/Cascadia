@@ -883,22 +883,22 @@ html.cs-skin .cs-frame{box-shadow:0 0 0 5px var(--bg2),0 0 0 6px var(--ln)}
 /* ============ 12. IL MONDO VIVO: il fiume, i materiali, la stagione ============ */
 /* il cielo: la cascata dietro tutta la pagina, la nebbia a strati, il buio che cresce scendendo */
 html.cs-skin .cs-sky::before, html.cs-skin .cs-sky::after{display:none}
-.cs-sky-img{position:absolute;inset:-6%;background:var(--img) center 60%/cover;filter:grayscale(1) brightness(.48) contrast(1.15);transform:translate3d(0,calc(var(--sp,0) * -40px),0) scale(calc(1.02 + var(--sp,0) * .07));will-change:transform}
+.cs-sky-img{position:absolute;inset:-6%;background:var(--img) center 60%/cover;filter:grayscale(1) brightness(.48) contrast(1.15);transform:translate3d(0,0,0) scale(1.02);will-change:transform}
 html.cs-light .cs-sky-img{filter:grayscale(1) brightness(1.12) contrast(.75);opacity:.62}
-.cs-mist{position:absolute;left:-12%;right:-12%;top:0;height:200vh;background-repeat:repeat-y;background-size:100% 100vh;opacity:calc(.45 + var(--sp,0) * .55);pointer-events:none;will-change:transform}
-.cs-mist.m1{translate:0 var(--m1,0px);background-image:radial-gradient(46% 16% at 24% 62%,rgba(214,224,230,.15),transparent 70%),radial-gradient(40% 13% at 78% 28%,rgba(214,224,230,.11),transparent 70%);filter:blur(4px);animation:csMistX 70s ease-in-out infinite alternate}
-.cs-mist.m2{translate:0 var(--m2,0px);background-image:radial-gradient(36% 11% at 62% 82%,rgba(222,230,234,.13),transparent 70%),radial-gradient(30% 9% at 12% 22%,rgba(222,230,234,.1),transparent 70%);animation:csMistX 95s ease-in-out infinite alternate-reverse}
-.cs-mist.m3{translate:0 var(--m3,0px);background-image:radial-gradient(24% 7% at 40% 46%,rgba(232,238,242,.12),transparent 70%),radial-gradient(18% 6% at 86% 90%,rgba(232,238,242,.1),transparent 70%);animation:csMistX 55s ease-in-out infinite alternate}
-@keyframes csMistX{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
-.cs-tint{position:absolute;inset:0;background-color:var(--zt,transparent);mix-blend-mode:color;opacity:.3;transition:background-color 1.6s ease}
-html.cs-light .cs-tint{opacity:.2}
-html[data-zone=ferro]{--zt:#6b7f94} html[data-zone=fascino]{--zt:var(--acc)} html[data-zone=acqua]{--zt:#7bb0b5} html[data-zone=grigio]{--zt:#7a7a7a} html[data-zone=neutro]{--zt:transparent}
-.cs-shade{position:absolute;inset:0;background:radial-gradient(85% 75% at 50% 42%,rgba(0,0,0,.05),rgba(0,0,0,.62));opacity:calc(.55 + var(--sp,0) * .45)}
-.cs-shade::after{content:"";position:absolute;inset:0;background:#0b0b0b;opacity:calc(var(--sp,0) * .35);transition:opacity .2s}
-html[data-zone=grigio] .cs-shade::after{opacity:calc(var(--sp,0) * .5)}
+/* la nebbia: due veli che salgono a velocita' diverse quando scendi (li muove lo script, con transform) */
+.cs-mist{position:absolute;left:-6%;right:-6%;top:0;height:200vh;background-repeat:repeat-y;background-size:100% 100vh;opacity:.45;pointer-events:none;will-change:transform,opacity;contain:strict}
+.cs-mist.m1{background-image:radial-gradient(52% 20% at 24% 62%,rgba(214,224,230,.13),transparent 72%),radial-gradient(44% 16% at 78% 28%,rgba(214,224,230,.1),transparent 72%),radial-gradient(30% 10% at 52% 92%,rgba(222,230,234,.09),transparent 72%)}
+.cs-mist.m2{background-image:radial-gradient(36% 11% at 62% 82%,rgba(222,230,234,.12),transparent 70%),radial-gradient(30% 9% at 12% 22%,rgba(222,230,234,.1),transparent 70%),radial-gradient(22% 7% at 86% 50%,rgba(232,238,242,.1),transparent 70%)}
+/* il colore del luogo: un velo semplice (niente fusioni di colore, che costano a ogni fotogramma) */
+.cs-tint{position:absolute;inset:0;background-color:transparent;opacity:.13;transition:background-color 1.2s ease}
+html.cs-light .cs-tint{opacity:.09}
+html[data-zone=ferro] .cs-tint{background-color:#6b7f94} html[data-zone=fascino] .cs-tint{background-color:var(--acc)} html[data-zone=acqua] .cs-tint{background-color:#7bb0b5} html[data-zone=grigio] .cs-tint{background-color:#7a7a7a}
+.cs-shade{position:absolute;inset:0;background:radial-gradient(85% 75% at 50% 42%,rgba(0,0,0,.05),rgba(0,0,0,.62));opacity:.55;will-change:opacity}
+.cs-dark{position:absolute;inset:0;background:#0b0b0b;opacity:0;will-change:opacity}
 html.cs-light .cs-shade{background:radial-gradient(85% 75% at 50% 42%,rgba(216,214,209,0),rgba(216,214,209,.6))}
-html.cs-light .cs-shade::after{background:#d8d6d1}
+html.cs-light .cs-dark{background:#d8d6d1}
 .cs-fx{position:absolute;inset:0;width:100%;height:100%;display:block}
+html.cs-lite .cs-fx{display:none}
 html.cs-skin .cs-ash{display:none}
 /* l'ingresso e le testate non hanno piu' una foto loro: e' la stessa cascata, senza bordi */
 html.cs-skin .cs-intro-bg{display:none}
@@ -910,13 +910,13 @@ html.cs-skin .container::before{content:"";display:block;position:absolute;inset
 html.cs-skin .cs-foot{background:var(--bg2);box-shadow:0 0 0 1px var(--ln)}
 /* il filo del fiume: scende dagli archi fino alla citta' */
 .cs-river{position:absolute;left:50%;bottom:0;z-index:1;width:1px;height:15vh;overflow:hidden;background:linear-gradient(180deg,transparent,rgba(205,222,228,.55))}
-.cs-river::after{content:"";position:absolute;left:-1px;top:-40px;width:3px;height:40px;background:linear-gradient(180deg,transparent,#fff,transparent);animation:csRiver 2.6s linear infinite}
-@keyframes csRiver{to{top:100%}}
+.cs-river::after{content:"";position:absolute;left:-1px;top:-40px;width:3px;height:40px;background:linear-gradient(180deg,transparent,#fff,transparent);animation:csRiver 2.6s linear infinite;will-change:transform}
+@keyframes csRiver{to{transform:translateY(calc(15vh + 40px))}}
 html.cs-light .cs-river{background:linear-gradient(180deg,transparent,rgba(40,60,70,.45))}
 /* i rombi diventano gocce su un filo d'acqua */
 html.cs-skin .cs-idx::before{content:"";position:absolute;right:4px;top:4px;bottom:4px;width:1px;background:linear-gradient(180deg,transparent,rgba(205,222,228,.4) 12%,rgba(205,222,228,.4) 88%,transparent)}
-html.cs-skin .cs-idx::after{content:"";position:absolute;right:3px;top:0;width:3px;height:34px;background:linear-gradient(180deg,transparent,rgba(255,255,255,.9),transparent);animation:csIdx 3.4s linear infinite}
-@keyframes csIdx{to{top:calc(100% - 34px)}}
+html.cs-skin .cs-idx::after{content:"";position:absolute;right:3px;top:0;width:3px;height:34px;background:linear-gradient(180deg,transparent,rgba(255,255,255,.9),transparent);animation:csIdx 3.4s linear infinite;will-change:transform}
+@keyframes csIdx{to{transform:translateY(150px)}}
 html.cs-skin .cs-idx i{position:relative;z-index:1;width:9px;height:9px;border-radius:0 50% 50% 50%;transform:rotate(45deg);background:var(--bg);border:1px solid var(--tx2)}
 html.cs-skin .cs-idx a.on i{background:linear-gradient(135deg,#f6fafc,#9db3bb);border-color:#e3ecef;box-shadow:0 0 12px rgba(200,226,236,.7)}
 /* il cerchio d'acqua al clic */
@@ -951,8 +951,8 @@ html.cs-skin [data-realm=ferro] .cs-sc::after{display:block;content:"";position:
 
 /* --- il fascino (le Corti): rami vivi nei colori della stagione, fiori che sbocciano --- */
 .cs-vine, .cs-sprig{overflow:visible}
-.cs-vine{position:absolute;z-index:1;top:22px;bottom:14px;width:34px;height:calc(100% - 36px);pointer-events:none;animation:csSway 9s ease-in-out infinite alternate}
-.cs-vine:first-of-type{left:6px} .cs-vine+.cs-vine{right:6px;transform:scaleX(-1);animation-delay:-4s}
+.cs-vine{position:absolute;z-index:1;top:22px;bottom:14px;width:34px;height:calc(100% - 36px);pointer-events:none}
+.cs-vine:first-of-type{left:6px} .cs-vine+.cs-vine{right:6px;transform:scaleX(-1)}
 @keyframes csSway{from{rotate:-.6deg}to{rotate:.6deg}}
 .cs-vine .st, .cs-sprig .st{fill:none;stroke:color-mix(in srgb,var(--acc) 45%,#8a8a8a);stroke-width:1.3}
 .cs-vine .lf, .cs-sprig .lf{fill:color-mix(in srgb,var(--acc) 26%,#2c2c2c);stroke:color-mix(in srgb,var(--acc) 55%,#9a9a9a);stroke-width:.6}
@@ -960,8 +960,7 @@ html.cs-light .cs-vine .lf, html.cs-light .cs-sprig .lf{fill:color-mix(in srgb,v
 .cs-vine .fl ellipse, .cs-sprig .fl ellipse{fill:color-mix(in srgb,var(--acc) 72%,#fff);opacity:.92}
 .cs-vine .fc, .cs-sprig .fc{fill:#fff}
 .cs-vine .bud, .cs-sprig .bud{fill:color-mix(in srgb,var(--acc) 70%,#ccc)}
-.fl-in{transform-box:fill-box;transform-origin:center;transform:scale(.55);opacity:.6;transition:transform .9s cubic-bezier(.3,1.6,.5,1) var(--d,0s),opacity .9s var(--d,0s);animation:csBreath 5s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
-@keyframes csBreath{from{filter:none}to{filter:drop-shadow(0 0 3px color-mix(in srgb,var(--acc) 80%,#fff))}}
+.fl-in{transform-box:fill-box;transform-origin:center;transform:scale(.55);opacity:.6;transition:transform .9s cubic-bezier(.3,1.6,.5,1) var(--d,0s),opacity .9s var(--d,0s)}
 .m-fascino:hover .fl-in, .cs-div:hover .fl-in{transform:scale(1.2);opacity:1}
 .m-fascino .cs-tp-h b, [data-realm=fascino] .cs-div .cs-tab b, [data-realm=fascino] .cs-sc-t{background:linear-gradient(100deg,var(--hd) 32%,color-mix(in srgb,var(--acc) 75%,#fff) 50%,var(--hd) 68%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none!important;filter:drop-shadow(0 0 9px color-mix(in srgb,var(--acc) 35%,transparent));animation:csShimmer 7s linear infinite}
 html.cs-light .m-fascino .cs-tp-h b, html.cs-light [data-realm=fascino] .cs-div .cs-tab b, html.cs-light [data-realm=fascino] .cs-sc-t{background-image:linear-gradient(100deg,var(--hd) 32%,color-mix(in srgb,var(--acc) 80%,#000) 50%,var(--hd) 68%)}
@@ -1027,3 +1026,320 @@ html.cs-skin{--crack:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/200
 html.cs-light [data-realm=grigio] .cs-sc::after{background:rgba(0,0,0,.35)}
 html.cs-light .cs-tri .cs-arch .cs-arch-frame{background:#f4f3f0;box-shadow:0 0 0 1px rgba(0,0,0,.1),0 24px 50px rgba(0,0,0,.18)}
 html.cs-light .cs-tri .cs-arch .cs-arch-frame::after{border-color:rgba(0,0,0,.1)}
+
+/* ============ 13. LEGGERO: quello che si muove usa solo transform e opacity ============ */
+/* l'alone dietro l'arco: niente sfocatura viva, respira solo l'opacita' */
+.cs-arch-glow{filter:none!important;background:radial-gradient(closest-side,color-mix(in srgb,var(--acc) 30%,transparent),transparent 92%),radial-gradient(42% 38% at 50% 85%,color-mix(in srgb,var(--g2) 35%,transparent),transparent 90%)!important;animation:csGlow 7s ease-in-out infinite!important;will-change:opacity}
+@keyframes csGlow{50%{opacity:.4}}
+/* i titoli delle Corti luccicano solo quando ci passi sopra */
+.m-fascino .cs-tp-h b, [data-realm=fascino] .cs-div .cs-tab b, [data-realm=fascino] .cs-sc-t{animation:none!important}
+.m-fascino:hover .cs-tp-h b, [data-realm=fascino] .cs-div:hover .cs-tab b, [data-realm=fascino] .cs-sec:hover .cs-sc-t{animation:csShimmer 2.2s linear 1!important}
+/* il riflesso sulle schede della citta' e la pioggia dell'atlante: solo al passaggio */
+[data-realm=acqua] .cs-sc::before{animation:none!important}
+[data-realm=acqua] .cs-sec:hover .cs-sc::before{animation:csGlint 1.6s ease-in-out 1!important}
+.cs-gv-rain{animation:none!important}
+.cs-gv:hover .cs-gv-rain{animation:csRain 2.6s linear infinite!important}
+/* le finestre sopra: niente vetro sfocato (si ricalcolava a ogni fiocco di neve), solo un velo scuro */
+.cs-ov{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(6,6,6,.94)!important}
+.cs-pop, html.cs-skin body>.cs-pop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(6,6,6,.86)!important}
+html.cs-light .cs-ov{background:rgba(232,230,226,.96)!important}
+html.cs-light .cs-pop, html.cs-light.cs-skin body>.cs-pop{background:rgba(232,230,226,.88)!important}
+html.cs-skin .menuwrap{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+/* effetti spenti: niente neve, niente nebbia, niente animazioni continue */
+html.cs-lite .cs-mist{display:none}
+html.cs-lite *, html.cs-lite *::before, html.cs-lite *::after{animation-duration:0s!important;animation-iteration-count:1!important}
+html.cs-skin [data-cs-fx].off .cs-i{opacity:.35}
+/* la barra di scorrimento della pagina: piu' larga, con il pollice che si vede in tutti e due i temi */
+html.cs-skin{scrollbar-gutter:stable}
+html.cs-skin::-webkit-scrollbar{width:12px}
+html.cs-skin::-webkit-scrollbar-track{background:#0b0b0b;border-left:1px solid #1e1e1e}
+html.cs-skin::-webkit-scrollbar-thumb{background:#4d5357;border:3px solid #0b0b0b;border-radius:8px;min-height:48px}
+html.cs-skin::-webkit-scrollbar-thumb:hover{background:#8a959b}
+html.cs-skin::-webkit-scrollbar-thumb:active{background:#c9d6db}
+html.cs-light::-webkit-scrollbar-track{background:#e4e2dd;border-left-color:#d0cdc6}
+html.cs-light::-webkit-scrollbar-thumb{background:#9a9893;border-color:#e4e2dd}
+html.cs-light::-webkit-scrollbar-thumb:hover{background:#6c6a66}
+html.cs-light::-webkit-scrollbar-thumb:active{background:#3a3936}
+/* le barre dentro le caselle: sottili e discrete */
+html.cs-skin body ::-webkit-scrollbar{width:6px;height:6px}
+html.cs-skin body ::-webkit-scrollbar-track{background:transparent}
+html.cs-skin body ::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--tx2) 45%,transparent);border-radius:6px;border:0}
+html.cs-skin body ::-webkit-scrollbar-thumb:hover{background:var(--tx2)}
+/* il cerchio della mappa aveva lo stesso nome del cerchio al clic */
+.cs-map .city .c2{animation-name:csCity!important}
+@keyframes csCity{from{opacity:1;transform:scale(.6)}to{opacity:0;transform:scale(2.6)}}
+
+/* ============ 14. LE PORTE: le sezioni di gioco in fila, ognuna una finestra ============ */
+html.cs-skin .big_list.cs-grid.cs-portals{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:24px 18px 10px!important}
+html.cs-skin .big_list.cs-portals[data-n="4"]{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+html.cs-skin .big_list.cs-portals[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+html.cs-skin .big_list.cs-portals[data-n="1"]{grid-template-columns:minmax(0,1fr)}
+html.cs-skin .cs-sc.cs-portal{display:flex;flex-direction:column;grid-template-columns:none;min-height:0;height:100%;padding:14px 14px 18px;text-align:center;transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+html.cs-skin .cs-sc.cs-portal:hover{transform:translateY(-3px);border-color:var(--ln3);box-shadow:0 16px 34px -18px rgba(0,0,0,.8)}
+html.cs-light .cs-sc.cs-portal:hover{box-shadow:0 16px 30px -18px rgba(0,0,0,.3)}
+html.cs-skin .cs-portal .cs-sc-win{display:block;position:relative;flex:none;margin:0!important;height:210px;min-height:0}
+html.cs-skin [data-n="4"] .cs-portal .cs-sc-win{height:228px}
+.cs-portal .cs-sc-win .cs-arch-frame{overflow:hidden}
+.cs-portal .cs-sc-win .cs-arch-pic{transition:filter .6s,transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.cs-portal:hover .cs-sc-win .cs-arch-pic{transform:scale(1.07)}
+.cs-pt-badge{position:absolute;left:50%;bottom:13px;z-index:3;transform:translateX(-50%);white-space:nowrap;padding:5px 9px 5px 10px;font:600 9px/1 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:#cfd6da;background:rgba(8,8,8,.78);box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.cs-pt-badge b{color:#fff;font-weight:700}
+.cs-pt-badge>span{opacity:.45;margin:0 2px}
+.cs-pt-new{display:inline-block;width:6px;height:6px;margin:0 7px 0 0;border-radius:50%;background:var(--g2);box-shadow:0 0 0 2px rgba(0,0,0,.4),0 0 9px var(--g2);vertical-align:1px}
+html.cs-light .cs-pt-badge{background:rgba(246,245,242,.9);color:#55585a;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+html.cs-light .cs-pt-badge b{color:#151515}
+html.cs-skin .cs-portal .cs-sc-in{display:flex;flex-direction:column;align-items:center;flex:1 1 auto;padding:18px 2px 0!important;min-width:0}
+html.cs-skin .cs-portal .cs-sc-t{margin:0!important;font-size:28px!important;line-height:1!important;text-align:center;word-break:normal;overflow-wrap:break-word}
+html.cs-skin [data-n="4"] .cs-portal .cs-sc-t{font-size:25px!important}
+html.cs-skin [data-realm=ferro] .cs-portal .cs-sc-t{font-size:17px!important;line-height:1.25!important;letter-spacing:.22em}
+html.cs-skin [data-realm=acqua] .cs-portal .cs-sc-t{-webkit-box-reflect:below -8px linear-gradient(transparent 62%,rgba(255,255,255,.14))}
+html.cs-skin .cs-portal .cs-sc-d{margin:11px 0 0!important;font-size:12.5px;line-height:1.55;text-align:center;-webkit-line-clamp:4}
+html.cs-skin .cs-portal .cs-sc-subs{justify-content:center;margin:10px 0 0}
+html.cs-skin .cs-portal .cs-last{width:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:4px;margin:auto 0 0!important;padding:13px 4px 0;text-align:center;border-top:1px solid var(--ln)}
+html.cs-skin .cs-portal .cs-sc-d+.cs-last, html.cs-skin .cs-portal .cs-sc-subs+.cs-last{margin-top:16px}
+.cs-portal .cs-sc-in::after{content:"";flex:1 1 0}
+.cs-portal .cs-sc-in>.cs-last{order:2}
+.cs-portal .cs-last::before{left:50%;width:44px;transform:translateX(-50%)}
+.cs-portal .cs-last small{font-size:8.5px;letter-spacing:.24em}
+.cs-portal .cs-last b{max-width:100%;font-size:11.5px}
+.cs-portal .cs-last em{font-size:13px}
+.cs-portal .cs-last.is-empty b{font:italic 400 14px/1.3 var(--f-rd);text-transform:none;letter-spacing:0}
+/* i materiali sulle porte */
+html.cs-skin [data-realm=fascino] .cs-sc.cs-portal::after{top:2px;left:50%;right:auto;width:150px;height:44px;transform:translateX(-50%);z-index:4;opacity:.7}
+html.cs-skin [data-realm=fascino] .cs-sc.cs-portal:hover::after{transform:translateX(-50%) scale(1.08);opacity:1}
+html.cs-skin [data-realm=ferro] .cs-portal .cs-sc-win .cs-arch-frame{padding:6px}
+html.cs-skin [data-realm=grigio] .cs-sc.cs-portal::after{-webkit-mask-size:240px 240px;mask-size:240px 240px}
+/* due porte: larghe, la finestra a lato */
+html.cs-skin [data-n="2"] .cs-sc.cs-portal{flex-direction:row;align-items:stretch;gap:22px;text-align:left;padding:16px 22px 16px 16px}
+html.cs-skin [data-n="2"] .cs-portal .cs-sc-win{width:168px;height:auto;min-height:230px}
+html.cs-skin [data-n="2"] .cs-portal .cs-sc-in{align-items:flex-start;padding:10px 0 0!important}
+html.cs-skin [data-n="2"] .cs-portal .cs-sc-t, html.cs-skin [data-n="2"] .cs-portal .cs-sc-d{text-align:left}
+html.cs-skin [data-n="2"] .cs-portal .cs-sc-t{font-size:34px!important}
+html.cs-skin [data-n="2"] .cs-portal .cs-sc-subs{justify-content:flex-start}
+html.cs-skin [data-n="2"] .cs-portal .cs-last{align-items:flex-start;text-align:left;padding-left:0}
+html.cs-skin [data-n="2"] .cs-portal .cs-last::before{left:0;transform:none}
+html.cs-skin [data-n="2"] .cs-pt-badge{letter-spacing:.08em;padding:5px 7px}
+html.cs-skin [data-n="2"] [data-realm=fascino] .cs-sc.cs-portal::after, html.cs-skin [data-realm=fascino] [data-n="2"] .cs-sc.cs-portal::after{left:100px}
+@media (max-width:1100px){ html.cs-skin .big_list.cs-portals[data-n="4"]{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:820px){
+  html.cs-skin .big_list.cs-grid.cs-portals, html.cs-skin .big_list.cs-portals[data-n="4"]{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:16px 10px 6px!important}
+  html.cs-skin .big_list.cs-portals[data-n="2"], html.cs-skin .big_list.cs-portals[data-n="1"]{grid-template-columns:minmax(0,1fr)}
+  html.cs-skin .cs-portal .cs-sc-win, html.cs-skin [data-n="4"] .cs-portal .cs-sc-win{height:180px}
+  html.cs-skin .cs-portal .cs-sc-t, html.cs-skin [data-n="4"] .cs-portal .cs-sc-t{font-size:23px!important}
+}
+@media (max-width:520px){
+  html.cs-skin .big_list.cs-grid.cs-portals, html.cs-skin .big_list.cs-portals[data-n="4"]{grid-template-columns:minmax(0,1fr)}
+  html.cs-skin [data-n="2"] .cs-sc.cs-portal{flex-direction:column;text-align:center}
+  html.cs-skin [data-n="2"] .cs-portal .cs-sc-win{width:auto;min-height:0;height:180px}
+}
+
+/* ============ 15. LA SOGLIA: la testata di ogni sezione, e le giocate in fila ============ */
+.cs-soglia{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:220px minmax(0,1fr);gap:36px;align-items:center;margin:0 0 18px;padding:30px 38px 28px 30px;background:var(--pan);border:1px solid var(--ln);text-align:left}
+.cs-soglia::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--g1),var(--g2));opacity:.9}
+.cs-sg-deco{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.cs-sg-win{position:relative;display:block;height:280px}
+.cs-sg-win .cs-arch-frame{position:absolute;inset:0;padding:7px;background:#060606;box-shadow:0 0 0 1px var(--ln2)}
+.cs-sg-win .cs-arch-frame::after{content:"";position:absolute;inset:3px;border:1px solid rgba(255,255,255,.07);border-radius:inherit}
+.cs-sg-win .cs-arch-pic{width:100%;height:100%;background:var(--img) center/cover;filter:grayscale(.25) brightness(.8) contrast(1.1)}
+html.cs-light .cs-sg-win .cs-arch-frame{background:#f4f3f0}
+html.cs-light .cs-sg-win .cs-arch-pic{filter:grayscale(.3) brightness(1) contrast(1.02)}
+.cs-sg-in{min-width:0}
+.cs-sg-k{display:inline-flex;gap:8px;font:600 10px/1 var(--f-ui);letter-spacing:.24em;text-transform:uppercase;color:var(--g2)!important}
+.cs-sg-k span{opacity:.5}
+.cs-sg-k:hover{color:var(--hi)!important}
+html.cs-skin .cs-soglia .cs-sg-t{display:block;margin:14px 0 0!important;padding:0!important;font:400 clamp(46px,5.4vw,74px)/.95 var(--f-bl)!important;color:var(--hd)!important;text-shadow:var(--glow);text-align:left;border:0!important;background-color:transparent}
+html.cs-skin .cs-soglia[data-realm=ferro] .cs-sg-t{font:600 clamp(28px,3vw,40px)/1.1 var(--f-cap)!important;letter-spacing:.2em;text-transform:uppercase;color:var(--engr)!important}
+.cs-sg-d{margin:18px 0 0!important;max-width:580px;font:italic 400 17.5px/1.55 var(--f-rd)!important;color:var(--tx2)!important}
+.cs-sg-foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:24px;padding-top:18px;border-top:1px solid var(--ln)}
+.cs-sg-n{display:flex;align-items:baseline;gap:9px;font:600 10px/1 var(--f-ui);letter-spacing:.22em;text-transform:uppercase;color:var(--mu)}
+.cs-sg-n b{font:400 34px/1 var(--f-cap);letter-spacing:0;color:var(--hd)}
+.cs-sg-go, .cs-wait a{margin-left:auto;display:inline-flex;align-items:center;gap:10px;padding:13px 20px 12px;font:700 10.5px/1 var(--f-ui);letter-spacing:.22em;text-transform:uppercase;color:var(--bg)!important;background:var(--hd);transition:background .25s,transform .25s}
+.cs-sg-go::after, .cs-wait a::after{content:"";width:16px;height:1px;background:currentColor;transition:width .25s}
+.cs-sg-go:hover, .cs-wait a:hover{background:var(--g2);transform:translateY(-1px)}
+.cs-sg-go:hover::after, .cs-wait a:hover::after{width:24px}
+/* i materiali nella soglia */
+.cs-soglia[data-realm=ferro]{background:var(--rivets),var(--pan);border-color:var(--steel-l)}
+.cs-soglia[data-realm=ferro]::before{background:linear-gradient(90deg,transparent,var(--steel-l),transparent)}
+.cs-soglia[data-realm=fascino] .cs-vine{left:auto!important;right:14px;transform:scaleX(-1);top:18px;height:calc(100% - 30px)}
+.cs-soglia[data-realm=fascino] .cs-sg-deco .fl-in{transform:scale(1);opacity:.95}
+.cs-soglia[data-realm=acqua] .cs-ripples{left:140px;top:auto;bottom:-10px;width:300px;height:90px;transform:translateX(-50%)}
+.cs-soglia[data-realm=grigio]{filter:grayscale(1)}
+.cs-soglia[data-realm=grigio] .cs-cracks{opacity:.8}
+/* nascondo il vecchio titolo e il bottone in alto: li ha la soglia */
+html.cs-has-soglia .forum>.skin_tbl>table.mback, html.cs-has-soglia .navsub.top .buttons{display:none!important}
+/* le giocate: righe pulite, con il rombo che si accende quando ci sono messaggi nuovi */
+html.cs-skin #forum .forum .mainbg{padding:0!important;background:var(--pan)!important;border:1px solid var(--ln)!important}
+html.cs-skin #forum .forum .title.top{display:flex!important;align-items:center;gap:10px;padding:12px 20px!important;margin:0!important;border:0!important;border-bottom:1px solid var(--ln)!important;background:none!important;font:600 9.5px/1 var(--f-ui)!important;letter-spacing:.22em;text-transform:uppercase;color:var(--mu)!important}
+html.cs-skin #forum .forum .title.top>div{float:none!important;width:auto!important;padding:0!important;border:0!important;background:none!important}
+html.cs-skin #forum .forum .title.top>.aa, html.cs-skin #forum .forum .title.top>.xx{display:none!important}
+html.cs-skin #forum .forum .title.top>.bb{flex:1}
+html.cs-skin #forum .forum .title.top>.yy{width:130px!important;text-align:left!important}
+html.cs-skin #forum .forum .title.top>.zz{width:200px!important;text-align:right!important}
+html.cs-skin #forum .forum .title.top a{color:var(--tx2)!important;letter-spacing:.12em}
+html.cs-skin #forum .big_list{padding:0!important;margin:0!important}
+html.cs-skin #forum .big_list>li.cs-topic{display:grid!important;grid-template-columns:30px minmax(0,1fr) 130px 200px;grid-template-areas:"aa bb yy zz" "aa xx yy zz";column-gap:18px;row-gap:5px;align-items:center;padding:17px 20px!important;margin:0!important;border:0!important;border-bottom:1px solid var(--ln)!important;background:none!important;transition:background .25s}
+html.cs-skin #forum .big_list>li.cs-topic:last-child{border-bottom:0!important}
+html.cs-skin #forum .big_list>li.cs-topic:hover{background:color-mix(in srgb,var(--hd) 4%,transparent)!important}
+html.cs-skin #forum .big_list>li.cs-topic>div{flex:none;width:auto!important;min-width:0}
+html.cs-skin #forum .big_list>li.cs-topic>.aa{grid-area:aa;align-self:center;display:grid;place-items:center;width:30px!important;height:30px}
+html.cs-skin #forum .big_list>li.cs-topic>.aa img{display:none}
+html.cs-skin #forum .big_list>li.cs-topic>.aa::before{content:"";width:9px;height:9px;transform:rotate(45deg);border:1px solid var(--ln3);background:none;transition:all .3s}
+html.cs-skin #forum .big_list>li.cs-topic.on>.aa::before{border-color:var(--g2);background:var(--g2);box-shadow:0 0 10px var(--g2)}
+html.cs-skin #forum .big_list>li.cs-topic>.bb{grid-area:bb}
+html.cs-skin #forum .big_list>li.cs-topic h3.web{margin:0!important;font:500 21px/1.15 var(--f-rd)!important;text-transform:none;letter-spacing:0}
+html.cs-skin #forum .big_list>li.cs-topic h3.web a{color:var(--hd)!important;text-shadow:none}
+html.cs-skin #forum .big_list>li.cs-topic h3.web a:hover{color:var(--hi)!important}
+html.cs-skin #forum .big_list>li.cs-topic.on h3.web a{text-shadow:var(--glow)}
+html.cs-skin #forum .big_list>li.cs-topic .desc{margin:4px 0 0!important;font:400 12.5px/1.45 var(--f-ui)!important;color:var(--tx2)!important}
+html.cs-skin #forum .big_list>li.cs-topic>.xx{grid-area:xx;font:italic 400 14px/1.3 var(--f-rd)!important;text-transform:none!important;letter-spacing:0!important;color:var(--tx2)!important}
+html.cs-skin #forum .big_list>li.cs-topic>.xx::before{content:"aperta da ";color:var(--mu)}
+html.cs-skin #forum .big_list>li.cs-topic>.xx a{color:var(--tx)!important}
+html.cs-skin #forum .big_list>li.cs-topic>.yy{grid-area:yy;display:flex!important;flex-direction:column;gap:4px;border:0!important}
+html.cs-skin #forum .big_list>li.cs-topic>.yy>div{display:flex;align-items:baseline;gap:6px}
+html.cs-skin #forum .big_list>li.cs-topic>.yy em{font:400 19px/1 var(--f-cap);font-style:normal;color:var(--hd);min-width:22px;text-align:right}
+html.cs-skin #forum .big_list>li.cs-topic>.yy span{font:600 9px/1 var(--f-ui);letter-spacing:.18em;text-transform:uppercase;color:var(--mu)}
+html.cs-skin #forum .big_list>li.cs-topic>.zz{grid-area:zz;width:auto!important;display:flex;flex-direction:column;align-items:flex-end;gap:5px;text-align:right;border-left:1px solid var(--ln)!important;padding:4px 0 4px 16px!important}
+html.cs-skin #forum .big_list>li.cs-topic>.zz input{position:absolute;opacity:.4;margin:0;transform:translate(-26px,2px)}
+html.cs-skin #forum .big_list>li.cs-topic>.zz .when a{font:600 10.5px/1 var(--f-ui);letter-spacing:.08em;color:var(--tx)!important}
+html.cs-skin #forum .big_list>li.cs-topic>.zz .who{font:italic 400 14px/1.2 var(--f-rd);text-transform:none;letter-spacing:0;color:var(--mu)}
+html.cs-skin #forum .big_list>li.cs-topic>.zz .who a{color:var(--tx2)!important}
+/* nessuna giocata: un invito */
+html.cs-skin #forum .big_list>li.cs-empty{border:0!important;padding:0!important}
+.cs-wait{display:flex;flex-direction:column;align-items:center;gap:8px;padding:46px 20px 44px;text-align:center}
+.cs-wait b{font:400 34px/1 var(--f-bl)!important;color:var(--hd);text-shadow:var(--glow)}
+.cs-wait small{font:italic 400 16px/1.4 var(--f-rd);color:var(--tx2)}
+.cs-wait a{margin:14px 0 0}
+/* la barra sotto (ordina, cerca): piccola e in riga */
+html.cs-skin #forum .forum .title.bottom{display:flex!important;flex-wrap:wrap;justify-content:center;gap:8px;padding:14px 18px!important;margin:0!important;border:0!important;border-top:1px solid var(--ln)!important;background:none!important;font:600 9.5px/1 var(--f-ui)!important;letter-spacing:.16em;text-transform:uppercase;color:var(--mu)!important}
+html.cs-skin #forum .forum .title.bottom select, html.cs-skin #forum .forum .title.bottom input{height:28px!important;padding:0 8px!important;font:600 11px/1 var(--f-ui)!important;letter-spacing:.04em;text-transform:none}
+@media (max-width:820px){
+  .cs-soglia{grid-template-columns:1fr;gap:20px;padding:20px 18px;text-align:center}
+  .cs-sg-win{height:200px;width:170px;margin:0 auto}
+  html.cs-skin .cs-soglia .cs-sg-t{text-align:center}
+  .cs-sg-d{margin-left:auto!important;margin-right:auto!important}
+  .cs-sg-foot{justify-content:center}
+  .cs-sg-go{margin:0 auto}
+  .cs-soglia[data-realm=acqua] .cs-ripples{left:50%}
+  html.cs-skin #forum .big_list>li.cs-topic{grid-template-columns:24px minmax(0,1fr);grid-template-areas:"aa bb" "aa xx" "aa yy" "aa zz"}
+  html.cs-skin #forum .big_list>li.cs-topic>.yy{flex-direction:row;gap:14px}
+  html.cs-skin #forum .big_list>li.cs-topic>.zz{align-items:flex-start;text-align:left;border-left:0!important;padding:0!important}
+  html.cs-skin #forum .forum .title.top>.yy, html.cs-skin #forum .forum .title.top>.zz{display:none!important}
+}
+
+/* ============ 16. L'ATLANTE: in alto i capitoli come finestre, a sinistra la pagina ferma, a destra quella che si legge ============ */
+#cs-atl-ov{overflow:hidden!important;padding:0!important}
+.cs-atl.cs-at2{max-width:none!important;width:100%;margin:0!important;padding:0!important;height:100vh;height:100dvh;display:grid!important;grid-template-rows:auto minmax(0,1fr);background:var(--bg);box-sizing:border-box}
+.cs-at-top{display:flex;align-items:center;gap:26px;min-width:0;padding:12px 76px 10px 28px;border-bottom:1px solid var(--ln);background:var(--bg)}
+.cs-at-logo{display:flex;flex-direction:column;flex:none;line-height:1}
+.cs-at-logo b{font:400 36px/1 var(--f-bl);color:var(--hd);text-shadow:var(--glow)}
+.cs-at-logo small{margin-top:4px;font:600 8.5px/1 var(--f-ui);letter-spacing:.34em;text-transform:uppercase;color:var(--mu)}
+.cs-at-strip{flex:1;min-width:0;display:flex;justify-content:center;gap:24px;overflow-x:auto;scrollbar-width:none;padding:2px 4px 4px}
+.cs-at-strip::-webkit-scrollbar{display:none}
+.cs-at-grp{flex:none;display:flex;flex-direction:column;align-items:center;gap:7px}
+.cs-at-grp>small{font:600 8.5px/1 var(--f-ui);letter-spacing:.3em;text-transform:uppercase;color:var(--mu)}
+.cs-at-grp>div{display:flex;gap:7px;padding-top:7px;border-top:1px solid var(--ln)}
+.cs-at-strip button{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;width:46px;padding:0;margin:0;border:0;background:none;cursor:pointer;color:var(--tx2)}
+.cs-at-th{display:block;width:38px;height:48px;border-radius:9999px 9999px 0 0;background:var(--img) center/cover;filter:grayscale(1) brightness(.5) contrast(1.15);box-shadow:0 0 0 1px var(--ln2);transition:filter .3s,box-shadow .3s,transform .3s}
+html.cs-light .cs-at-th{filter:grayscale(1) brightness(1.05) contrast(.9);opacity:.75}
+.cs-at-strip button>b{font:500 11.5px/1 var(--f-cap);letter-spacing:.06em;color:inherit}
+.cs-at-strip button>em{position:absolute;z-index:5;top:calc(100% + 6px);left:50%;transform:translate(-50%,-3px);opacity:0;pointer-events:none;white-space:nowrap;padding:6px 9px;font:600 9.5px/1 var(--f-ui);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--bg);background:var(--hd);transition:opacity .2s,transform .2s}
+.cs-at-strip button:hover>em, .cs-at-strip button:focus-visible>em{opacity:1;transform:translate(-50%,0)}
+.cs-at-strip button:hover .cs-at-th{filter:grayscale(.4) brightness(.85);transform:translateY(-2px)}
+html.cs-light .cs-at-strip button:hover .cs-at-th{opacity:1}
+.cs-at-strip button.on{color:var(--hd)}
+.cs-at-strip button.on .cs-at-th{filter:none;opacity:1;box-shadow:0 0 0 1px var(--hd),0 0 0 4px var(--bg),0 0 0 5px var(--ln3),0 0 18px color-mix(in srgb,var(--hd) 25%,transparent)}
+html.cs-skin .cs-atl.cs-at2 .cs-atl-main{display:grid;grid-template-columns:minmax(320px,37%) minmax(0,1fr);min-height:0;height:100%;overflow:hidden;padding:0;border:0;background:none}
+/* la pagina ferma */
+.cs-at-left{position:relative;isolation:isolate;overflow:hidden;min-height:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(22px,4vh,44px) 40px 22px;border-right:1px solid var(--ln);background:var(--bg2)}
+.cs-at-deco{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.cs-at-win{position:relative;display:block;flex:none;width:min(230px,62%);height:clamp(170px,34vh,310px);margin-top:auto}
+.cs-at-win .cs-arch-frame{position:absolute;inset:0;padding:7px;background:#060606;box-shadow:0 0 0 1px var(--ln2)}
+.cs-at-win .cs-arch-frame::after{content:"";position:absolute;inset:3px;border:1px solid rgba(255,255,255,.07);border-radius:inherit}
+.cs-at-win .cs-arch-pic{width:100%;height:100%;background:var(--img) center/cover;filter:grayscale(.2) brightness(.82) contrast(1.08)}
+html.cs-light .cs-at-win .cs-arch-frame{background:#f4f3f0}
+html.cs-light .cs-at-win .cs-arch-pic{filter:grayscale(.3) brightness(1.02)}
+.cs-at-k{margin-top:clamp(14px,2.6vh,24px);font:600 10px/1 var(--f-ui);letter-spacing:.32em;text-transform:uppercase;color:var(--mu)}
+html.cs-skin .cs-at-left .cs-at-t{display:block;margin:10px 0 0!important;padding:0!important;font:400 clamp(34px,3.3vw,52px)/1 var(--f-bl)!important;color:var(--hd)!important;text-shadow:var(--glow);text-align:center;background-color:transparent}
+html.cs-skin .cs-at-left[data-realm=ferro] .cs-at-t{font:600 clamp(22px,2vw,30px)/1.2 var(--f-cap)!important;letter-spacing:.2em;text-transform:uppercase;color:var(--engr)!important}
+.cs-at-lede{margin:16px 0 0!important;max-width:390px;font:italic 400 16.5px/1.55 var(--f-rd)!important;color:var(--tx2)!important}
+.cs-at-pn{display:flex;justify-content:space-between;gap:10px;width:100%;margin-top:auto;padding-top:20px}
+.cs-at-pn button{display:flex;align-items:center;gap:9px;max-width:49%;min-width:0;padding:9px 12px;border:1px solid var(--ln);background:none;color:var(--tx);cursor:pointer;text-align:left;transition:border-color .2s,color .2s}
+.cs-at-pn button:last-child{margin-left:auto;text-align:right}
+.cs-at-pn button:hover{border-color:var(--ln3);color:var(--hi)}
+.cs-at-pn button>span{display:flex;flex-direction:column;gap:4px;min-width:0;font:500 13.5px/1.15 var(--f-cap)}
+.cs-at-pn button>span small{font:600 8.5px/1 var(--f-ui);letter-spacing:.26em;text-transform:uppercase;color:var(--mu)}
+.cs-at-pn .cs-i{flex:none;width:14px;height:14px}
+/* i materiali della pagina ferma */
+.cs-at-left[data-realm=ferro]{background:var(--rivets),var(--bg2)}
+.cs-at-left[data-realm=fascino] .cs-vine{top:24px;height:calc(100% - 40px)}
+.cs-at-left[data-realm=fascino] .fl-in{transform:scale(1);opacity:.9}
+.cs-at-left[data-realm=acqua] .cs-ripples{top:calc(clamp(22px,4vh,44px) + clamp(170px,34vh,310px) - 8px);width:330px}
+.cs-at-left[data-realm=grigio]{filter:grayscale(1)}
+/* la pagina che si legge */
+.cs-at-right{position:relative;min-height:0;display:grid}
+.cs-at-right::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--ln)}
+.cs-at-prog{position:absolute;z-index:2;left:-1px;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--g1),var(--g2));transform-origin:top;transform:scaleY(0);will-change:transform}
+.cs-at-page{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:clamp(28px,5vh,52px) clamp(28px,5vw,80px) 64px}
+.cs-at-page>*{max-width:740px}
+.cs-at-sec{margin:0 0 42px!important;padding:0!important;border:0!important;background:none!important}
+.cs-at-sec.is-wide{max-width:none}
+html.cs-skin .cs-at-h{display:flex;align-items:center;gap:14px;margin:0 0 18px!important;padding:0!important;font:600 10.5px/1 var(--f-ui)!important;letter-spacing:.3em;text-transform:uppercase;color:var(--hd)!important;background:none!important;border:0!important}
+.cs-at-h::before{content:"\2726";font-size:11px;letter-spacing:0;color:var(--g2)}
+.cs-at-h::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--ln3),transparent)}
+.cs-at-page p{margin:0 0 14px!important;font:400 17px/1.75 var(--f-rd)!important;color:var(--tx)!important;text-align:left!important}
+.cs-at-page .cs-drop::first-letter{font-size:78px;margin:8px 12px 0 0}
+.cs-at-page .cs-list li, .cs-at-page .cs-time span{font:400 16px/1.7 var(--f-rd)}
+.cs-at-page .cs-time li::before{background:var(--bg)}
+.cs-at-page .cs-tile{background:var(--bg2)}
+.cs-at-page .cs-tile p{font:400 14.5px/1.6 var(--f-rd)!important}
+.cs-at-page .cs-quote{margin:26px 0 0;padding:22px 10px}
+.cs-at-page .cs-quote q{font-size:21px}
+.cs-at-end{margin-top:10px;padding-top:24px;border-top:1px solid var(--ln)}
+.cs-at-end button, .cs-at-end span{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:0;border:0;background:none;cursor:pointer;text-align:left}
+.cs-at-end small{font:600 9px/1 var(--f-ui);letter-spacing:.3em;text-transform:uppercase;color:var(--mu)}
+.cs-at-end b{font:400 clamp(30px,3vw,42px)/1 var(--f-bl);color:var(--hd);text-shadow:var(--glow);transition:color .2s,transform .3s}
+.cs-at-end button:hover b{color:var(--hi);transform:translateX(6px)}
+html.cs-light .cs-atl.cs-at2, html.cs-light .cs-at-top{background:#f1f0ec}
+html.cs-light .cs-at-left{background:#e9e7e2}
+@media (max-width:900px){
+  .cs-at-top{flex-direction:column;align-items:stretch;gap:10px;padding:12px 60px 10px 16px}
+  .cs-at-logo{flex-direction:row;align-items:baseline;gap:10px}
+  .cs-at-strip{justify-content:flex-start}
+  html.cs-skin .cs-atl.cs-at2 .cs-atl-main{grid-template-columns:1fr;overflow-y:auto;overscroll-behavior:contain}
+  .cs-at-left{border-right:0;border-bottom:1px solid var(--ln);padding:22px 20px}
+  .cs-at-win{height:190px;width:160px;margin-top:0}
+  .cs-at-pn{display:none}
+  .cs-at-right{display:block}
+  .cs-at-page{overflow:visible;padding:26px 20px 50px}
+  .cs-at-prog, .cs-at-right::before{display:none}
+}
+/* i cerchi d'acqua e l'anello della Corona: elementi normali che girano e si allargano col compositore (niente ricalcolo SVG) */
+span.cs-ripples{display:block;position:absolute!important}
+.cs-ripples i{position:absolute;left:20%;top:35%;width:60%;height:30%;box-sizing:border-box;border-radius:50%;border:1px solid rgba(205,222,228,.38);opacity:0;animation:csRip 6s ease-out infinite;will-change:transform,opacity}
+.cs-ripples i:nth-child(2){animation-delay:2s} .cs-ripples i:nth-child(3){animation-delay:4s}
+html.cs-light .cs-ripples i{border-color:rgba(40,70,80,.32)}
+.cs-medal{position:relative}
+.cs-medal svg circle:first-child{animation:none!important;stroke:transparent!important}
+.cs-medal::before{content:"";position:absolute;inset:2px;border-radius:50%;border:1px dashed color-mix(in srgb,var(--acc) 70%,transparent);animation:csSpin 40s linear infinite;will-change:transform}
+
+/* la finestra della porta: un arco alto al centro, come all'ingresso */
+html.cs-skin .cs-portal .cs-sc-win{width:min(186px,74%);height:244px;margin:4px auto 0!important}
+html.cs-skin [data-n="4"] .cs-portal .cs-sc-win{width:min(160px,80%);height:226px}
+html.cs-skin [data-realm=ferro] .cs-portal .cs-sc-win{width:min(176px,80%)}
+html.cs-skin .cs-portal .cs-last{margin-top:16px!important}
+html.cs-skin .cs-portal .cs-sc-d{margin-bottom:0!important}
+.cs-pt-badge{bottom:-11px;font-size:8.5px;letter-spacing:.12em}
+html.cs-skin .cs-portal .cs-sc-in{padding-top:26px!important}
+html.cs-skin [data-n="2"] .cs-portal .cs-sc-win{width:150px;height:auto;min-height:220px;margin:0!important}
+html.cs-skin [data-n="2"] .cs-portal .cs-sc-in{padding-top:8px!important}
+html.cs-skin [data-n="2"] .cs-pt-badge{bottom:10px}
+@media (max-width:820px){ html.cs-skin .cs-portal .cs-sc-win, html.cs-skin [data-n="4"] .cs-portal .cs-sc-win{height:190px} }
+.cs-soglia[data-realm=fascino]{padding-right:70px}
+html.cs-skin .cs-soglia[data-realm=fascino] .cs-sg-t{color:transparent!important;text-shadow:none!important}
+html.cs-skin #forum .big_list>li.cs-empty .cs-wait b{font:400 36px/1 var(--f-bl)!important;color:var(--hd)!important;text-shadow:var(--glow)}
+html.cs-skin #forum .big_list>li.cs-empty .cs-wait small{font:italic 400 16.5px/1.4 var(--f-rd)!important;color:var(--tx2)!important}
+html.cs-skin #forum .big_list>li.cs-topic>.zz{position:relative}
+html.cs-skin #forum .big_list>li.cs-topic>.zz input{position:absolute!important;left:-7px;top:50%;width:12px;height:12px;margin:0!important;transform:translateY(-50%);opacity:0;transition:opacity .2s}
+html.cs-skin #forum .big_list>li.cs-topic:hover>.zz input, html.cs-skin #forum .big_list>li.cs-topic>.zz input:checked{opacity:.8}
+html.cs-skin .cs-at-left[data-realm=fascino] .cs-at-t{color:transparent!important;text-shadow:none!important}
+.cs-at-left[data-realm=fascino]{padding-left:58px;padding-right:58px}
