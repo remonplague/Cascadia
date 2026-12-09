@@ -559,9 +559,82 @@ var CS_ATLANTE = [
     if ($(".cs-sky")) return;
     var s = D.createElement("div");
     s.className = "cs-sky"; s.setAttribute("aria-hidden", "true");
-    setImg(s, "velo", 1800);
-    s.innerHTML = '<i class="cs-ash a1"></i><i class="cs-ash a2"></i><i class="cs-ash a3"></i>';
+    s.innerHTML = '<i class="cs-sky-img" style="' + bgv("velo", 2000) + '"></i><i class="cs-mist m1"></i><i class="cs-mist m2"></i><i class="cs-mist m3"></i><i class="cs-tint"></i><i class="cs-shade"></i><canvas class="cs-fx"></canvas>';
     D.body.insertBefore(s, D.body.firstChild);
+    var raf = 0;
+    function upd() {
+      raf = 0;
+      var y = window.scrollY, vh = window.innerHeight || 800;
+      H.style.setProperty("--sp", Math.min(1, y / vh).toFixed(3));
+      H.style.setProperty("--m1", (-(y * .18) % vh).toFixed(1) + "px");
+      H.style.setProperty("--m2", (-(y * .32) % vh).toFixed(1) + "px");
+      H.style.setProperty("--m3", (-(y * .5) % vh).toFixed(1) + "px");
+    }
+    window.addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+    window.addEventListener("resize", upd);
+    upd();
+    startFx(s.querySelector(".cs-fx"));
+  }
+  /* neve, petali, lucciole, foglie; scintille nell'Impero, cenere nel grigio */
+  function startFx(cv) {
+    if (!cv || !cv.getContext || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+    var ctx = cv.getContext("2d"), dpr = Math.min(2, window.devicePixelRatio || 1), W = 0, Hh = 0, P = [], N = window.innerWidth < 820 ? 26 : 64;
+    function size() { W = cv.width = Math.round(window.innerWidth * dpr); Hh = cv.height = Math.round(window.innerHeight * dpr); }
+    size(); window.addEventListener("resize", size);
+    function mode() {
+      var z = H.getAttribute("data-zone");
+      if (z === "ferro") return "spark";
+      if (z === "grigio") return "ash";
+      return { inverno: "snow", primavera: "petal", estate: "firefly", autunno: "leaf" }[seasonKey()] || "snow";
+    }
+    function spawn(p, init) {
+      var m = mode(), up = m === "spark" || m === "firefly";
+      p.m = m; p.x = Math.random() * W; p.y = init ? Math.random() * Hh : (up ? Hh + 12 * dpr : -12 * dpr);
+      p.r = dpr * ({ snow: .7 + Math.random() * 2.2, spark: .6 + Math.random() * 1.1, ash: .8 + Math.random() * 1.6, firefly: 1 + Math.random() * 1.5, petal: 2.4 + Math.random() * 2.6, leaf: 2.6 + Math.random() * 2.8 })[m];
+      p.vy = dpr * ({ snow: .3 + Math.random() * .75, spark: -(.7 + Math.random() * 1.5), ash: .2 + Math.random() * .45, firefly: -(.12 + Math.random() * .3), petal: .45 + Math.random() * .7, leaf: .55 + Math.random() * .8 })[m];
+      p.vx = (Math.random() - .5) * .35 * dpr; p.a = Math.random() * 6.28; p.s = .008 + Math.random() * .02; p.rot = Math.random() * 6.28; p.t = Math.random() * 100;
+      return p;
+    }
+    for (var i = 0; i < N; i++) P.push(spawn({}, true));
+    function col(m, a) {
+      var light = H.classList.contains("cs-light");
+      if (m === "snow") return light ? "rgba(80,96,108," + (.45 * a) + ")" : "rgba(236,242,246," + (.85 * a) + ")";
+      if (m === "ash") return light ? "rgba(70,70,70," + (.4 * a) + ")" : "rgba(170,170,170," + (.55 * a) + ")";
+      if (m === "spark") return "rgba(255," + (150 + Math.round(70 * a)) + ",90," + a + ")";
+      if (m === "firefly") return "rgba(255,222,140," + a + ")";
+      if (m === "petal") return "rgba(232,166,186," + (.85 * a) + ")";
+      return "rgba(206,118,60," + (.85 * a) + ")";
+    }
+    function frame() {
+      if (!D.hidden) {
+        ctx.clearRect(0, 0, W, Hh);
+        for (var i = 0; i < P.length; i++) {
+          var p = P[i];
+          p.a += p.s; p.t += 1; p.rot += .015;
+          p.x += p.vx + Math.sin(p.a) * .35 * dpr; p.y += p.vy;
+          if (p.y > Hh + 20 * dpr || p.y < -24 * dpr || p.x < -30 || p.x > W + 30) { spawn(p, false); continue; }
+          var a = 1;
+          if (p.m === "spark") a = Math.max(0, Math.min(1, (p.y / Hh) * 1.3)) * (.6 + .4 * Math.sin(p.t * .3));
+          if (p.m === "firefly") a = .35 + .65 * Math.abs(Math.sin(p.t * .03));
+          ctx.fillStyle = col(p.m, a);
+          ctx.beginPath();
+          if (p.m === "petal" || p.m === "leaf") ctx.ellipse(p.x, p.y, p.r, p.r * (p.m === "leaf" ? .45 : .6), p.rot, 0, 6.283);
+          else ctx.arc(p.x, p.y, p.r, 0, 6.283);
+          ctx.fill();
+          if (p.m === "spark" || p.m === "firefly") { ctx.fillStyle = col(p.m, a * .18); ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 4, 0, 6.283); ctx.fill(); }
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  /* un cerchio d'acqua dove clicchi */
+  function ripple(e) {
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var r = D.createElement("i");
+    r.className = "cs-drop-ring"; r.style.left = e.clientX + "px"; r.style.top = e.clientY + "px";
+    D.body.appendChild(r);
+    setTimeout(function () { r.remove(); }, 900);
   }
 
   /* ---------- 3. l'ingresso: la finestra ad arco ---------- */
@@ -585,7 +658,7 @@ var CS_ATLANTE = [
       '<h1 class="cs-logo">cascadia</h1>' +
       '<p class="cs-intro-sub">la citt\u00e0 delle cento cascate</p>' +
       '<p class="cs-intro-date">' + t.d + " " + t.m + " &middot; " + t.s.t.toLowerCase() + " &middot; anno " + t.y + " del Patto</p>" +
-      '<button type="button" class="cs-intro-go" data-cs-go="panel" aria-label="Entra">' + ico("down") + "</button></div>";
+      '<button type="button" class="cs-intro-go" data-cs-go="panel" aria-label="Entra">' + ico("down") + '</button></div><i class="cs-river" aria-hidden="true"></i>';
     var cont = $(".container");
     cont.parentNode.insertBefore(el, cont);
   }
@@ -626,9 +699,64 @@ var CS_ATLANTE = [
     return '<div class="cs-cell"><small class="cs-when">' + esc(L ? L.when : "ancora nessun messaggio") + '</small><a class="cs-cell-t" href="/?f=' + fid + '">' + esc(title) + "</a>" +
       '<span class="cs-cell-s">' + esc(L ? L.t : sub) + "</span>" + (L && L.who ? '<a class="cs-chip" href="' + esc(L.whoHref) + '">' + esc(L.who) + "</a>" : '<span class="cs-chip is-off">' + esc(kick) + "</span>") + "</div>";
   }
-  function sideCol(cls, kick, title, items, foot, ph) {
-    return '<aside class="cs-tp-side ' + cls + '" style="' + bgv(ph, 700) + '"><div class="cs-tp-h"><small>' + kick + "</small><b>" + title + "</b></div>" +
-      '<div class="cs-tp-list">' + items + '</div><small class="cs-p-crown">' + foot + "</small></aside>";
+  /* ---------- 5a. i materiali: ferro (Impero), fascino (Corti), acqua (citta'), grigio (Stagione Morta) ---------- */
+  var REALM = { c65123594: "acqua", c65123600: "ferro", c65123604: "fascino", c65123608: "grigio", c65102372: "acqua", c65123610: "neutro" };
+  function realmOfFid(f) {
+    f = +f || 0;
+    if (f >= 65123594 && f <= 65123599) return "acqua";
+    if (f >= 65123600 && f <= 65123603) return "ferro";
+    if (f >= 65123604 && f <= 65123607) return "fascino";
+    if (f >= 65123608 && f <= 65123609) return "grigio";
+    return "acqua";
+  }
+  function rnd(seed) { var s = seed; return function () { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
+  /* un ramo che sale: fusto, foglie, fiori che sbocciano al passaggio */
+  function vineSVG(seed, h) {
+    var R = rnd(seed), H2 = h || 520, d = "M18 " + H2, y = H2, leaves = "", fl = "", i = 0;
+    while (y > 20) {
+      var y2 = y - 60 - R() * 30, x1 = 18 + (i % 2 ? 12 : -12), x2 = 18 + (i % 2 ? -10 : 10);
+      d += " C" + x1 + " " + (y - 20) + " " + x2 + " " + (y2 + 20) + " 18 " + y2.toFixed(0);
+      var ly = (y + y2) / 2, side = i % 2 ? 1 : -1, rot = side > 0 ? -35 - R() * 20 : 215 + R() * 20;
+      leaves += '<path class="lf" transform="translate(' + (18 + side * 2) + " " + ly.toFixed(0) + ") rotate(" + rot.toFixed(0) + ')" d="M0 0C5-6 13-6 17 0 13 6 5 6 0 0z"/>';
+      if (R() > .35) leaves += '<path class="lf" transform="translate(18 ' + (y2 + 8).toFixed(0) + ") rotate(" + (side > 0 ? 200 : -20) + ') scale(.8)" d="M0 0C5-6 13-6 17 0 13 6 5 6 0 0z"/>';
+      if (i % 2 === 0 || R() > .6) {
+        var fx = 18 + side * 9, fy = y2 + 4, pet = "";
+        for (var k = 0; k < 5; k++) pet += '<ellipse rx="2.6" ry="4.6" cy="-4.4" transform="rotate(' + (k * 72) + ')"/>';
+        fl += '<g class="fl" style="--d:' + (R() * 2).toFixed(2) + 's" transform="translate(' + fx + " " + fy.toFixed(0) + ')"><g class="fl-in">' + pet + '<circle class="fc" r="1.8"/></g></g>';
+      } else fl += '<circle class="bud" cx="' + (18 - side * 7) + '" cy="' + (y2 + 2).toFixed(0) + '" r="2.2"/>';
+      y = y2; i++;
+    }
+    return '<svg class="cs-vine" viewBox="0 0 36 ' + H2 + '" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path class="st" d="' + d + '"/>' + leaves + fl + "</svg>";
+  }
+  /* un rametto orizzontale, per le intestazioni delle Corti */
+  function sprigSVG(flip) {
+    var pet = ""; for (var k = 0; k < 5; k++) pet += '<ellipse rx="2.8" ry="5" cy="-4.8" transform="rotate(' + (k * 72) + ')"/>';
+    var flw = function (x, y, d) { return '<g class="fl" style="--d:' + d + 's" transform="translate(' + x + " " + y + ')"><g class="fl-in">' + pet + '<circle class="fc" r="2"/></g></g>'; };
+    var lf = function (x, y, r, sc) { return '<path class="lf" transform="translate(' + x + " " + y + ") rotate(" + r + ") scale(" + (sc || 1) + ')" d="M0 0C5-6 13-6 17 0 13 6 5 6 0 0z"/>'; };
+    return '<svg class="cs-sprig' + (flip ? " is-r" : "") + '" viewBox="0 0 170 44" aria-hidden="true"><path class="st" d="M168 30C140 30 120 22 96 24S52 36 28 26 8 18 2 20"/>' +
+      lf(150, 29, -150) + lf(132, 27, 160) + lf(112, 24, -160, .9) + lf(92, 25, 150) + lf(72, 29, -145) + lf(54, 31, 165, .9) + lf(36, 28, -155, .8) + lf(18, 22, 150, .7) +
+      flw(122, 18, .2) + flw(64, 22, .9) + flw(20, 14, 1.5) + '<circle class="bud" cx="100" cy="15" r="2.4"/><circle class="bud" cx="40" cy="38" r="2"/></svg>';
+  }
+  /* cerchi d'acqua (la citta') */
+  function rippleSVG() {
+    return '<svg class="cs-ripples" viewBox="-100 -30 200 60" aria-hidden="true"><ellipse rx="60" ry="9"/><ellipse rx="60" ry="9"/><ellipse rx="60" ry="9"/></svg>';
+  }
+  /* le crepe del grigio */
+  function crackSVG() {
+    return '<svg class="cs-cracks" viewBox="0 0 300 90" preserveAspectRatio="none" aria-hidden="true"><path d="M150 0l-6 14 9 10-12 16 5 12-8 18M144 14l-18 6-9 14M153 24l20-4 10 12 16 2M141 40l-22 4-6 14M146 52l18 8 4 14"/></svg>';
+  }
+  /* il medaglione della Corona: chi la tiene adesso */
+  function crownMedal() {
+    var k = seasonKey(), c = CS_MONDO.corti.filter(function (x) { return x.k === k; })[0] || CS_MONDO.corti[3];
+    return '<span class="cs-medal" title="' + esc(c.t) + '"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/><circle class="in" cx="20" cy="20" r="14.5"/><path d="M11 25l-1.5-10 6 4.5L20 11l4.5 8.5 6-4.5L29 25zM11 28h18"/><path class="crk" d="M20 11l-1 5 2 3-1.5 4"/></svg></span>' +
+      '<span class="cs-medal-t"><small>la corona \u00e8 a</small><b>' + esc(c.sede) + "</b><em>incrinata</em></span>";
+  }
+  /* rivetti e filigrana di ferro per l'Impero */
+  function ironCorners() { return '<i class="cs-fil tl"></i><i class="cs-fil tr"></i><i class="cs-fil bl"></i><i class="cs-fil br"></i>'; }
+
+  function sideCol(cls, kick, title, items, foot, ph, extra) {
+    return '<aside class="cs-tp-side ' + cls + '" style="' + bgv(ph, 700) + '">' + (extra || "") + '<div class="cs-tp-h"><small>' + kick + "</small><b>" + title + "</b></div>" +
+      '<div class="cs-tp-list">' + items + '</div><div class="cs-p-crown">' + foot + "</div></aside>";
   }
   function homePanel() {
     var M = CS_MONDO, T = M.trama, t = today(), S = CS_CONF.sez, k = seasonKey();
@@ -640,15 +768,15 @@ var CS_ATLANTE = [
     }).join("");
     var h = '<section class="cs-panel" id="cs-panel"><div class="cs-hbar"><span class="cs-tab"><span>cascadia</span></span></div><div class="cs-frame">' +
       '<div class="cs-tp">' +
-      sideCol("is-sud", "a sud", "le corti", corti, ico("hourglass") + "la corona \u00e8 incrinata", "primavera") +
+      sideCol("is-sud m-fascino", "a sud", "le corti", corti, crownMedal(), "primavera", vineSVG(7) + vineSVG(19)) +
       '<div class="cs-tp-mid">' +
-      '<div class="cs-tp-h is-mid"><small>nel mezzo</small><b>la citt\u00e0</b></div>' +
+      '<div class="cs-tp-h is-mid m-acqua">' + rippleSVG() + '<small>nel mezzo</small><b>la citt\u00e0</b></div>' +
       '<div class="cs-p-two"><div class="cs-p-txt"><h3>Il mondo</h3><div class="cs-scroll"><p>' + esc(M.lede) + "</p><p>" + esc(M.motto) + ' Si gioca con personaggi originali; l\'ambientazione \u00e8 ancora un concept, da decidere insieme.</p></div></div>' +
       '<div class="cs-p-txt"><h3>Aggiornamenti</h3><div class="cs-scroll"><p><b>' + esc(T.t) + ".</b> " + esc(T.p[0]) + "</p><p>" + esc(T.p[1]) + "</p></div></div></div>" +
       guideHTML() +
       '<div class="cs-p-cells">' + cell("staff", "bacheca", S.bacheca, "Annunci e presentazioni") + cell("volti", "prestavolti", S.prestavolti, "I volti e le prenotazioni") + "</div>" +
       "</div>" +
-      sideCol("is-nord", "a nord", "l'impero", regni, ico("spark") + esc(M.regni[0].motto.toLowerCase()), "ferro") +
+      sideCol("is-nord m-ferro", "a nord", "l'impero", regni, '<span class="cs-motto">' + esc(M.regni[0].motto.toLowerCase()) + "</span>", "ferro", ironCorners()) +
       "</div>" +
       '<div class="cs-p-alm"><div class="cs-alm-day"><big>' + t.d + "</big><span><b>" + t.m + "</b><small>" + t.s.t + " &middot; anno " + t.y + " d.P.</small></span></div>" +
       '<p class="cs-alm-line">' + esc(t.s.line) + "</p>" +
@@ -673,7 +801,14 @@ var CS_ATLANTE = [
       var name = info ? info[0] : (t ? t.textContent.trim().toLowerCase() : "");
       var div = D.createElement("div");
       div.className = "cs-div";
-      div.innerHTML = '<span class="cs-tab"><b>' + esc(name) + "</b>" + (info ? "<small>" + esc(info[1]) + "</small>" : "") + "</span>";
+      var rl = REALM[cat.id] || "neutro";
+      cat.setAttribute("data-realm", rl);
+      var inner = "<b>" + esc(name) + "</b>" + (info ? "<small>" + esc(info[1]) + "</small>" : "");
+      div.innerHTML = rl === "ferro" ? '<span class="cs-tab cs-plate">' + ironCorners() + inner + "</span>"
+        : rl === "fascino" ? sprigSVG(false) + '<span class="cs-tab">' + inner + "</span>" + sprigSVG(true)
+        : rl === "acqua" ? '<span class="cs-tab">' + rippleSVG() + inner + "</span>"
+        : rl === "grigio" ? '<span class="cs-tab">' + crackSVG() + inner + "</span>"
+        : '<span class="cs-tab">' + inner + "</span>";
       cat.insertBefore(div, cat.firstChild);
       if (info) { cat.style.setProperty("--g1", info[2]); cat.style.setProperty("--g2", info[3]); }
       if (t) t.setAttribute("data-cs-name", name);
@@ -730,6 +865,7 @@ var CS_ATLANTE = [
       var cur = items[0][0];
       items.forEach(function (it) { var el = D.getElementById(it[0]); if (el && el.getBoundingClientRect().top < window.innerHeight * .45) cur = it[0]; });
       $$("a", nav).forEach(function (a) { a.classList.toggle("on", a.getAttribute("data-cs-idx") === cur); });
+      H.setAttribute("data-zone", REALM[cur] || "acqua");
       nav.classList.toggle("show", window.scrollY > window.innerHeight * .5);
     }
     window.addEventListener("scroll", spy, { passive: true }); spy();
@@ -1045,7 +1181,11 @@ var CS_ATLANTE = [
       var root = $("#cs-home"), board = $("ul.board"), tb = root.closest("table");
       if (board) { board.parentNode.insertBefore(root, board); if (tb && !tb.textContent.trim()) tb.style.display = "none"; }
       root.innerHTML = homePanel();
-    } else buildStrip();
+    } else {
+      buildStrip();
+      var q = params(), nf = $$("ul.nav a[href*='f=']").pop(), f = q.f || (nf ? (nf.getAttribute("href").match(/[?&]f=(\d+)/) || [])[1] : "");
+      H.setAttribute("data-zone", f ? realmOfFid(f) : "acqua");
+    }
     decorateBoard();
     if (home) buildIndex();
     mountFoot();
@@ -1070,6 +1210,7 @@ var CS_ATLANTE = [
       else { var p = $("#cs-panel"); if (p) p.scrollIntoView({ behavior: "smooth" }); }
     }
   });
+  D.addEventListener("pointerdown", function (e) { if (e.button === 0 && !e.target.closest("input, textarea, select")) ripple(e); }, { passive: true });
   D.addEventListener("keydown", function (e) {
     if (e.key === "Escape") { popClose(); $$(".cs-ov.on").forEach(function (o) { close(o); }); }
     if (atl && atl.classList.contains("on") && (e.key === "ArrowRight" || e.key === "ArrowLeft") && !/input|textarea/i.test(e.target.tagName || "")) {
