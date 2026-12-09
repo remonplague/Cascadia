@@ -11,14 +11,13 @@ Ispirazioni: ACOTAR, Fourth Wing, Grishaverse, The Witcher, La Ruota del Tempo, 
 
 ## L'identita'
 
-Il manoscritto. Di giorno carta, inchiostro, vermiglio e salvia; di notte la stessa pagina a lume di candela (carta scura,
-oro e vermiglio acceso). La finestra ad arco dell'ingresso con dietro un'aureola a vetrata, il nome in vermiglio contornato
-d'inchiostro, cornici Art Nouveau a doppio filo con i nodi agli angoli, nastri a coda di rondine per i titoli, divisori a
-lettere ritagliate tra due frecce, capolettera miniati nell'Atlante, petali e polvere d'oro al posto della cenere.
-Ornamenti (cornici, nastri, gigli, aureola, frecce, grana della carta) disegnati a mano in SVG dentro `cs.css` e `cs.js`.
-La fascia dell'Atlante mostra una miniatura dei Tres Riches Heures del duca di Berry (XV secolo, pubblico dominio, da
-Wikimedia Commons) che cambia con la stagione vera: febbraio, aprile, giugno, ottobre.
-UnifrakturMaguntia per i titoli, EB Garamond per testi e maiuscoletti, Open Sans per i dettagli.
+Notte d'inchiostro, foto in bianco e nero, titoli gotici con l'alone, la cenere che cade; il colore passa solo dalle
+finestre. Il segno di Cascadia e' l'arco: tre archi nell'ingresso (le Corti a sinistra, la citta' nel mezzo, l'Impero a
+destra), una porta ad arco per ogni barra-titolo e divisore (con il colore della categoria sul bordo), una lunetta sui
+riquadri dell'Atlante, una finestra ad arco in ogni scheda. La homepage e' un trittico: le quattro Corti, la citta', i
+quattro regni. Il menu di ForumFree vive nel pannello a sinistra e apre finestre di opzioni; l'Atlante e' una finestra
+alta quanto lo schermo. La parola "atlante" e' una finestra sulla cascata a colori.
+UnifrakturMaguntia per i titoli, EB Garamond per le intestazioni, Open Sans per il resto.
 Foto da Unsplash (licenza Unsplash). Niente e' copiato da altri siti.
 
 ## I file

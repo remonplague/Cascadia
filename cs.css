@@ -828,7 +828,7 @@ html.cs-skin .cs-p-alm{border-bottom:1px solid var(--ln)}
 /* le finestre di opzioni (al posto dei menu a tendina) */
 .cs-pop, html.cs-skin body>.cs-pop{position:fixed!important;inset:0;z-index:1200!important;display:none;place-items:center;background:rgba(6,6,6,.74);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 html.cs-light .cs-pop{background:rgba(216,214,209,.82)}
-.cs-pop.on{display:grid;animation:csFade .25s ease}
+.cs-pop.on, html.cs-skin body>.cs-pop.on{display:grid;animation:csFade .25s ease}
 .cs-pop-in{position:relative;width:min(460px,calc(100vw - 40px));max-height:calc(100vh - 80px);overflow:auto;background:var(--bg2);border:1px solid var(--ln2);box-shadow:0 0 0 6px var(--bg2),0 0 0 7px var(--ln),0 30px 90px rgba(0,0,0,.7);text-align:left}
 .cs-pop-x{position:absolute;top:10px;right:10px;width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--ln2);background:var(--pan);color:var(--tx);cursor:pointer}
 .cs-pop-x:hover{color:var(--hi);border-color:var(--g2)}
