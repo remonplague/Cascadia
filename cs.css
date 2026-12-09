@@ -755,7 +755,9 @@ html.cs-skin .cs-sc::after, html.cs-skin li.post::before, html.cs-skin .cs-q::be
 /* l'ingresso */
 html.cs-skin .cs-intro-bg{filter:grayscale(1) sepia(.5) contrast(1.05) brightness(.95);opacity:.2;mix-blend-mode:multiply}
 html.cs-skin:not(.cs-light) .cs-intro-bg{opacity:.3;mix-blend-mode:normal;filter:grayscale(1) sepia(.6) brightness(.55)}
-html.cs-skin .cs-intro::after{background:linear-gradient(180deg,transparent 50%,var(--bg) 94%)}
+html.cs-skin .cs-intro::after, html.cs-skin .cs-strip::after{background:none}
+html.cs-skin .cs-intro-bg{-webkit-mask:linear-gradient(180deg,#000 45%,transparent 95%);mask:linear-gradient(180deg,#000 45%,transparent 95%)}
+html.cs-skin .cs-strip .cs-intro-bg{-webkit-mask:linear-gradient(180deg,#000 30%,transparent 100%);mask:linear-gradient(180deg,#000 30%,transparent 100%)}
 .cs-lily{position:absolute;bottom:9%;z-index:-1;width:150px;height:450px;background:var(--hd);opacity:.42;-webkit-mask:var(--lily) center/contain no-repeat;mask:var(--lily) center/contain no-repeat;font-style:normal}
 .cs-lily.l{left:calc(50% - 390px)} .cs-lily.r{right:calc(50% - 390px);transform:scaleX(-1)}
 html.cs-skin:not(.cs-light) .cs-lily{background:var(--gold);opacity:.35}
@@ -781,7 +783,6 @@ html.cs-skin .cs-intro-date{color:var(--tx2)}
 html.cs-skin .cs-intro-go{border:1.5px solid var(--hd);background:var(--pan);color:var(--hd);box-shadow:0 0 0 3px var(--pan),0 0 0 4px var(--ln3)}
 html.cs-skin .cs-intro-go:hover{background:var(--verm);color:var(--paper-ink);border-color:var(--verm)}
 /* le pagine interne */
-html.cs-skin .cs-strip::after{background:linear-gradient(180deg,transparent 30%,var(--bg))}
 html.cs-skin .cs-strip-logo, html.cs-skin.cs-light .cs-strip-logo{color:var(--verm)!important;text-shadow:var(--outline),5px 6px 0 rgba(35,27,20,.14);margin-bottom:10px}
 html.cs-skin .cs-strip .cs-hbar{margin-bottom:6px!important}
 /* la colonna */
@@ -806,7 +807,7 @@ html.cs-skin .cs-p-crown{color:var(--tx)}
 html.cs-skin .cs-p-crown .cs-i{color:var(--verm)}
 /* la fascia dell'atlante: una miniatura del mese */
 html.cs-skin .cs-gm{height:200px}
-html.cs-skin .cs-gm::before{background:var(--img) center 64%/cover;filter:saturate(.95) contrast(1.02)}
+html.cs-skin .cs-gm::before{background:var(--img) center 72%/cover;filter:saturate(.95) contrast(1.02)}
 html.cs-skin .cs-gm::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(30,20,10,.05),rgba(30,20,10,.3));box-shadow:inset 0 0 0 7px var(--pan),inset 0 0 0 8.5px var(--hd),inset 0 0 50px rgba(30,20,10,.5)}
 .cs-gm-w{position:absolute;left:0;right:0;top:43%;transform:translateY(-50%);font:400 150px/1 var(--f-bl);color:var(--verm);text-shadow:var(--outline),6px 7px 0 rgba(20,12,6,.4);letter-spacing:.01em;text-align:center;transition:transform .6s}
 .cs-gm:hover .cs-gm-w{transform:translateY(-53%) scale(1.02)}
