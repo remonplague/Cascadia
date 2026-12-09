@@ -627,8 +627,8 @@ var CS_ATLANTE = [
       if (fxOff() || D.hidden || $(".cs-ov.on, .cs-pop.on")) { live = false; ctx.clearRect(0, 0, W, Hh); return; }
       requestAnimationFrame(frame);
       /* nei primi secondi misura: se il computer non tiene il passo, spegne gli effetti da solo */
-      if (t0 && t - t0 > 1500 && t - t0 < 4500) ticks.push(t - (frame.p || t));
-      else if (ticks.length > 20 && store("lite") === null) { ticks.sort(function (a, b) { return a - b; }); if (ticks[ticks.length >> 1] > 34) setLite(true, false); ticks = []; }
+      if (t0 && t - t0 > 3500 && t - t0 < 8000) ticks.push(t - (frame.p || t));
+      else if (ticks.length > 40 && store("lite") === null) { ticks.sort(function (a, b) { return a - b; }); if (ticks[ticks.length >> 1] > 42) setLite(true, false); ticks = []; }
       frame.p = t;
       if (t - last < 32) return;
       var k = last ? Math.min(3, (t - last) / 16.7) : 2;
@@ -911,14 +911,15 @@ var CS_ATLANTE = [
       var card = D.createElement("div");
       card.className = "cs-sc" + (portal ? " cs-portal" : "");
       if (portal) {
-        var href = esc(a.getAttribute("href"));
+        var href = esc(a.getAttribute("href")), game = +fid >= 65123594 && +fid <= 65123609;
+        var W1 = game ? ["giocata", "giocate"] : ["discussione", "discussioni"], WL = game ? "ultima giocata" : "ultimo messaggio", WE = game ? "la porta aspetta la prima" : "ancora niente, per ora";
         card.innerHTML = '<a class="cs-sc-win" href="' + href + '" tabindex="-1" aria-hidden="true">' + archWin("", P.p, 600) +
-          '<span class="cs-pt-badge">' + (isNew ? '<i class="cs-pt-new" title="messaggi nuovi"></i>' : "") + "<b>" + esc(nt) + "</b> " + (nt === "1" ? "giocata" : "giocate") + " <span>&middot;</span> <b>" + esc(nr) + "</b> " + (nr === "1" ? "risposta" : "risposte") + "</span></a>" +
+          '<span class="cs-pt-badge">' + (isNew ? '<i class="cs-pt-new" title="messaggi nuovi"></i>' : "") + "<b>" + esc(nt) + "</b> " + (nt === "1" ? W1[0] : W1[1]) + " <span>&middot;</span> <b>" + esc(nr) + "</b> " + (nr === "1" ? "risposta" : "risposte") + "</span></a>" +
           '<div class="cs-sc-in"><a class="cs-sc-t" href="' + href + '">' + esc(a.textContent.trim().toLowerCase()) + "</a>" +
           (desc ? '<p class="cs-sc-d">' + desc.innerHTML + "</p>" : "") +
           (subs.length ? '<div class="cs-sc-subs">' + subs.map(function (s) { return '<a href="' + esc(s.getAttribute("href")) + '">' + esc(s.textContent.trim()) + "</a>"; }).join("") + "</div>" : "") +
-          (w ? '<a class="cs-last" href="' + esc(w.getAttribute("href")) + '"><small>ultima giocata</small><b>' + esc(w.textContent.trim()) + "</b><em>" + esc(who ? who.textContent.trim() : "") + (when ? " &middot; " + esc(when.textContent.trim()) : "") + "</em></a>"
-             : '<span class="cs-last is-empty"><small>ultima giocata</small><b>la porta aspetta la prima</b></span>') +
+          (w ? '<a class="cs-last" href="' + esc(w.getAttribute("href")) + '"><small>' + WL + "</small><b>" + esc(w.textContent.trim()) + "</b><em>" + esc(who ? who.textContent.trim() : "") + (when ? " &middot; " + esc(when.textContent.trim()) : "") + "</em></a>"
+             : '<span class="cs-last is-empty"><small>' + WL + "</small><b>" + WE + "</b></span>") +
           "</div>";
         li.appendChild(card);
         li.classList.add("cs-sec");
