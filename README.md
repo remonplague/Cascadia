@@ -11,11 +11,15 @@ Ispirazioni: ACOTAR, Fourth Wing, Grishaverse, The Witcher, La Ruota del Tempo, 
 
 ## L'identita'
 
-Ispirazione principale: Shadows & Starlight (adanceoffire.jcink.net), con idee dai forum di Skylark; niente e' copiato.
-Notte d'inchiostro e foto in bianco e nero, titoli gotici con l'alone, la finestra ad arco nell'ingresso, cornici a
-doppio filo, barre sfumate (ogni categoria e ogni Corte ha la sua), la cenere che cade. L'accento segue la stagione vera.
-UnifrakturMaguntia per i titoli, EB Garamond per le intestazioni, Open Sans per il resto.
-Foto da Unsplash (licenza Unsplash).
+Il manoscritto. Di giorno carta, inchiostro, vermiglio e salvia; di notte la stessa pagina a lume di candela (carta scura,
+oro e vermiglio acceso). La finestra ad arco dell'ingresso con dietro un'aureola a vetrata, il nome in vermiglio contornato
+d'inchiostro, cornici Art Nouveau a doppio filo con i nodi agli angoli, nastri a coda di rondine per i titoli, divisori a
+lettere ritagliate tra due frecce, capolettera miniati nell'Atlante, petali e polvere d'oro al posto della cenere.
+Ornamenti (cornici, nastri, gigli, aureola, frecce, grana della carta) disegnati a mano in SVG dentro `cs.css` e `cs.js`.
+La fascia dell'Atlante mostra una miniatura dei Tres Riches Heures del duca di Berry (XV secolo, pubblico dominio, da
+Wikimedia Commons) che cambia con la stagione vera: febbraio, aprile, giugno, ottobre.
+UnifrakturMaguntia per i titoli, EB Garamond per testi e maiuscoletti, Open Sans per i dettagli.
+Foto da Unsplash (licenza Unsplash). Niente e' copiato da altri siti.
 
 ## I file
 
