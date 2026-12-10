@@ -1,3 +1,4 @@
+:root{--sv-chevd:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23a9b4b9' stroke-width='1.6'/%3E%3C/svg%3E");--sv-chevl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%234a5357' stroke-width='1.6'/%3E%3C/svg%3E");--sv-crown:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20'%3E%3Cpath d='M3 17h24v2H3zM3 15L1 4l7 5 7-8 7 8 7-5-2 11z'/%3E%3Ccircle cx='1.5' cy='3.5' r='1.5'/%3E%3Ccircle cx='15' cy='1.5' r='1.5'/%3E%3Ccircle cx='28.5' cy='3.5' r='1.5'/%3E%3C/svg%3E");--sv-drop:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16'%3E%3Cpath d='M6 0C6 0 0 7 0 10.5A6 6 0 0 0 12 10.5C12 7 6 0 6 0z'/%3E%3C/svg%3E");--sv-head:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 10'%3E%3Cellipse cx='7' cy='5' rx='6' ry='4' transform='rotate%28-24 7 5%29'/%3E%3C/svg%3E");--sv-headv:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 10'%3E%3Cpath fill-rule='evenodd' d='M1.6 7.6C.6 5.3 2.6 2.2 6 1.1s6.7-.3 7.4 2c.9 2.3-1.1 5.4-4.5 6.5S2.4 9.9 1.6 7.6zm2.5-.3c.6.9 2.5 1 4.3.2s2.8-2.4 2.2-3.3-2.5-1-4.3-.2-2.8 2.4-2.2 3.3z'/%3E%3C/svg%3E");--sv-note:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cellipse cx='6' cy='15.5' rx='4.6' ry='3.3' transform='rotate%28-24 6 15.5%29'/%3E%3Crect x='9.6' y='1' width='1.4' height='14'/%3E%3Cpath d='M11 1c0 4 5 5 4 10-1-3-2-4-4-4z'/%3E%3C/svg%3E");--sv-notes:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='36' viewBox='0 0 300 36' preserveAspectRatio='none'%3E%3Cellipse cx='26' cy='23' rx='3.4' ry='2.4' transform='rotate%28-24 26 23%29'/%3E%3Crect x='28.6' y='10' width='1' height='13'/%3E%3Cellipse cx='64' cy='15.5' rx='3.4' ry='2.4' transform='rotate%28-24 64 15.5%29'/%3E%3Crect x='66.6' y='2.5' width='1' height='13'/%3E%3Cellipse cx='78' cy='13' rx='3.4' ry='2.4' transform='rotate%28-24 78 13%29'/%3E%3Crect x='80.6' y='0' width='1' height='13'/%3E%3Cellipse cx='132' cy='20.5' rx='3.4' ry='2.4' transform='rotate%28-24 132 20.5%29'/%3E%3Cellipse cx='190' cy='25.5' rx='3.4' ry='2.4' transform='rotate%28-24 190 25.5%29'/%3E%3Crect x='192.6' y='12.5' width='1' height='13'/%3E%3Cellipse cx='204' cy='23' rx='3.4' ry='2.4' transform='rotate%28-24 204 23%29'/%3E%3Crect x='206.6' y='10' width='1' height='13'/%3E%3Cellipse cx='252' cy='10.5' rx='3.4' ry='2.4' transform='rotate%28-24 252 10.5%29'/%3E%3Cpath d='M66.6 2.5 L81.6 0 L81.6 2.4 L66.6 4.9z'/%3E%3Cpath d='M192.6 12.5 L207.6 10 L207.6 12.4 L192.6 14.9z'/%3E%3C/svg%3E");--sv-peg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 36'%3E%3Crect x='3' y='2' width='6' height='32' rx='3'/%3E%3C/svg%3E");--sv-stave-acqua:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='36' viewBox='0 0 160 36' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23000' stroke-width='1' vector-effect='non-scaling-stroke'%3E%3Cpath d='M0.0 8.00 L4.0 8.41 L8.0 8.80 L12.0 9.18 L16.0 9.53 L20.0 9.84 L24.0 10.10 L28.0 10.32 L32.0 10.47 L36.0 10.57 L40.0 10.60 L44.0 10.57 L48.0 10.47 L52.0 10.32 L56.0 10.10 L60.0 9.84 L64.0 9.53 L68.0 9.18 L72.0 8.80 L76.0 8.41 L80.0 8.00 L84.0 7.59 L88.0 7.20 L92.0 6.82 L96.0 6.47 L100.0 6.16 L104.0 5.90 L108.0 5.68 L112.0 5.53 L116.0 5.43 L120.0 5.40 L124.0 5.43 L128.0 5.53 L132.0 5.68 L136.0 5.90 L140.0 6.16 L144.0 6.47 L148.0 6.82 L152.0 7.20 L156.0 7.59 L160.0 8.00'/%3E%3Cpath d='M0.0 14.09 L4.0 14.44 L8.0 14.76 L12.0 15.04 L16.0 15.27 L20.0 15.44 L24.0 15.55 L28.0 15.60 L32.0 15.58 L36.0 15.50 L40.0 15.36 L44.0 15.16 L48.0 14.91 L52.0 14.61 L56.0 14.27 L60.0 13.90 L64.0 13.51 L68.0 13.10 L72.0 12.69 L76.0 12.29 L80.0 11.91 L84.0 11.56 L88.0 11.24 L92.0 10.96 L96.0 10.73 L100.0 10.56 L104.0 10.45 L108.0 10.40 L112.0 10.42 L116.0 10.50 L120.0 10.64 L124.0 10.84 L128.0 11.09 L132.0 11.39 L136.0 11.73 L140.0 12.10 L144.0 12.49 L148.0 12.90 L152.0 13.31 L156.0 13.71 L160.0 14.09'/%3E%3Cpath d='M0.0 19.98 L4.0 20.22 L8.0 20.40 L12.0 20.53 L16.0 20.59 L20.0 20.59 L24.0 20.53 L28.0 20.40 L32.0 20.22 L36.0 19.98 L40.0 19.69 L44.0 19.36 L48.0 18.99 L52.0 18.61 L56.0 18.20 L60.0 17.80 L64.0 17.39 L68.0 17.01 L72.0 16.64 L76.0 16.31 L80.0 16.02 L84.0 15.78 L88.0 15.60 L92.0 15.47 L96.0 15.41 L100.0 15.41 L104.0 15.47 L108.0 15.60 L112.0 15.78 L116.0 16.02 L120.0 16.31 L124.0 16.64 L128.0 17.01 L132.0 17.39 L136.0 17.80 L140.0 18.20 L144.0 18.61 L148.0 18.99 L152.0 19.36 L156.0 19.69 L160.0 19.98'/%3E%3Cpath d='M0.0 25.50 L4.0 25.58 L8.0 25.60 L12.0 25.55 L16.0 25.44 L20.0 25.27 L24.0 25.04 L28.0 24.76 L32.0 24.44 L36.0 24.09 L40.0 23.71 L44.0 23.31 L48.0 22.90 L52.0 22.49 L56.0 22.10 L60.0 21.73 L64.0 21.39 L68.0 21.09 L72.0 20.84 L76.0 20.64 L80.0 20.50 L84.0 20.42 L88.0 20.40 L92.0 20.45 L96.0 20.56 L100.0 20.73 L104.0 20.96 L108.0 21.24 L112.0 21.56 L116.0 21.91 L120.0 22.29 L124.0 22.69 L128.0 23.10 L132.0 23.51 L136.0 23.90 L140.0 24.27 L144.0 24.61 L148.0 24.91 L152.0 25.16 L156.0 25.36 L160.0 25.50'/%3E%3Cpath d='M0.0 30.57 L4.0 30.47 L8.0 30.32 L12.0 30.10 L16.0 29.84 L20.0 29.53 L24.0 29.18 L28.0 28.80 L32.0 28.41 L36.0 28.00 L40.0 27.59 L44.0 27.20 L48.0 26.82 L52.0 26.47 L56.0 26.16 L60.0 25.90 L64.0 25.68 L68.0 25.53 L72.0 25.43 L76.0 25.40 L80.0 25.43 L84.0 25.53 L88.0 25.68 L92.0 25.90 L96.0 26.16 L100.0 26.47 L104.0 26.82 L108.0 27.20 L112.0 27.59 L116.0 28.00 L120.0 28.41 L124.0 28.80 L128.0 29.18 L132.0 29.53 L136.0 29.84 L140.0 30.10 L144.0 30.32 L148.0 30.47 L152.0 30.57 L156.0 30.60 L160.0 30.57'/%3E%3C/g%3E%3C/svg%3E");--sv-stave-canto:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='36' viewBox='0 0 220 36' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23000' stroke-width='1' vector-effect='non-scaling-stroke'%3E%3Cpath d='M0.0 8.00 L4.0 8.18 L8.0 8.36 L12.0 8.54 L16.0 8.71 L20.0 8.87 L24.0 9.01 L28.0 9.15 L32.0 9.27 L36.0 9.37 L40.0 9.46 L44.0 9.52 L48.0 9.57 L52.0 9.59 L56.0 9.60 L60.0 9.58 L64.0 9.55 L68.0 9.49 L72.0 9.42 L76.0 9.32 L80.0 9.21 L84.0 9.08 L88.0 8.94 L92.0 8.79 L96.0 8.62 L100.0 8.45 L104.0 8.27 L108.0 8.09 L112.0 7.91 L116.0 7.73 L120.0 7.55 L124.0 7.38 L128.0 7.21 L132.0 7.06 L136.0 6.92 L140.0 6.79 L144.0 6.68 L148.0 6.58 L152.0 6.51 L156.0 6.45 L160.0 6.42 L164.0 6.40 L168.0 6.41 L172.0 6.43 L176.0 6.48 L180.0 6.54 L184.0 6.63 L188.0 6.73 L192.0 6.85 L196.0 6.99 L200.0 7.13 L204.0 7.29 L208.0 7.46 L212.0 7.64 L216.0 7.82 L220.0 8.00'/%3E%3Cpath d='M0.0 13.49 L4.0 13.66 L8.0 13.83 L12.0 13.98 L16.0 14.12 L20.0 14.24 L24.0 14.35 L28.0 14.44 L32.0 14.51 L36.0 14.56 L40.0 14.59 L44.0 14.60 L48.0 14.59 L52.0 14.56 L56.0 14.51 L60.0 14.44 L64.0 14.35 L68.0 14.24 L72.0 14.12 L76.0 13.98 L80.0 13.83 L84.0 13.66 L88.0 13.49 L92.0 13.32 L96.0 13.14 L100.0 12.95 L104.0 12.77 L108.0 12.59 L112.0 12.42 L116.0 12.25 L120.0 12.10 L124.0 11.95 L128.0 11.82 L132.0 11.71 L136.0 11.61 L140.0 11.53 L144.0 11.46 L148.0 11.42 L152.0 11.40 L156.0 11.40 L160.0 11.42 L164.0 11.46 L168.0 11.53 L172.0 11.61 L176.0 11.71 L180.0 11.82 L184.0 11.95 L188.0 12.10 L192.0 12.25 L196.0 12.42 L200.0 12.59 L204.0 12.77 L208.0 12.95 L212.0 13.14 L216.0 13.32 L220.0 13.49'/%3E%3Cpath d='M0.0 18.94 L4.0 19.08 L8.0 19.21 L12.0 19.32 L16.0 19.42 L20.0 19.49 L24.0 19.55 L28.0 19.58 L32.0 19.60 L36.0 19.59 L40.0 19.57 L44.0 19.52 L48.0 19.46 L52.0 19.37 L56.0 19.27 L60.0 19.15 L64.0 19.01 L68.0 18.87 L72.0 18.71 L76.0 18.54 L80.0 18.36 L84.0 18.18 L88.0 18.00 L92.0 17.82 L96.0 17.64 L100.0 17.46 L104.0 17.29 L108.0 17.13 L112.0 16.99 L116.0 16.85 L120.0 16.73 L124.0 16.63 L128.0 16.54 L132.0 16.48 L136.0 16.43 L140.0 16.41 L144.0 16.40 L148.0 16.42 L152.0 16.45 L156.0 16.51 L160.0 16.58 L164.0 16.68 L168.0 16.79 L172.0 16.92 L176.0 17.06 L180.0 17.21 L184.0 17.38 L188.0 17.55 L192.0 17.73 L196.0 17.91 L200.0 18.09 L204.0 18.27 L208.0 18.45 L212.0 18.62 L216.0 18.79 L220.0 18.94'/%3E%3Cpath d='M0.0 24.29 L4.0 24.39 L8.0 24.47 L12.0 24.54 L16.0 24.58 L20.0 24.60 L24.0 24.60 L28.0 24.58 L32.0 24.54 L36.0 24.47 L40.0 24.39 L44.0 24.29 L48.0 24.18 L52.0 24.05 L56.0 23.90 L60.0 23.75 L64.0 23.58 L68.0 23.41 L72.0 23.23 L76.0 23.05 L80.0 22.86 L84.0 22.68 L88.0 22.51 L92.0 22.34 L96.0 22.17 L100.0 22.02 L104.0 21.88 L108.0 21.76 L112.0 21.65 L116.0 21.56 L120.0 21.49 L124.0 21.44 L128.0 21.41 L132.0 21.40 L136.0 21.41 L140.0 21.44 L144.0 21.49 L148.0 21.56 L152.0 21.65 L156.0 21.76 L160.0 21.88 L164.0 22.02 L168.0 22.17 L172.0 22.34 L176.0 22.51 L180.0 22.68 L184.0 22.86 L188.0 23.05 L192.0 23.23 L196.0 23.41 L200.0 23.58 L204.0 23.75 L208.0 23.90 L212.0 24.05 L216.0 24.18 L220.0 24.29'/%3E%3Cpath d='M0.0 29.52 L4.0 29.57 L8.0 29.59 L12.0 29.60 L16.0 29.58 L20.0 29.55 L24.0 29.49 L28.0 29.42 L32.0 29.32 L36.0 29.21 L40.0 29.08 L44.0 28.94 L48.0 28.79 L52.0 28.62 L56.0 28.45 L60.0 28.27 L64.0 28.09 L68.0 27.91 L72.0 27.73 L76.0 27.55 L80.0 27.38 L84.0 27.21 L88.0 27.06 L92.0 26.92 L96.0 26.79 L100.0 26.68 L104.0 26.58 L108.0 26.51 L112.0 26.45 L116.0 26.42 L120.0 26.40 L124.0 26.41 L128.0 26.43 L132.0 26.48 L136.0 26.54 L140.0 26.63 L144.0 26.73 L148.0 26.85 L152.0 26.99 L156.0 27.13 L160.0 27.29 L164.0 27.46 L168.0 27.64 L172.0 27.82 L176.0 28.00 L180.0 28.18 L184.0 28.36 L188.0 28.54 L192.0 28.71 L196.0 28.87 L200.0 29.01 L204.0 29.15 L208.0 29.27 L212.0 29.37 L216.0 29.46 L220.0 29.52'/%3E%3C/g%3E%3C/svg%3E");--sv-stave-ferro:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='36' viewBox='0 0 12 36' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23000' stroke-width='1'%3E%3Cpath d='M0 8.5 H12'/%3E%3Cpath d='M0 13.5 H12'/%3E%3Cpath d='M0 18.5 H12'/%3E%3Cpath d='M0 23.5 H12'/%3E%3Cpath d='M0 28.5 H12'/%3E%3C/g%3E%3C/svg%3E");--sv-stave-grigio:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='36' viewBox='0 0 220 36' preserveAspectRatio='none'%3E%3Cpath d='M0.0 8.5 H58.0 M70.0 7.5 H102.0 M109.0 7.5 H220.0 M0.0 13.5 H74.0 M80.0 12.5 H149.0 M161.0 14.5 H220.0 M0.0 18.5 H43.0 M55.0 17.5 H161.0 M176.0 17.5 H220.0 M0.0 23.5 H167.0 M178.0 22.5 H220.0 M0.0 28.5 H94.0 M102.0 27.5 H127.0 M142.0 29.0 H220.0' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E")}
 @charset "UTF-8";
 /* CASCADIA GDR - skin (cascadiaprove.forumfree.it). Codice di Skylark. Tutti i diritti riservati.
    Direzione: Shadows & Starlight (notte d'inchiostro, titoli gotici con alone, finestra ad arco, cornici a doppio filo,
@@ -1343,3 +1344,247 @@ html.cs-skin #forum .big_list>li.cs-topic>.zz input{position:absolute!important;
 html.cs-skin #forum .big_list>li.cs-topic:hover>.zz input, html.cs-skin #forum .big_list>li.cs-topic>.zz input:checked{opacity:.8}
 html.cs-skin .cs-at-left[data-realm=fascino] .cs-at-t{color:transparent!important;text-shadow:none!important}
 .cs-at-left[data-realm=fascino]{padding-left:58px;padding-right:58px}
+
+/* ============ 17. IL CANTO DELLE ACQUE ============
+   La lingua grafica di Cascadia: l'acqua scorre su un pentagramma, il ferro tende le corde, le Corti cantano.
+   - il pentagramma d'acqua (cinque righe che ondeggiano) e' la firma: sta sotto ogni titolo;
+   - ogni luogo ha il suo materiale: la citta' l'acqua, l'Impero l'acciaio, le Corti il canto e le corone, il grigio l'acqua ferma e spezzata;
+   - i bottoni sono lame d'acciaio, i campi sono pozzi d'acqua scura, le spunte sono gocce;
+   - i ritornelli (versi originali in mondo.js, CS_CANTI) accompagnano categorie, sezioni e pagine.
+   Le forme sono maschere SVG (tools/svgs.py, scritte svg[nome] qui sotto come svg + nome tra parentesi): il colore lo decidono le variabili, per il tema nero e il bianco. */
+
+html.cs-skin{--stave:rgba(214,226,232,.3);--stave2:rgba(214,226,232,.13);--water:#8fbcc0;--water2:rgba(143,188,192,.35);--well:#08090a;
+  --steel-a:#3d454a;--steel-b:#1c2023;--steel-hi:rgba(255,255,255,.17);--blade-tx:#e3e9ec;--note:var(--acc)}
+html.cs-light{--stave:rgba(28,40,46,.32);--stave2:rgba(28,40,46,.14);--water:#3d777d;--water2:rgba(61,119,125,.3);--well:#fbfaf8;
+  --steel-a:#eef1f2;--steel-b:#bcc4c8;--steel-hi:rgba(255,255,255,.85);--blade-tx:#1b1f22}
+
+/* ---------- 17.1 il pentagramma e i piccoli segni ---------- */
+.cs-stave{position:relative;display:block;height:36px;min-width:24px;pointer-events:none;color:var(--stave)}
+.cs-stave::before, .cs-stave::after{content:"";position:absolute;inset:0;-webkit-mask-composite:source-in;mask-composite:intersect}
+.cs-stave::before{background:currentColor;-webkit-mask:var(--sv-stave-acqua) repeat-x 0 50%/160px 36px,linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}
+.cs-stave.is-l::before{-webkit-mask-image:var(--sv-stave-acqua),linear-gradient(90deg,transparent,#000 40%,#000 94%,transparent)}
+.cs-stave.is-r::before{-webkit-mask-image:var(--sv-stave-acqua),linear-gradient(90deg,transparent,#000 6%,#000 60%,transparent)}
+/* l'Impero: corde d'acciaio tese, con i piroli alle estremita' */
+.cs-stave.is-ferro{color:color-mix(in srgb,var(--stave) 80%,#9fb0ba)}
+.cs-stave.is-ferro::before{-webkit-mask:var(--sv-stave-ferro) repeat-x 0 50%/12px 36px,linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.cs-stave.is-ferro.is-l::before{-webkit-mask-image:var(--sv-stave-ferro),linear-gradient(90deg,transparent 10px,#000 12px,#000 94%,transparent)}
+.cs-stave.is-ferro.is-r::before{-webkit-mask-image:var(--sv-stave-ferro),linear-gradient(90deg,transparent,#000 6%,#000 calc(100% - 12px),transparent calc(100% - 10px))}
+.cs-stave.is-ferro::after{background:linear-gradient(90deg,#5e676d,#c7cfd3 50%,#5e676d);-webkit-mask:var(--sv-peg) no-repeat 0 50%/8px 30px,var(--sv-peg) no-repeat 100% 50%/8px 30px}
+.cs-stave.is-ferro.is-l::after{-webkit-mask:var(--sv-peg) no-repeat 0 50%/8px 30px}
+.cs-stave.is-ferro.is-r::after{-webkit-mask:var(--sv-peg) no-repeat 100% 50%/8px 30px}
+/* le Corti: il pentagramma canta, con le note del colore della stagione */
+.cs-stave.is-fascino::before, .cs-stave.is-canto::before{-webkit-mask-image:var(--sv-stave-canto),linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);-webkit-mask-size:220px 36px,auto}
+.cs-stave.is-fascino.is-l::before, .cs-stave.is-canto.is-l::before{-webkit-mask-image:var(--sv-stave-canto),linear-gradient(90deg,transparent,#000 40%,#000 94%,transparent)}
+.cs-stave.is-fascino.is-r::before, .cs-stave.is-canto.is-r::before{-webkit-mask-image:var(--sv-stave-canto),linear-gradient(90deg,transparent,#000 6%,#000 60%,transparent)}
+.cs-stave.is-fascino::after, .cs-stave.is-canto::after{background:var(--note);opacity:.85;-webkit-mask:var(--sv-notes) repeat-x 30px 50%/300px 36px,linear-gradient(90deg,transparent 8%,#000 30%,#000 70%,transparent 92%)}
+.cs-stave.is-fascino.is-r::after, .cs-stave.is-canto.is-r::after{-webkit-mask-position:-120px 50%,0 0}
+/* il grigio: l'acqua ferma, le righe spezzate */
+.cs-stave.is-grigio{color:color-mix(in srgb,var(--stave) 70%,transparent)}
+.cs-stave.is-grigio::before{-webkit-mask-image:var(--sv-stave-grigio),linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);-webkit-mask-size:220px 36px,auto}
+.cs-stave.is-grigio.is-l::before{-webkit-mask-image:var(--sv-stave-grigio),linear-gradient(90deg,transparent,#000 40%,#000 94%,transparent)}
+.cs-stave.is-grigio.is-r::before{-webkit-mask-image:var(--sv-stave-grigio),linear-gradient(90deg,transparent,#000 6%,#000 60%,transparent)}
+.cs-stave.is-neutro::before{-webkit-mask-image:var(--sv-stave-ferro),linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);-webkit-mask-size:12px 36px,auto}
+.cs-stave.is-neutro{color:var(--stave2)}
+/* la maschera del pentagramma e' l'incrocio tra le righe e la sfumatura ai bordi (la shorthand -webkit-mask la azzera: la rimetto qui, dopo) */
+.cs-stave::before, .cs-stave::after{-webkit-mask-composite:source-in!important;mask-composite:intersect!important}
+.cs-stave.is-ferro::after{-webkit-mask-composite:source-over!important;mask-composite:add!important}
+/* l'acqua scorre sul pentagramma quando ci passi sopra (solo li', per non pesare) */
+@keyframes csFlow{to{-webkit-mask-position:160px 50%,0 0}}
+@keyframes csFlowC{to{-webkit-mask-position:220px 50%,0 0}}
+.cs-head:hover .cs-stave.is-acqua::before, .cs-intro-stave::before{animation:csFlow 7s linear infinite}
+.cs-head:hover .cs-stave.is-fascino::before{animation:csFlowC 9s linear infinite}
+html.cs-lite .cs-stave::before{animation:none!important}
+/* i segni: nota, corona, goccia */
+.cs-gl{display:inline-block;flex:none;background:currentColor;-webkit-mask:no-repeat center/contain}
+.cs-gl-note{width:12px;height:15px;-webkit-mask-image:var(--sv-note)}
+.cs-gl-crown{width:30px;height:20px;-webkit-mask-image:var(--sv-crown)}
+.cs-gl-drop{width:7px;height:10px;-webkit-mask-image:var(--sv-drop)}
+
+/* ---------- 17.2 i titoli sul pentagramma, e i ritornelli ---------- */
+.cs-head{display:flex;align-items:center;width:100%;min-width:0}
+.cs-head>.cs-stave{flex:1 1 0}
+.cs-head-t{position:relative;isolation:isolate;flex:none;display:flex;flex-direction:column;align-items:center;max-width:72%;padding:0 24px;text-align:center}
+.cs-head-t>b{display:block;font:400 clamp(30px,3.2vw,44px)/1.05 var(--f-bl);color:var(--hd);text-shadow:var(--glow);letter-spacing:.005em;text-transform:none}
+.cs-head-t>small, .cs-head-t span>small{display:block;margin-top:9px;font:600 9.5px/1 var(--f-ui);letter-spacing:.3em;text-transform:uppercase;color:var(--mu)}
+.cs-verse{display:flex;flex-direction:column;align-items:center;gap:2px;margin:12px auto 0;max-width:640px;font:italic 400 15.5px/1.45 var(--f-rd);color:var(--tx2);text-align:center}
+.cs-verse .cs-gl-note{margin:0 0 6px;color:var(--note);opacity:.9}
+html.cs-skin .cs-verse span{display:block;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;font:italic 400 15.5px/1.45 var(--f-rd)!important;letter-spacing:0!important;text-transform:none!important;color:var(--tx2)!important}
+html.cs-skin .cs-verse span+span{color:var(--mu)!important}
+html.cs-skin .cs-div2 .cs-head-t small{background:none!important;border:0!important;padding:0!important;box-shadow:none!important;border-radius:0!important}
+/* le categorie della homepage */
+html.cs-skin .cs-div.cs-div2{display:block;position:relative;margin:58px 18px 8px!important;padding:0!important;background:none!important;border:0!important;text-align:center}
+html.cs-skin .cs-div.cs-div2::before, html.cs-skin .cs-div.cs-div2::after{display:none!important}
+html.cs-skin [data-realm] .cs-div2 .cs-head-t>b, html.cs-skin [data-realm] .cs-div2 .cs-head-t span>b{animation:none}
+/* la citta': titolo d'argento che si specchia nell'acqua, cerchi sotto */
+.cs-head.is-acqua .cs-head-t>b{background:linear-gradient(180deg,#f4f8f9 10%,#a9b8bd 60%,#e4ecee);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 10px rgba(170,200,210,.25));-webkit-box-reflect:none!important}
+html.cs-light .cs-head.is-acqua .cs-head-t>b{background:linear-gradient(180deg,#2a3538 10%,#5d7177 60%,#1d2427);-webkit-background-clip:text;background-clip:text;filter:none}
+.cs-head.is-acqua .cs-head-t>small{margin-top:18px}
+.cs-head.is-acqua .cs-ripples{left:50%!important;top:62%!important;width:300px!important;height:80px!important;transform:translate(-50%,-50%)!important;z-index:-1}
+/* l'Impero: una targa d'acciaio inchiodata alle corde */
+.cs-div.cs-div2 span:not(.cs-plate2){padding:0;background:none;font:inherit;letter-spacing:inherit;text-transform:none;color:inherit}
+.cs-div.cs-div2 .cs-plate2, .cs-plate2{position:relative;display:flex;flex-direction:column;align-items:center;padding:14px 34px 12px;background:var(--rivets),linear-gradient(180deg,var(--steel-hi),transparent 40%),linear-gradient(90deg,var(--steel-b),var(--steel-a) 50%,var(--steel-b));box-shadow:0 0 0 1px var(--steel-l),0 10px 24px -12px rgba(0,0,0,.8),inset 0 1px 0 var(--steel-hi)}
+.cs-plate2>b{font:600 clamp(19px,2vw,25px)/1.1 var(--f-cap)!important;letter-spacing:.24em!important;text-transform:uppercase!important;color:var(--engr)!important;text-shadow:0 1px 0 rgba(0,0,0,.7),0 -1px 0 rgba(255,255,255,.08)!important;background:none!important}
+html.cs-light .cs-plate2>b{text-shadow:0 1px 0 rgba(255,255,255,.8)!important}
+.cs-plate2>small{margin-top:7px!important;color:color-mix(in srgb,var(--engr) 60%,transparent)!important}
+.cs-plate2 .cs-fil{width:20px!important;height:20px!important}
+/* le Corti: la corona sopra, i rametti ai lati, il titolo che luccica al passaggio */
+.cs-head.is-fascino .cs-head-t{flex-direction:row;gap:6px;align-items:flex-end}
+.cs-head.is-fascino .cs-sprig{position:static!important;flex:none;width:92px!important;height:auto!important;margin:0 0 10px!important;transform:none;opacity:.85}
+.cs-head.is-fascino .cs-sprig+.cs-crowned+.cs-sprig{transform:scaleX(-1)}
+.cs-crowned{display:flex!important;flex-direction:column;align-items:center}
+.cs-crowned>small{margin-top:9px}
+.cs-crowned .cs-gl-crown{color:var(--note);margin-bottom:6px;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--note) 50%,transparent))}
+.cs-div.cs-div2 .cs-crowned>b, .cs-crowned>b{display:block;font:400 clamp(30px,3.2vw,44px)/1.05 var(--f-bl)!important;text-transform:none!important;letter-spacing:0;white-space:nowrap;background:linear-gradient(100deg,var(--hd) 32%,color-mix(in srgb,var(--note) 70%,#fff) 50%,var(--hd) 68%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 9px color-mix(in srgb,var(--note) 30%,transparent))}
+.cs-head.is-fascino:hover .cs-crowned>b{animation:csShimmer 2.2s linear 1}
+/* il grigio: titolo spento, crepe, righe ferme */
+.cs-head.is-grigio .cs-head-t>b{color:#8d8d8d;text-shadow:none;filter:grayscale(1)}
+html.cs-light .cs-head.is-grigio .cs-head-t>b{color:#6d6d6d}
+.cs-head.is-grigio .cs-cracks{position:absolute;inset:-8px 0;width:100%;height:calc(100% + 16px);opacity:.75;z-index:-1}
+
+/* ---------- 17.3 le pagine interne: la testata con il titolo sul pentagramma ---------- */
+html.cs-skin .cs-strip.cs-strip2{display:flex;flex-direction:column;align-items:center;padding-bottom:18px!important}
+.cs-strip2 .cs-hbar{display:none!important}
+.cs-strip-h{max-width:min(1000px,94%);margin:4px auto 0}
+.cs-strip-t{display:inline-flex;align-items:center;gap:12px;padding:10px 26px 9px;font:600 11px/1 var(--f-ui);letter-spacing:.24em;text-transform:uppercase;color:var(--blade-tx);background:linear-gradient(180deg,var(--steel-hi),transparent 46%),linear-gradient(90deg,var(--steel-b),var(--steel-a) 50%,var(--steel-b));clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,12px 100%,0 50%)}
+.cs-strip-t a{color:inherit!important;opacity:.6}
+.cs-strip-t a:hover{opacity:1}
+.cs-strip-t b{font-weight:700;color:inherit}
+.cs-strip-t .cs-gl-drop{color:var(--water)}
+.cs-strip-v{margin-top:8px;font-size:14px}
+html.cs-skin .cs-strip2+.container ul.nav{opacity:.75}
+
+/* ---------- 17.4 le lame: tutti i bottoni ---------- */
+html.cs-skin input[type=submit], html.cs-skin input[type=button]:not(.codebuttons), html.cs-skin input[type=reset], html.cs-skin button.forminput,
+html.cs-skin .container :is(form,.darkbar,.navsub) button:not([class*=cs-]):not(.codebuttons), html.cs-skin .navsub .buttons a, html.cs-skin a.button, html.cs-skin .buttons a,
+html.cs-skin .cs-pop-s button, .cs-sg-go, .cs-wait a{
+  -webkit-appearance:none;appearance:none;display:inline-flex!important;align-items:center;justify-content:center;gap:10px;height:34px!important;padding:0 24px!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;font:700 10.5px/1 var(--f-ui)!important;letter-spacing:.2em!important;text-transform:uppercase!important;
+  color:var(--blade-tx)!important;background:linear-gradient(180deg,var(--steel-hi),transparent 46%),linear-gradient(90deg,var(--steel-b),var(--steel-a) 50%,var(--steel-b))!important;
+  clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,10px 100%,0 50%);cursor:pointer;transition:filter .2s,transform .2s!important;text-shadow:none!important}
+html.cs-skin input[type=submit]:hover, html.cs-skin input[type=button]:not(.codebuttons):hover, html.cs-skin button.forminput:hover, html.cs-skin .navsub .buttons a:hover, html.cs-skin a.button:hover, html.cs-skin .buttons a:hover, html.cs-skin .cs-pop-s button:hover, .cs-sg-go:hover, .cs-wait a:hover{filter:brightness(1.3);transform:none}
+html.cs-light input[type=submit]:hover, html.cs-light .navsub .buttons a:hover, html.cs-light .buttons a:hover, html.cs-light .cs-sg-go:hover, html.cs-light .cs-wait a:hover{filter:brightness(1.06)}
+html.cs-skin input[type=submit]:active, html.cs-skin .buttons a:active{transform:translateY(1px)}
+html.cs-skin .navsub .buttons a span{display:inline-flex;align-items:center;gap:8px;color:inherit!important;background:none!important;border:0!important;padding:0!important}
+/* la lama principale (invia, cerca, apri una giocata): d'argento, si accende d'acqua */
+html.cs-skin #send input[type=submit], html.cs-skin #topic input[type=submit][name=submit], html.cs-skin form input[type=submit][accesskey=s], .cs-sg-go, .cs-wait a, html.cs-skin .cs-pop-s button{
+  color:#101315!important;background:linear-gradient(180deg,rgba(255,255,255,.7),transparent 50%),linear-gradient(90deg,#9aa6ac,#eef3f5 50%,#9aa6ac)!important;height:38px!important;padding:0 30px!important}
+html.cs-light #send input[type=submit], html.cs-light #topic input[type=submit][name=submit], html.cs-light form input[type=submit][accesskey=s], html.cs-light .cs-sg-go, html.cs-light .cs-wait a{color:#f3f5f6!important;background:linear-gradient(180deg,rgba(255,255,255,.18),transparent 50%),linear-gradient(90deg,#1e2427,#465157 50%,#1e2427)!important}
+.cs-sg-go::after, .cs-wait a::after{display:none!important}
+/* i bottoni piccoli dei messaggi (modifica, citazione, mp...): parole, non riquadri */
+html.cs-skin .mini_buttons a, html.cs-skin li.post .mini_buttons a, html.cs-skin .profile .mini_buttons a{display:inline-flex!important;align-items:center;gap:6px;height:auto!important;padding:4px 2px!important;margin:0 8px 0 0!important;border:0!important;background:none!important;box-shadow:none!important;
+  font:600 9.5px/1 var(--f-ui)!important;letter-spacing:.18em!important;text-transform:uppercase!important;color:var(--tx2)!important;clip-path:none!important}
+html.cs-skin .mini_buttons a::before{content:"";width:5px;height:7px;background:var(--water);-webkit-mask:var(--sv-drop) no-repeat center/contain;opacity:.6;transition:opacity .2s}
+html.cs-skin .mini_buttons a:hover{color:var(--hi)!important;background:none!important}
+html.cs-skin .mini_buttons a:hover::before{opacity:1}
+html.cs-skin .mini_buttons img, html.cs-skin a.p_up img{display:none!important}
+
+/* ---------- 17.5 i campi: pozzi d'acqua scura, la riga si accende quando scrivi ---------- */
+html.cs-skin input[type=text], html.cs-skin input[type=password], html.cs-skin input[type=email], html.cs-skin input[type=number], html.cs-skin input[type=search], html.cs-skin input[type=url], html.cs-skin input.forminput:not([type=submit]):not([type=button]):not([type=checkbox]):not([type=radio]), html.cs-skin select, html.cs-skin textarea{
+  background:var(--well)!important;color:var(--hd)!important;border:1px solid var(--ln)!important;border-bottom-color:var(--ln3)!important;border-radius:0!important;
+  box-shadow:inset 0 3px 12px rgba(0,0,0,.45)!important;transition:border-color .25s,box-shadow .25s!important}
+html.cs-light input[type=text], html.cs-light input[type=password], html.cs-light select, html.cs-light textarea, html.cs-light input.forminput:not([type=submit]):not([type=button]):not([type=checkbox]):not([type=radio]){box-shadow:inset 0 2px 6px rgba(0,0,0,.06)!important}
+html.cs-skin input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):focus, html.cs-skin select:focus, html.cs-skin textarea:focus{outline:0!important;border-color:var(--ln2)!important;border-bottom-color:var(--water)!important;box-shadow:inset 0 3px 12px rgba(0,0,0,.45),0 1px 0 var(--water),0 10px 18px -12px var(--water)!important}
+html.cs-skin select{-webkit-appearance:none!important;appearance:none!important;padding-right:30px!important;background-image:var(--sv-chevd)!important;background-repeat:no-repeat!important;background-position:right 11px center!important;background-size:11px 7px!important;cursor:pointer}
+html.cs-light select{background-image:var(--sv-chevl)!important}
+html.cs-skin textarea{font:400 16.5px/1.7 var(--f-rd)!important;padding:16px 18px!important}
+/* spunte e scelte: un rombo che si riempie d'acqua */
+html.cs-skin input[type=checkbox], html.cs-skin input[type=radio]{-webkit-appearance:none!important;appearance:none!important;flex:none;width:13px!important;height:13px!important;margin:0 8px 0 3px!important;padding:0!important;vertical-align:-2px;
+  border:1px solid var(--ln3)!important;border-radius:0!important;background:var(--well)!important;box-shadow:none!important;transform:rotate(45deg);cursor:pointer;transition:background .2s,border-color .2s,box-shadow .2s}
+html.cs-skin input[type=checkbox]:hover, html.cs-skin input[type=radio]:hover{border-color:var(--water)!important}
+html.cs-skin input[type=checkbox]:checked, html.cs-skin input[type=radio]:checked{background:var(--water)!important;border-color:var(--water)!important;box-shadow:0 0 0 3px var(--water2),0 0 10px var(--water)!important}
+/* i tasti dell'editor: piccoli tasti d'acciaio */
+html.cs-skin .codebuttons, html.cs-skin input.codebuttons, html.cs-skin select.codebuttons, html.cs-skin #post_bbcode button, html.cs-skin .bbcode button{height:30px!important;min-width:30px;padding:0 10px!important;border:0!important;border-radius:0!important;
+  font:700 10px/1 var(--f-ui)!important;letter-spacing:.12em!important;text-transform:uppercase;color:var(--tx)!important;
+  background:linear-gradient(180deg,var(--steel-hi),transparent 50%),linear-gradient(180deg,var(--steel-a),var(--steel-b))!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 1px 0 rgba(0,0,0,.6)!important;cursor:pointer;transition:filter .2s}
+html.cs-skin .codebuttons:hover{filter:brightness(1.3)}
+html.cs-skin select.codebuttons{padding-right:26px!important;background-image:var(--sv-chevd),linear-gradient(180deg,var(--steel-hi),transparent 50%),linear-gradient(180deg,var(--steel-a),var(--steel-b))!important;background-repeat:no-repeat!important;background-position:right 9px center,0 0,0 0!important;background-size:10px 6px,auto,auto!important}
+html.cs-light select.codebuttons{background-image:var(--sv-chevl),linear-gradient(180deg,var(--steel-hi),transparent 50%),linear-gradient(180deg,var(--steel-a),var(--steel-b))!important}
+
+/* ---------- 17.6 le schede (profilo, pannello, messenger): corde, e una nota sotto quella aperta ---------- */
+html.cs-skin ul.tabs{position:relative;padding-bottom:18px!important}
+html.cs-skin ul.tabs::after{content:"";position:absolute;left:8%;right:8%;bottom:0;height:17px;background:var(--stave2);-webkit-mask:var(--sv-stave-acqua) repeat-x 0 50%/160px 36px,linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect;-webkit-mask-size:160px 18px,auto}
+html.cs-skin ul.tabs>li a{position:relative}
+html.cs-skin ul.tabs>li.current a{box-shadow:none!important}
+html.cs-skin ul.tabs>li.current a::after{content:"";position:absolute;left:50%;bottom:-16px;width:12px;height:9px;transform:translateX(-50%);background:var(--water);-webkit-mask:var(--sv-head) no-repeat center/contain;filter:drop-shadow(0 0 6px var(--water))}
+
+/* ---------- 17.7 i titoli delle pagine di ForumFree: sul pentagramma ---------- */
+html.cs-skin .skin_tbl>table.mback .mback_center::after{content:"";display:block;width:min(460px,80%);height:20px;margin:8px auto 0;background:var(--stave);-webkit-mask:var(--sv-stave-acqua) repeat-x 0 50%/160px 22px,linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+
+/* ---------- 17.8 i messaggi: un ritratto ad arco, il nome in nero gotico, la prima lettera miniata ---------- */
+html.cs-skin li.post{background:var(--pan)!important;box-shadow:0 18px 40px -30px rgba(0,0,0,.9)}
+html.cs-skin li.post::before{left:0!important;right:0!important;top:0!important;height:17px!important;opacity:.9;background:var(--stave2)!important;-webkit-mask:var(--sv-stave-ferro) repeat-x 0 0/12px 36px;-webkit-mask-size:12px 17px}
+html.cs-skin li.post tr.title2.top td{padding-top:26px!important;border-bottom:0!important;box-shadow:inset 0 -1px 0 var(--ln)}
+html.cs-skin li.post .nick{text-align:center}
+html.cs-skin li.post .nick a{font:400 30px/1 var(--f-bl)!important;letter-spacing:0!important;text-transform:none!important;color:var(--hd)!important;text-shadow:var(--glow)}
+html.cs-skin li.post .details{display:flex;flex-direction:column;align-items:center}
+html.cs-skin li.post .details .avatar{display:block;width:170px;max-width:100%;padding:7px;margin:0 auto 14px;border-radius:9999px 9999px 0 0;background:#060606;box-shadow:0 0 0 1px var(--ln2),0 16px 30px -18px rgba(0,0,0,.9)}
+html.cs-light li.post .details .avatar{background:#f4f3f0}
+html.cs-skin li.post .details .avatar img{width:100%!important;max-width:none!important;height:auto!important;aspect-ratio:5/8;object-fit:cover;margin:0!important;border:0!important;border-radius:9999px 9999px 0 0;filter:grayscale(.2)}
+html.cs-skin li.post .details dl{width:100%;box-sizing:border-box;grid-template-columns:auto 1fr;border-top:0!important;padding:6px 0!important;background:linear-gradient(90deg,transparent,var(--ln) 20%,var(--ln) 80%,transparent) 0 0/100% 1px no-repeat}
+html.cs-skin li.post .details dt{display:flex;align-items:center;gap:7px}
+html.cs-skin li.post .details dt::before{content:"";width:8px;height:6px;background:var(--water);-webkit-mask:var(--sv-head) no-repeat center/contain;opacity:.7}
+html.cs-skin li.post table.color td{font:400 17px/1.8 var(--f-rd)!important}
+html.cs-skin li.post table.color tr:last-child>td::first-letter{float:left;margin:6px 10px 0 0;font:400 58px/.8 var(--f-bl);color:var(--hd);text-shadow:var(--glow)}
+html.cs-skin li.post tr.title2.bottom td{border-top:0!important;box-shadow:inset 0 1px 0 var(--ln)}
+html.cs-skin li.post .rt label{font:600 9px/1 var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
+html.cs-skin li.post .lt .when{display:inline-flex;align-items:center;gap:7px}
+html.cs-skin li.post .lt img{display:none}
+
+/* ---------- 17.9 le giocate e gli elenchi: teste di nota (piena = c'e' del nuovo) ---------- */
+html.cs-skin #forum .big_list>li.cs-topic>.aa::before{width:13px!important;height:10px!important;transform:none!important;border:0!important;background:var(--ln3)!important;-webkit-mask:var(--sv-headv) no-repeat center/contain;box-shadow:none!important}
+html.cs-skin #forum .big_list>li.cs-topic.on>.aa::before{background:var(--note)!important;-webkit-mask-image:var(--sv-head);filter:drop-shadow(0 0 6px var(--note))}
+.cs-pop-o::before{background:var(--water)!important}
+
+/* ---------- 17.10 il rail e' un'arpa ---------- */
+.cs-strings{position:absolute;inset:0 0 0 auto;width:100%;display:flex;justify-content:center;gap:7px;pointer-events:none;z-index:0;opacity:.5;
+  -webkit-mask:linear-gradient(180deg,transparent,#000 8%,#000 92%,transparent)}
+.cs-strings>i{display:block;width:1px;height:100%;background:linear-gradient(180deg,transparent,var(--stave) 20%,var(--stave) 80%,transparent);transform-origin:50% 50%}
+.cs-strings>i.on{animation:csString .55s ease-out 1}
+@keyframes csString{0%{transform:translateX(0)}12%{transform:translateX(1.6px)}25%{transform:translateX(-1.3px)}40%{transform:translateX(1px)}55%{transform:translateX(-.7px)}75%{transform:translateX(.3px)}100%{transform:translateX(0)}}
+html.cs-skin .cs-rail>*:not(.cs-strings){position:relative;z-index:1}
+html.cs-skin .cs-rail [data-cs-snd].on{color:var(--water)!important}
+html.cs-skin .cs-rail [data-cs-snd].on .cs-i{filter:drop-shadow(0 0 6px var(--water))}
+html.cs-skin .cs-rail [data-cs-snd]:not(.on) .cs-i{opacity:.55}
+
+/* ---------- 17.11 l'ingresso, la testata della homepage, il piede, la porta chiusa ---------- */
+.cs-intro-stave{width:min(460px,70vw);height:30px;margin:12px auto 2px;color:color-mix(in srgb,var(--stave) 90%,#fff)}
+.cs-panel-h{margin:0 auto -1px;max-width:900px}
+.cs-panel-h .cs-head-t>b{font-size:34px}
+.cs-panel-h .cs-head-t>small{letter-spacing:.22em;text-transform:lowercase;font:italic 400 14px/1.2 var(--f-rd);margin-top:6px;color:var(--tx2)}
+html.cs-skin .cs-panel>.cs-hbar{display:none!important}
+.cs-foot-stave{width:min(420px,80%);margin:0 auto 14px}
+.cs-gate-stave{width:min(360px,70vw);margin:6px auto 14px}
+.cs-gate .cs-verse{margin-top:20px}
+
+/* ---------- 17.12 la soglia delle sezioni ---------- */
+.cs-sg-stave{width:min(420px,100%);height:24px;margin:10px 0 0;-webkit-mask-size:auto}
+.cs-sg-stave::before{-webkit-mask-size:160px 24px,auto!important}
+.cs-sg-stave.is-fascino::before, .cs-sg-stave.is-canto::before, .cs-sg-stave.is-grigio::before{-webkit-mask-size:220px 24px,auto!important}
+.cs-sg-stave.is-ferro::before{-webkit-mask-size:12px 24px,auto!important}
+.cs-sg-stave.is-fascino::after{-webkit-mask-size:300px 24px,auto!important}
+.cs-sg-stave.is-ferro::after{-webkit-mask-size:6px 20px!important}
+.cs-sg-verse{align-items:flex-start;margin:14px 0 0;text-align:left}
+.cs-soglia .cs-sg-d{margin-top:12px!important}
+@media (max-width:820px){ .cs-sg-stave{margin:10px auto 0} .cs-sg-verse{align-items:center;margin:14px auto 0;text-align:center} }
+
+/* ---------- 17.13 l'Atlante e le finestre: note al posto delle stelle, pentagrammi al posto delle righe ---------- */
+.cs-at-h::before{content:""!important;width:11px;height:14px;background:var(--note);-webkit-mask:var(--sv-note) no-repeat center/contain}
+.cs-at-h::after{height:18px!important;background:var(--stave2)!important;-webkit-mask:var(--sv-stave-acqua) repeat-x 0 50%/160px 18px,linear-gradient(90deg,#000 60%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+.cs-at-end{border-top:0!important;background:linear-gradient(90deg,var(--ln),transparent) 0 0/100% 1px no-repeat}
+.cs-at-prog{background:linear-gradient(180deg,var(--water),var(--hd))!important}
+
+/* ---------- 17.14 piccoli ritocchi ---------- */
+html.cs-skin .cs-pt-new{background:var(--note);box-shadow:0 0 0 2px rgba(0,0,0,.4),0 0 9px var(--note)}
+@media (max-width:820px){
+  .cs-head-t{max-width:88%;padding:0 12px}
+  .cs-head.is-fascino .cs-sprig{display:none}
+  .cs-strip-t{padding:9px 18px 8px;letter-spacing:.16em}
+}
+/* l'intestazione dei messaggi: data a sinistra, comandi a destra, niente puntini di ForumFree */
+html.cs-skin li.post .title2 .lt{float:left}
+html.cs-skin li.post .title2 .rt{float:right;display:flex;align-items:center}
+html.cs-skin li.post .title2 .mini_buttons.rt a:last-child{margin-right:0!important}
+html.cs-skin li.post .Break{clear:both;height:0;overflow:hidden;font-size:0;line-height:0;visibility:hidden}
+html.cs-skin li.post .title2.bottom .rt{gap:4px}
+.cs-strip-v span{text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 14px rgba(0,0,0,.8)}
+html.cs-light .cs-strip-v span{text-shadow:0 1px 3px rgba(255,255,255,.95),0 0 14px rgba(255,255,255,.85)}

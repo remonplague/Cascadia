@@ -301,6 +301,55 @@ var CS_ATLANTE = [
     ] }
 ];
 
+/* ---------- il canto: i ritornelli dei luoghi (originali di Cascadia) ---------- */
+var CS_CANTI = {
+  /* un ritornello per ogni categoria della homepage */
+  cat: {
+    c65102372: ["Chi arriva dall'acqua", "impara prima il nome dei ponti."],
+    c65123594: ["Cento voci ha l'acqua che cade,", "una sola \u00e8 la citt\u00e0 che le ascolta."],
+    c65123600: ["Batti il ferro finch\u00e9 \u00e8 rosso,", "cantalo quando \u00e8 freddo."],
+    c65123604: ["Quattro corone e una canzone", "che nessuna stagione sa finire."],
+    c65123608: ["Qui l'acqua tace,", "e il canto aspetta di ricordarsi."],
+    c65123610: ["Posa la lama sull'argine:", "l'acqua la terr\u00e0 da parte."]
+  },
+  /* un verso per ogni sezione */
+  sez: {
+    "65102372": ["Prima di tutto", "si annuncia l'arrivo."],
+    "65102373": ["Leggi la mappa", "prima che la mappa legga te."],
+    "65102374": ["Ogni nome scritto qui", "\u00e8 una nota nuova nel canto."],
+    "65123594": ["Una campana per l'alba, due per il fuoco,", "tre per chi non torna."],
+    "65123595": ["Le lanterne cambiano colore", "prima che lo faccia il cielo."],
+    "65123596": ["Tra due cortine d'acqua si giura piano,", "perch\u00e9 l'acqua ripete tutto."],
+    "65123597": ["Sui ponti vale la parola data", "e il passo leggero."],
+    "65123598": ["Dietro la cascata il buio canta pi\u00f9 forte:", "\u00e8 l'eco, o qualcuno che conta monete."],
+    "65123599": ["Ogni nave porta un nome,", "ogni nome una tempesta."],
+    "65123600": ["Il chiodo sul petto, il ferro nel sangue:", "il Cavaliere non dimentica."],
+    "65123601": ["Chi sale le Cime Bianche", "scende con un drago o con una canzone."],
+    "65123602": ["Ogni canale ha un prezzo,", "ogni ponte un debito."],
+    "65123603": ["Il traghettatore non canta:", "conta i remi e le anime."],
+    "65123604": ["Fiorisce la promessa,", "e la spina con lei."],
+    "65123605": ["Sotto il sole d'Aurisca", "ogni bugia diventa cenere."],
+    "65123606": ["Si raccoglie ci\u00f2 che si \u00e8 giurato,", "si paga ci\u00f2 che si \u00e8 preso."],
+    "65123607": ["Il ghiaccio ricorda ogni parola", "detta sotto l'aurora."],
+    "65123608": ["La pioggia resta sospesa a mezz'aria", "come una nota che nessuno finisce."],
+    "65123609": ["Oltre il mare il tempo si piega", "e i ricordi prendono il largo."],
+    "65123610": ["Fuori dal gioco", "l'acqua scorre lo stesso."],
+    "65123611": ["Due rive e un ponte:", "cos\u00ec si fanno le alleanze."]
+  },
+  /* i ritornelli delle pagine di servizio */
+  pag: {
+    topic: ["Ogni storia \u00e8 una corrente:", "chi scrive dopo, rema con te."],
+    send: ["Intingi la penna nell'acqua,", "scrivi prima che la corrente cambi."],
+    user: ["Un nome, un volto, una voce:", "il resto lo dir\u00e0 la storia."],
+    members: ["Ogni voce del coro", "ha un posto sulla riva."],
+    online: ["Chi \u00e8 sveglio stanotte", "ascolta le cascate con te."],
+    search: ["Getta la rete nella corrente:", "qualcosa torner\u00e0 a galla."],
+    msg: ["Le lettere viaggiano sull'acqua", "e arrivano sempre bagnate."],
+    usercp: ["Accorda il tuo strumento", "prima di suonare."],
+    closed: ["Le porte sono chiuse,", "ma l'acqua continua a cantare."]
+  }
+};
+
 /* CASCADIA GDR - script (cascadiaprove.forumfree.it). Codice di Skylark. Tutti i diritti riservati.
    Ispirazione principale: Shadows & Starlight (adanceoffire.jcink.net), rifatto da capo per Cascadia, piu' le idee
    dei forum di Skylark (almanacco, rail di navigazione, orologi). Niente e' copiato: testi, disegni e codice sono nuovi.
@@ -380,7 +429,8 @@ var CS_ATLANTE = [
     search: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4",
     hourglass: "M6 3h12M6 21h12M7 3c0 5 10 6 10 9s-10 4-10 9M17 3c0 5-10 6-10 9s10 4 10 9",
     spark: "M12 2l1.6 8.4L22 12l-8.4 1.6L12 22l-1.6-8.4L2 12l8.4-1.6z",
-    dot: "M12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"
+    dot: "M12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z",
+    snd: "M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM9 9l11-2"
   };
   function icoURL(n) {
     var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="' + (IC[n] || IC.dot) + '"/></svg>';
@@ -425,7 +475,8 @@ var CS_ATLANTE = [
     var S = CS_CONF.sez, r = D.createElement("nav");
     r.className = "cs-rail"; r.setAttribute("aria-label", "Cascadia");
     function tip(t) { return ' title="' + esc(t) + '" data-tip="' + esc(t) + '"'; }
-    r.innerHTML = '<a class="cs-rail-logo" href="/"' + tip("Cascadia") + ">" + ruotaMini(34) + "</a>" +
+    r.innerHTML = '<i class="cs-strings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></i>' +
+      '<a class="cs-rail-logo" href="/"' + tip("Cascadia") + ">" + ruotaMini(34) + "</a>" +
       '<button type="button" data-cs-ruota="1"' + tip("La Ruota: tutto il forum") + ">" + ico("compass") + "</button>" +
       '<button type="button" data-cs-atl="patto"' + tip("L'Atlante") + ">" + ico("book") + "</button>" +
       '<a href="/?f=' + S.schedario + '"' + tip("Schedario") + ">" + ico("scroll") + "</a>" +
@@ -434,10 +485,20 @@ var CS_ATLANTE = [
       '<i class="cs-rail-hr"></i><div class="cs-rail-me"></div>' +
       '<span class="cs-rail-sp"></span>' +
       '<button type="button" data-cs-go="up"' + tip("Su") + ">" + ico("up") + "</button>" +
+      '<button type="button" data-cs-snd="1"' + (soundOn() ? ' class="on"' : "") + tip(soundOn() ? "suono: acceso" : "suono: spento") + ">" + ico("snd") + "</button>" +
       '<button type="button" data-cs-theme="1"' + tip("Giorno o notte") + ">" + ico(H.classList.contains("cs-light") ? "moon" : "sun") + "</button>" +
       '<button type="button" data-cs-fx="1"' + (fxOff() ? ' class="off"' : "") + tip(fxOff() ? "effetti: spenti" : "effetti: accesi") + ">" + ico("fx") + "</button>" +
       '<button type="button" data-cs-go="down"' + tip("Gi\u00f9") + ">" + ico("down") + "</button>";
     D.body.appendChild(r);
+    /* il rail e' un'arpa: passandoci sopra le corde vibrano (e suonano, se il suono e' acceso) */
+    var lastB = null, strings = $$(".cs-strings > i", r);
+    r.addEventListener("mouseover", function (e) {
+      var b = e.target.closest("a, button"); if (!b || b === lastB) return; lastB = b;
+      var all = $$("a, button", r), i = all.indexOf(b), st = strings[i % 5];
+      if (st && !fxOff()) { st.classList.remove("on"); void st.offsetWidth; st.classList.add("on"); }
+      pluck(SCALE[(i * 2) % SCALE.length], 0, .16);
+    });
+    r.addEventListener("mouseleave", function () { lastB = null; });
   }
   /* il menu di ForumFree entra nel rail: ogni voce apre una finestra di opzioni */
   var MENU = [];
@@ -685,7 +746,7 @@ var CS_ATLANTE = [
       side("is-r", "valdemora", "a nord", "l'impero", "i regni del ferro", "65123600") +
       "</div>" +
       '<h1 class="cs-logo">cascadia</h1>' +
-      '<p class="cs-intro-sub">la citt\u00e0 delle cento cascate</p>' +
+      '<p class="cs-intro-sub">la citt\u00e0 delle cento cascate</p>' + stave("acqua", "cs-intro-stave") +
       '<p class="cs-intro-date">' + t.d + " " + t.m + " &middot; " + t.s.t.toLowerCase() + " &middot; anno " + t.y + " del Patto</p>" +
       '<button type="button" class="cs-intro-go" data-cs-go="panel" aria-label="Entra">' + ico("down") + '</button></div><i class="cs-river" aria-hidden="true"></i>';
     var cont = $(".container");
@@ -699,9 +760,15 @@ var CS_ATLANTE = [
     if (/^stai iniziando/i.test(title)) title = "nuova discussione";
     if (/^benvenuto nel tuo messenger/i.test(title)) title = "messenger";
     if (!title) title = nav.length && !/^cascadia( gdr)?$/i.test(nav[nav.length - 1]) ? nav[nav.length - 1] : "Cascadia";
+    var q = params(), nf = $$("ul.nav a[href*='f=']").pop(), f = q.f || (nf ? (nf.getAttribute("href").match(/[?&]f=(\d+)/) || [])[1] : "");
+    var zone = f && +f >= 65123594 && +f <= 65123609 ? realmOfFid(f) : "acqua", act = (q.act || "").toLowerCase(), id = D.body.id;
+    var pg = q.t ? "topic" : act === "post" ? "send" : act === "profile" ? "user" : act === "members" ? "members" : act === "online" ? "online" : act === "search" ? "search" : act === "msg" ? "msg" : act === "usercp" ? "usercp" : id;
+    var v = id === "forum" ? null : (q.t && f && canto("sez", f)) || canto("pag", pg);
     var el = D.createElement("header");
-    el.className = "cs-strip";
-    el.innerHTML = '<div class="cs-intro-bg" style="' + bgv("velo", 1800) + '"></div><a class="cs-strip-logo" href="/">cascadia</a><div class="cs-hbar"><span class="cs-tab"><span>cascadia</span><i>&bull;</i><span>' + esc(title.toLowerCase()) + "</span></span></div>";
+    el.className = "cs-strip cs-strip2";
+    el.setAttribute("data-k", zone);
+    el.innerHTML = '<div class="cs-intro-bg" style="' + bgv("velo", 1800) + '"></div><a class="cs-strip-logo" href="/">cascadia</a>' +
+      onStave(zone, '<span class="cs-strip-t"><a href="/">cascadia</a><i class="cs-gl cs-gl-drop" aria-hidden="true"></i><b>' + esc(title.toLowerCase()) + "</b></span>", "cs-strip-h") + verse(v, "cs-strip-v");
     var cont = $(".container");
     cont.parentNode.insertBefore(el, cont);
   }
@@ -770,8 +837,8 @@ var CS_ATLANTE = [
       '<span class="cs-sc-win cs-sg-win" aria-hidden="true">' + archWin("", P.p, 700) + "</span>" +
       '<div class="cs-sg-in">' +
         (info ? '<a class="cs-sg-k" href="/#' + cid + '">' + esc(info[0]) + "<span>&middot;</span>" + esc(info[1].replace(/^si gioca\s*\u00b7\s*/i, "")) + "</a>" : "") +
-        '<h1 class="cs-sc-t cs-sg-t">' + esc(name.toLowerCase()) + "</h1>" +
-        (desc ? '<p class="cs-sg-d">' + esc(desc) + "</p>" : "") +
+        '<h1 class="cs-sc-t cs-sg-t">' + esc(name.toLowerCase()) + "</h1>" + stave(rl, "cs-sg-stave") +
+        (desc ? '<p class="cs-sg-d">' + esc(desc) + "</p>" : "") + verse(canto("sez", fid), "cs-sg-verse") +
         '<div class="cs-sg-foot"><span class="cs-sg-n"><b>' + esc(nt) + "</b>" + word + "</span>" +
         (newA ? '<a class="cs-sg-go" href="' + esc(newA.getAttribute("href")) + '">' + (game ? "apri una giocata" : "nuova discussione") + "</a>" : "") + "</div>" +
       "</div>";
@@ -827,6 +894,18 @@ var CS_ATLANTE = [
       '<span class="cs-medal-t"><small>la corona \u00e8 a</small><b>' + esc(c.sede) + "</b><em>incrinata</em></span>";
   }
   /* rivetti e filigrana di ferro per l'Impero */
+  /* ---------- 17. il canto delle acque: pentagrammi, versi, corone ---------- */
+  function stave(k, cls) { return '<i class="cs-stave is-' + (k || "neutro") + (cls ? " " + cls : "") + '" aria-hidden="true"></i>'; }
+  function verse(v, cls) {
+    if (!v) return "";
+    return '<p class="cs-verse' + (cls ? " " + cls : "") + '"><i class="cs-gl cs-gl-note" aria-hidden="true"></i><span>' + esc(v[0]) + "</span> <span>" + esc(v[1]) + "</span></p>";
+  }
+  /* un titolo appoggiato sul pentagramma: le righe entrano da sinistra, il titolo le interrompe, ripartono a destra */
+  function onStave(k, inner, cls) {
+    return '<div class="cs-head is-' + k + (cls ? " " + cls : "") + '">' + stave(k, "is-l") + '<div class="cs-head-t">' + inner + "</div>" + stave(k, "is-r") + "</div>";
+  }
+  var CROWN = '<i class="cs-gl cs-gl-crown" aria-hidden="true"></i>';
+  function canto(kind, key) { return window.CS_CANTI && CS_CANTI[kind] ? CS_CANTI[kind][key] || null : null; }
   function ironCorners() { return '<i class="cs-fil tl"></i><i class="cs-fil tr"></i><i class="cs-fil bl"></i><i class="cs-fil br"></i>'; }
 
   function sideCol(cls, kick, title, items, foot, ph, extra) {
@@ -841,7 +920,7 @@ var CS_ATLANTE = [
     var regni = M.regni.map(function (r) {
       return '<a class="cs-court-sq" href="/?f=' + r.fid + '" title="' + esc(r.s) + '"><span style="' + bgv(r.k, 300) + '"></span><small>' + esc(r.t) + "</small><em>" + esc(r.cap) + "</em></a>";
     }).join("");
-    var h = '<section class="cs-panel" id="cs-panel"><div class="cs-hbar"><span class="cs-tab"><span>cascadia</span></span></div><div class="cs-frame">' +
+    var h = '<section class="cs-panel" id="cs-panel">' + onStave("acqua", "<b>cascadia</b><small>tra il ferro e il fascino, una citt\u00e0 sull'acqua</small>", "cs-panel-h") + '<div class="cs-frame">' +
       '<div class="cs-tp">' +
       sideCol("is-sud m-fascino", "a sud", "le corti", corti, crownMedal(), "primavera", vineSVG(7) + vineSVG(19)) +
       '<div class="cs-tp-mid">' +
@@ -879,11 +958,12 @@ var CS_ATLANTE = [
       var rl = REALM[cat.id] || "neutro";
       cat.setAttribute("data-realm", rl);
       var inner = "<b>" + esc(name) + "</b>" + (info ? "<small>" + esc(info[1]) + "</small>" : "");
-      div.innerHTML = rl === "ferro" ? '<span class="cs-tab cs-plate">' + ironCorners() + inner + "</span>"
-        : rl === "fascino" ? sprigSVG(false) + '<span class="cs-tab">' + inner + "</span>" + sprigSVG(true)
-        : rl === "acqua" ? '<span class="cs-tab">' + rippleSVG() + inner + "</span>"
-        : rl === "grigio" ? '<span class="cs-tab">' + crackSVG() + inner + "</span>"
-        : '<span class="cs-tab">' + inner + "</span>";
+      div.className = "cs-div cs-div2";
+      div.innerHTML = onStave(rl, rl === "ferro" ? '<span class="cs-plate2">' + ironCorners() + inner + "</span>"
+        : rl === "fascino" ? sprigSVG(false) + '<span class="cs-crowned">' + CROWN + inner + "</span>" + sprigSVG(true)
+        : rl === "acqua" ? rippleSVG() + inner
+        : rl === "grigio" ? crackSVG() + inner
+        : inner) + verse(canto("cat", cat.id));
       cat.insertBefore(div, cat.firstChild);
       if (info) { cat.style.setProperty("--g1", info[2]); cat.style.setProperty("--g2", info[3]); }
       if (t) t.setAttribute("data-cs-name", name);
@@ -1280,7 +1360,7 @@ var CS_ATLANTE = [
     var f = CS_MONDO.frasi[Math.floor(Math.random() * CS_MONDO.frasi.length)];
     var el = D.createElement("div");
     el.className = "cs-foot";
-    el.innerHTML = '<q>' + esc(f[0]) + "</q><small>" + esc(f[1]) + '</small><p class="cs-cred">cascadia gdr &middot; codice di <b>skylark</b></p>';
+    el.innerHTML = stave("canto", "cs-foot-stave") + '<q>' + esc(f[0]) + "</q><small>" + esc(f[1]) + '</small><p class="cs-cred">cascadia gdr &middot; codice di <b>skylark</b></p>';
     var foot = $(".footer");
     if (foot) foot.parentNode.insertBefore(el, foot); else D.body.appendChild(el);
   }
@@ -1288,15 +1368,86 @@ var CS_ATLANTE = [
     H.classList.add("cs-closed");
     var c = D.createElement("div");
     c.className = "cs-gate";
-    c.innerHTML = '<div class="cs-gate-in">' + ruotaMini(64) + '<h1 class="cs-logo">cascadia</h1><p>le porte sono chiuse</p><small>il forum \u00e8 in costruzione</small></div>';
+    c.innerHTML = '<div class="cs-gate-in">' + ruotaMini(64) + '<h1 class="cs-logo">cascadia</h1>' + stave("canto", "cs-gate-stave") + '<p>le porte sono chiuse</p><small>il forum \u00e8 in costruzione</small>' + verse(canto("pag", "closed")) + "</div>";
     var cont = $(".container"); if (cont) cont.parentNode.insertBefore(c, cont);
+  }
+
+  /* ---------- 18. il suono: acqua e arpa, fatti qui nel browser (nessun file), spenti finche' non li accendi ---------- */
+  var AU = null, SCALE = [146.83, 174.61, 196, 220, 261.63, 293.66, 349.23, 392, 440, 523.25, 587.33]; /* re minore, cinque note */
+  function soundOn() { return store("suono") === "1"; }
+  function auInit() {
+    if (AU) return AU;
+    var C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
+    var ctx = new C(), sr = ctx.sampleRate, out = ctx.createGain(), c, i, d;
+    out.gain.value = 0; out.connect(ctx.destination);
+    /* la stanza: un'eco lunga e morbida, come sotto un ponte */
+    var ir = ctx.createBuffer(2, Math.floor(sr * 2.8), sr);
+    for (c = 0; c < 2; c++) { d = ir.getChannelData(c); for (i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3.2); }
+    var rev = ctx.createConvolver(), wet = ctx.createGain(); rev.buffer = ir; wet.gain.value = .5; rev.connect(wet); wet.connect(out);
+    /* l'acqua: un rumore scuro che respira piano */
+    var nb = ctx.createBuffer(2, sr * 6, sr);
+    for (c = 0; c < 2; c++) {
+      d = nb.getChannelData(c); var last = 0;
+      for (i = 0; i < d.length; i++) { last = (last + .02 * (Math.random() * 2 - 1)) / 1.02; d[i] = last * 3.2; }
+      for (i = 0; i < 4096; i++) { var k = i / 4096; d[i] *= k; d[d.length - 1 - i] *= k; }
+    }
+    var src = ctx.createBufferSource(), hp = ctx.createBiquadFilter(), lp = ctx.createBiquadFilter(), lfo = ctx.createOscillator(), lg = ctx.createGain(), wg = ctx.createGain();
+    src.buffer = nb; src.loop = true; hp.type = "highpass"; hp.frequency.value = 70; lp.type = "lowpass"; lp.frequency.value = 680; lp.Q.value = .4;
+    lfo.frequency.value = .07; lg.gain.value = 260; lfo.connect(lg); lg.connect(lp.frequency); wg.gain.value = .3;
+    src.connect(hp); hp.connect(lp); lp.connect(wg); wg.connect(out);
+    src.start(); lfo.start();
+    AU = { ctx: ctx, out: out, rev: rev, bufs: {}, timer: 0 };
+    return AU;
+  }
+  /* una corda pizzicata (Karplus-Strong): rumore che si consuma in un anello */
+  function pluckBuf(f) {
+    var key = Math.round(f); if (AU.bufs[key]) return AU.bufs[key];
+    var sr = AU.ctx.sampleRate, len = Math.floor(sr * 2.6), b = AU.ctx.createBuffer(1, len, sr), d = b.getChannelData(0), N = Math.max(2, Math.round(sr / f)), ring = new Float32Array(N), p = 0, i;
+    for (i = 0; i < N; i++) ring[i] = Math.random() * 2 - 1;
+    for (i = 0; i < len; i++) { var nx = (p + 1) % N; d[i] = ring[p]; ring[p] = (ring[p] + ring[nx]) * .4986; p = nx; }
+    return (AU.bufs[key] = b);
+  }
+  function pluck(f, when, vol) {
+    if (!AU || !soundOn() || AU.ctx.state !== "running") return;
+    var s = AU.ctx.createBufferSource(), g = AU.ctx.createGain();
+    s.buffer = pluckBuf(f); g.gain.value = vol || .2; s.connect(g); g.connect(AU.out); g.connect(AU.rev);
+    s.start(when || 0);
+  }
+  /* ogni tanto l'arpa accenna una frase, mai la stessa */
+  function phrase() {
+    if (!AU || !soundOn()) return;
+    var t = AU.ctx.currentTime + .05, i = 2 + Math.floor(Math.random() * 6), n = 3 + Math.floor(Math.random() * 4), dir = Math.random() < .5 ? 1 : -1;
+    for (var k = 0; k < n; k++) {
+      pluck(SCALE[Math.max(0, Math.min(SCALE.length - 1, i))], t, .08 + Math.random() * .08);
+      t += .24 + Math.random() * .3; i += dir * (Math.random() < .3 ? 2 : 1);
+    }
+    AU.timer = setTimeout(phrase, 6000 + Math.random() * 8000);
+  }
+  function setSound(on) {
+    store("suono", on ? "1" : "0");
+    $$("[data-cs-snd]").forEach(function (b) { var t = on ? "suono: acceso" : "suono: spento"; b.classList.toggle("on", on); b.setAttribute("data-tip", t); b.title = t; });
+    if (on) {
+      if (!auInit()) return;
+      AU.ctx.resume();
+      var g = AU.out.gain, t = AU.ctx.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(.5, t + 2.5);
+      clearTimeout(AU.timer); AU.timer = setTimeout(phrase, 1500);
+    } else if (AU) {
+      var g2 = AU.out.gain, t2 = AU.ctx.currentTime; g2.cancelScheduledValues(t2); g2.setValueAtTime(g2.value, t2); g2.linearRampToValueAtTime(0, t2 + .8);
+      clearTimeout(AU.timer); setTimeout(function () { if (!soundOn() && AU) AU.ctx.suspend(); }, 1000);
+    }
+  }
+  /* il browser non lascia suonare da solo: se era acceso, riparte al primo clic o tasto */
+  function resumeSound() {
+    if (!soundOn()) return;
+    function go() { D.removeEventListener("pointerdown", go, true); D.removeEventListener("keydown", go, true); if (soundOn()) setSound(true); }
+    D.addEventListener("pointerdown", go, true); D.addEventListener("keydown", go, true);
   }
 
   /* ---------- avvio ---------- */
   function start() {
     H.classList.add("cs-on");
     if (store("lite") === "1" || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) H.classList.add("cs-lite");
-    buildSky(); buildRail(); dressBar();
+    buildSky(); buildRail(); dressBar(); resumeSound();
     var home = isHome();
     /* chi non e' ammesso vede le porte chiuse su ogni pagina (tranne quelle per entrare) */
     if (!canSee() && !/^(login|reg|lostpass)$/i.test(params().act || "")) { mountClosed(); mountFoot(); return; }
@@ -1322,6 +1473,7 @@ var CS_ATLANTE = [
     if (a) { e.preventDefault(); openAtlante(a.getAttribute("data-cs-atl")); return; }
     if (e.target.closest("[data-cs-ruota]")) { e.preventDefault(); openRuota(); return; }
     if (e.target.closest("[data-cs-theme]")) { e.preventDefault(); toggleTheme(); return; }
+    if (e.target.closest("[data-cs-snd]")) { e.preventDefault(); setSound(!soundOn()); return; }
     if (e.target.closest("[data-cs-fx]")) { e.preventDefault(); setLite(!fxOff(), true); if (startFx.wake) startFx.wake(); return; }
     var pp = e.target.closest("[data-cs-pop]");
     if (pp) { e.preventDefault(); var v = pp.getAttribute("data-cs-pop"); if (v === "cerca") popSearch(); else popMenu(+v); return; }
