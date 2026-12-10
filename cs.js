@@ -1025,12 +1025,140 @@ var CS_CANTI = {
     });
   }
 
-  /* il segnalibro a destra: un rombo per categoria, si accende quella che stai guardando */
+  /* ---------- 19. IL VELO: la homepage e' il fiume, da nord a sud come sulla mappa ---------- */
+  /* legge le sezioni dalla pagina di ForumFree e le restituisce come dati (la pagina originale resta, nascosta) */
+  function readBoard() {
+    var out = {};
+    $$("ul.board > li.skin_tbl").forEach(function (cat) {
+      var list = [];
+      $$(".big_list > li[id^=f]", cat).forEach(function (li) {
+        var fid = li.id.replace(/\D/g, ""), a = li.querySelector(".bb h3.web a, .web a"); if (!a) return;
+        var desc = li.querySelector(".desc"), tp = li.querySelector(".yy .topics em"), rp = li.querySelector(".yy .replies em");
+        var w = li.querySelector(".zz .where a"), who = li.querySelector(".zz .who a"), when = li.querySelector(".zz .when");
+        var subs = $$(".bb a", li).filter(function (x) { return x !== a && /[?&]f=\d+/.test(x.getAttribute("href") || ""); });
+        var d = desc ? desc.textContent.trim() : "";
+        if (d) { try { var dd = JSON.parse(store("descs") || "{}"); if (dd[fid] !== d) { dd[fid] = d; store("descs", JSON.stringify(dd)); } } catch (e) {} }
+        list.push({ fid: fid, name: a.textContent.trim(), href: a.getAttribute("href"), desc: d, nt: tp ? tp.textContent.trim() : "0", nr: rp ? rp.textContent.trim() : "0",
+          isNew: li.classList.contains("on"), subs: subs.map(function (x) { return { t: x.textContent.trim(), href: x.getAttribute("href") }; }),
+          last: w ? { t: w.textContent.trim(), href: w.getAttribute("href"), who: who ? who.textContent.trim() : "", when: when ? when.textContent.replace(/^\s*\S+:\s*/, "").trim() : "" } : null });
+      });
+      out[cat.id] = list;
+      cat.setAttribute("data-old", cat.id); cat.removeAttribute("id");
+    });
+    return out;
+  }
+  var REACH = [["c65123600", "ferro", "I", "a nord"], ["c65123608", "grigio", "II", "nel grigio"], ["c65123594", "acqua", "III", "nel mezzo"], ["c65123604", "fascino", "IV", "a sud"]];
+  function plural(n, a, b) { return esc(n) + " " + (n === "1" ? a : b); }
+  /* un approdo: la finestra sul fiume, il nome, il verso, l'ultima giocata */
+  function landing(f, side, rl, game) {
+    var P = CS_CONF.pic[f.fid] || { p: "velo" }, v = canto("sez", f.fid);
+    var last = f.last ? '<a class="cs-land-last" href="' + esc(f.last.href) + '"><small>' + (game ? "ultima giocata" : "ultimo messaggio") + "</small><b>" + esc(f.last.t) + "</b><em>" + esc(f.last.who) + (f.last.when ? " &middot; " + esc(f.last.when) : "") + "</em></a>"
+      : '<span class="cs-land-last is-empty"><small>' + (game ? "ultima giocata" : "ultimo messaggio") + "</small><em>" + (game ? "la porta aspetta la prima storia" : "ancora niente, per ora") + "</em></span>";
+    return '<article class="cs-land ' + side + (f.isNew ? " is-new" : "") + '" data-realm="' + rl + '"' + (P.g ? ' style="--g1:' + P.g[0] + ";--g2:" + P.g[1] + '"' : "") + ">" +
+      '<i class="cs-land-pier" aria-hidden="true"></i>' +
+      '<a class="cs-land-win" href="' + esc(f.href) + '" tabindex="-1" aria-hidden="true">' + archWin("", P.p, 520) + "</a>" +
+      '<div class="cs-land-in"><p class="cs-land-n">' + (f.isNew ? '<i class="cs-gl cs-gl-note" title="messaggi nuovi"></i>' : "") + "<b>" + plural(f.nt, game ? "giocata" : "discussione", game ? "giocate" : "discussioni") + "</b><span>" + plural(f.nr, "risposta", "risposte") + "</span></p>" +
+      '<a class="cs-land-t" href="' + esc(f.href) + '">' + esc(f.name.toLowerCase()) + "</a>" +
+      (f.desc ? '<p class="cs-land-d">' + esc(f.desc) + "</p>" : "") +
+      (v ? '<p class="cs-land-v">' + esc(v[0]) + " " + esc(v[1]) + "</p>" : "") +
+      (f.subs.length ? '<p class="cs-land-subs">' + f.subs.map(function (x) { return '<a href="' + esc(x.href) + '">' + esc(x.t) + "</a>"; }).join("") + "</p>" : "") +
+      last + "</div></article>";
+  }
+  /* l'attraversamento in cima a ogni tratto: un ponte d'acciaio, l'acqua ferma, le cascate, il pentagramma delle Corti */
+  function crossing(id, rl, num, where) {
+    var info = CS_CONF.cat[id] || [id, ""], name = info[0], v = canto("cat", id);
+    var title = rl === "fascino" ? CROWN + "<b>" + esc(name) + "</b>" : "<b>" + esc(name) + "</b>";
+    var deco = rl === "ferro" ? '<span class="cs-bridge" aria-hidden="true">' + ironCorners() + "</span>"
+      : rl === "acqua" ? '<span class="cs-falls" aria-hidden="true"><i></i><i></i><i></i></span>' + rippleSVG()
+      : rl === "grigio" ? crackSVG()
+      : rl === "fascino" ? '<span class="cs-strings5" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>' : "";
+    return '<header class="cs-cross" data-realm="' + rl + '">' + deco +
+      '<div class="cs-cross-in"><small class="cs-cross-k"><em>' + num + "</em>" + esc(where) + "</small>" + '<h2 class="cs-cross-t">' + title + "</h2>" +
+      stave(rl, "cs-cross-stave") + verse(v) + "</div></header>";
+  }
+  function reachHTML(r, list) {
+    var id = r[0], rl = r[1];
+    return '<section class="cs-reach" id="' + id + '" data-realm="' + rl + '"><i class="cs-reach-river" aria-hidden="true"></i>' + crossing(id, rl, r[2], r[3]) +
+      '<div class="cs-lands" data-n="' + list.length + '">' + list.map(function (f, i) { return landing(f, i % 2 ? "is-r" : "is-l", rl, true); }).join("") + "</div></section>";
+  }
+  /* la sorgente: dove nasce il fiume. L'almanacco, le notizie, l'approdo */
+  function sourceHTML(approdo) {
+    var M = CS_MONDO, T = M.trama, t = today(), S = CS_CONF.sez;
+    var rows = approdo.map(function (f) {
+      return '<a class="cs-src-row' + (f.isNew ? " is-new" : "") + '" href="' + esc(f.href) + '"><i class="cs-src-mk" aria-hidden="true"></i><span><b>' + esc(f.name.toLowerCase()) + "</b><small>" + esc(f.desc) + "</small></span><em>" + esc(f.nt) + "</em></a>";
+    }).join("");
+    return '<section class="cs-src" id="cs-panel">' +
+      '<div class="cs-src-col cs-src-alm"><small class="cs-src-k">l\'almanacco</small><div class="cs-src-day"><big>' + t.d + "</big><span><b>" + t.m + "</b><small>" + esc(t.s.t) + " &middot; anno " + t.y + " d.P.</small></span></div>" +
+        '<p class="cs-src-line">' + esc(t.s.line) + "</p>" +
+        '<div class="cs-src-clocks">' + T.orologi.map(function (o) { return '<span title="' + esc(o.p) + '">' + clock(o.n, o.v) + "<small>" + esc(o.t) + "</small></span>"; }).join("") + "</div></div>" +
+      '<div class="cs-src-col cs-src-mid"><small class="cs-src-k">la sorgente</small><h2 class="cs-src-t">cascadia</h2>' + stave("acqua", "cs-src-stave") +
+        '<p class="cs-src-p">' + esc(M.lede) + "</p>" +
+        '<div class="cs-src-news"><small>adesso, in citt\u00e0</small><b>' + esc(T.t) + "</b><p>" + esc(T.p[0]) + "</p></div>" +
+        '<div class="cs-src-go"><button type="button" class="cs-blade is-silver" data-cs-atl="patto">apri l\'atlante</button><a class="cs-blade" href="/?f=' + S.schedario + '">scrivi la scheda</a></div></div>' +
+      '<div class="cs-src-col cs-src-port"><small class="cs-src-k">l\'approdo</small>' + rows +
+        '<nav class="cs-src-links"><a href="/?f=' + S.prestavolti + '">prestavolti</a><a href="/?f=' + S.approvate + '">schede approvate</a><a href="/?f=' + S.richieste + '">richieste</a><button type="button" data-cs-atl="decidere">da decidere</button></nav></div>' +
+      '<i class="cs-spring" aria-hidden="true"></i></section>';
+  }
+  /* i moli, fuori dal gioco, e il mare d'argento: le statistiche */
+  function seaHTML(moli) {
+    var st = $("ul.stats"), txt = st ? st.textContent.replace(/\s+/g, " ") : "";
+    function num(re) { var m = txt.match(re); return m ? m[1] : "0"; }
+    var users = st ? $$("ol.users a", st).map(function (a) { return '<a class="cs-boat" href="' + esc(a.getAttribute("href")) + '" title="' + esc(a.getAttribute("title") || "") + '"><i aria-hidden="true"></i><span>' + esc(a.textContent.trim()) + "</span></a>"; }).join("") : "";
+    var guests = num(/(\d+)\s*visitatori/i), anon = num(/(\d+)\s*utenti anonimi/i);
+    var lastReg = st ? $(".lastreg dd a", st) : null, rec = st ? $(".usersrecord", st) : null;
+    var recN = rec ? (rec.querySelector("b") || {}).textContent : "", recW = rec ? ((rec.querySelectorAll("b")[1] || {}).textContent || "") : "";
+    var gauge = [["giocatori", num(/(\d+)\s*utenti(?! (?:attivi|anonimi|pubblici))/i)], ["discussioni", num(/(\d+)\s*discussioni/i)], ["messaggi", num(/(\d+)\s*messaggi/i)], ["visite", num(/([\d.]+)\s*visite totali/i)]];
+    var moliH = moli.length ? '<div class="cs-moli">' + moli.map(function (f) {
+      return '<a class="cs-molo" href="' + esc(f.href) + '"><b>' + esc(f.name.toLowerCase()) + "</b><small>" + esc(f.desc) + "</small><em>" + plural(f.nt, "discussione", "discussioni") + "</em></a>";
+    }).join("") + "</div>" : "";
+    return '<section class="cs-sea" id="cs-sea"><div class="cs-sea-waves" aria-hidden="true"><i></i><i></i><i></i><i></i></div>' +
+      '<div class="cs-sea-in"><small class="cs-cross-k"><em>V</em>la foce</small><h2 class="cs-sea-t">il mare d\'argento</h2>' + verse(canto("cat", "c65123610")) + moliH +
+      '<div class="cs-gauge">' + gauge.map(function (g) { return "<span><b>" + esc(g[1]) + "</b><small>" + g[0] + "</small></span>"; }).join("") + "</div>" +
+      '<div class="cs-harbor"><div class="cs-harbor-h"><small>in acqua adesso</small><a href="/?act=Online">tutti i nomi</a></div><div class="cs-boats">' + (users || '<span class="cs-boats-empty">nessuna vela, per ora</span>') + "</div>" +
+      '<p class="cs-harbor-n">' + (guests === "1" ? "una barca senza bandiera" : +guests ? esc(guests) + " barche senza bandiera" : "nessuna barca senza bandiera") + (+anon ? " &middot; " + (anon === "1" ? "una passa" : esc(anon) + " passano") + " in silenzio" : "") + "</p></div>" +
+      '<div class="cs-sea-foot">' + (lastReg ? '<span><small>l\'ultimo arrivato al porto</small><a href="' + esc(lastReg.getAttribute("href")) + '">' + esc(lastReg.textContent.trim()) + "</a></span>" : "") +
+      (recN ? "<span><small>la piena pi\u00f9 alta</small><b>" + esc(recN) + " in acqua</b><em>" + esc(recW) + "</em></span>" : "") + "</div></div></section>";
+  }
+  function homeRiver() {
+    var data = readBoard(), root = $("#cs-home"), board = $("ul.board"), st = $("ul.stats");
+    var velo = D.createElement("div");
+    velo.className = "cs-velo";
+    velo.innerHTML = sourceHTML(data.c65102372 || []) + '<div class="cs-river-wrap">' + REACH.map(function (r) { return reachHTML(r, data[r[0]] || []); }).join("") + "</div>" + seaHTML(data.c65123610 || []);
+    if (board) board.parentNode.insertBefore(velo, board);
+    else D.body.appendChild(velo);
+    if (root) { var tb = root.closest("table"); if (tb && !tb.textContent.trim()) tb.style.display = "none"; root.style.display = "none"; }
+    H.classList.add("cs-has-velo");
+    /* i tratti entrano piano quando arrivano sullo schermo */
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
+      $$(".cs-land, .cs-cross, .cs-sea-in, .cs-src-col").forEach(function (el) { el.classList.add("cs-rise"); io.observe(el); });
+    }
+  }
+
+  /* nelle pagine interne il fiume scorre accanto al contenuto; messaggi, giocate e soglia hanno il loro segno sul fiume */
+  function pageRiver() {
+    var c = $(".container"); if (!c || $(".cs-page-river")) return;
+    var r = D.createElement("i");
+    r.className = "cs-page-river"; r.setAttribute("aria-hidden", "true");
+    c.insertBefore(r, c.firstChild);
+    H.classList.add("cs-has-river");
+    function place() {
+      var rx = r.getBoundingClientRect().left + r.offsetWidth / 2;
+      $$("li.post, #forum .big_list > li.cs-topic, .cs-soglia").forEach(function (el) { el.style.setProperty("--rx", (rx - el.getBoundingClientRect().left).toFixed(1) + "px"); });
+    }
+    place();
+    window.addEventListener("resize", place);
+    window.addEventListener("load", place);
+  }
+  /* il segnalibro a destra: una goccia per tratto del fiume, si accende quello che stai guardando */
   function buildIndex() {
-    var cats = $$("ul.board > li.skin_tbl[data-cs]"); if (!cats.length || $(".cs-idx")) return;
+    if ($(".cs-idx")) return;
+    var reaches = $$(".cs-reach");
+    var items = reaches.length ? [["cs-panel", "la sorgente"]].concat(reaches.map(function (c) { var i = CS_CONF.cat[c.id]; return [c.id, i ? i[0] : c.id]; })).concat([["cs-sea", "il mare d'argento"]])
+      : [["cs-panel", "cascadia"]].concat($$("ul.board > li.skin_tbl[data-cs]").map(function (c) { var i = CS_CONF.cat[c.id]; return [c.id, i ? i[0] : c.id]; }));
+    if (items.length < 2) return;
     var nav = D.createElement("nav");
-    nav.className = "cs-idx"; nav.setAttribute("aria-label", "Le categorie");
-    var items = [["cs-panel", "cascadia"]].concat(cats.map(function (c) { var i = CS_CONF.cat[c.id]; return [c.id, i ? i[0] : c.id]; }));
+    nav.className = "cs-idx"; nav.setAttribute("aria-label", "Il fiume");
     nav.innerHTML = items.map(function (it) { return '<a href="#' + it[0] + '" data-cs-idx="' + it[0] + '"><i></i><span>' + esc(it[1]) + "</span></a>"; }).join("");
     D.body.appendChild(nav);
     nav.addEventListener("click", function (e) {
@@ -1454,17 +1582,16 @@ var CS_CANTI = {
     if (home) {
       H.classList.add("cs-home");
       buildIntro();
-      var root = $("#cs-home"), board = $("ul.board"), tb = root.closest("table");
-      if (board) { board.parentNode.insertBefore(root, board); if (tb && !tb.textContent.trim()) tb.style.display = "none"; }
-      root.innerHTML = homePanel();
+      homeRiver();
     } else {
       buildStrip();
       var q = params(), nf = $$("ul.nav a[href*='f=']").pop(), f = q.f || (nf ? (nf.getAttribute("href").match(/[?&]f=(\d+)/) || [])[1] : "");
       H.setAttribute("data-zone", f ? realmOfFid(f) : "acqua");
     }
-    decorateBoard();
+    if (!home) decorateBoard();
     if (home) buildIndex();
     else if (D.body.id === "forum") buildSoglia();
+    if (!home) pageRiver();
     mountFoot();
     if (/^#atlante/.test(location.hash)) openAtlante(location.hash.replace(/^#atlante-?/, "") || "patto");
   }

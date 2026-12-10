@@ -1,4 +1,4 @@
-:root{--sv-chevd:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23a9b4b9' stroke-width='1.6'/%3E%3C/svg%3E");--sv-chevl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%234a5357' stroke-width='1.6'/%3E%3C/svg%3E");--sv-crown:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20'%3E%3Cpath d='M3 17h24v2H3zM3 15L1 4l7 5 7-8 7 8 7-5-2 11z'/%3E%3Ccircle cx='1.5' cy='3.5' r='1.5'/%3E%3Ccircle cx='15' cy='1.5' r='1.5'/%3E%3Ccircle cx='28.5' cy='3.5' r='1.5'/%3E%3C/svg%3E");--sv-drop:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16'%3E%3Cpath d='M6 0C6 0 0 7 0 10.5A6 6 0 0 0 12 10.5C12 7 6 0 6 0z'/%3E%3C/svg%3E");--sv-head:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 10'%3E%3Cellipse cx='7' cy='5' rx='6' ry='4' transform='rotate%28-24 7 5%29'/%3E%3C/svg%3E");--sv-headv:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 10'%3E%3Cpath fill-rule='evenodd' d='M1.6 7.6C.6 5.3 2.6 2.2 6 1.1s6.7-.3 7.4 2c.9 2.3-1.1 5.4-4.5 6.5S2.4 9.9 1.6 7.6zm2.5-.3c.6.9 2.5 1 4.3.2s2.8-2.4 2.2-3.3-2.5-1-4.3-.2-2.8 2.4-2.2 3.3z'/%3E%3C/svg%3E");--sv-note:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cellipse cx='6' cy='15.5' rx='4.6' ry='3.3' transform='rotate%28-24 6 15.5%29'/%3E%3Crect x='9.6' y='1' width='1.4' height='14'/%3E%3Cpath d='M11 1c0 4 5 5 4 10-1-3-2-4-4-4z'/%3E%3C/svg%3E");--sv-notes:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='36' viewBox='0 0 300 36' preserveAspectRatio='none'%3E%3Cellipse cx='26' cy='23' rx='3.4' ry='2.4' transform='rotate%28-24 26 23%29'/%3E%3Crect x='28.6' y='10' width='1' height='13'/%3E%3Cellipse cx='64' cy='15.5' rx='3.4' ry='2.4' transform='rotate%28-24 64 15.5%29'/%3E%3Crect x='66.6' y='2.5' width='1' height='13'/%3E%3Cellipse cx='78' cy='13' rx='3.4' ry='2.4' transform='rotate%28-24 78 13%29'/%3E%3Crect x='80.6' y='0' width='1' height='13'/%3E%3Cellipse cx='132' cy='20.5' rx='3.4' ry='2.4' transform='rotate%28-24 132 20.5%29'/%3E%3Cellipse cx='190' cy='25.5' rx='3.4' ry='2.4' transform='rotate%28-24 190 25.5%29'/%3E%3Crect x='192.6' y='12.5' width='1' height='13'/%3E%3Cellipse cx='204' cy='23' rx='3.4' ry='2.4' transform='rotate%28-24 204 23%29'/%3E%3Crect x='206.6' y='10' width='1' height='13'/%3E%3Cellipse cx='252' cy='10.5' rx='3.4' ry='2.4' transform='rotate%28-24 252 10.5%29'/%3E%3Cpath d='M66.6 2.5 L81.6 0 L81.6 2.4 L66.6 4.9z'/%3E%3Cpath d='M192.6 12.5 L207.6 10 L207.6 12.4 L192.6 14.9z'/%3E%3C/svg%3E");--sv-peg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 36'%3E%3Crect x='3' y='2' width='6' height='32' rx='3'/%3E%3C/svg%3E");--sv-stave-acqua:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='36' viewBox='0 0 160 36' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23000' stroke-width='1' vector-effect='non-scaling-stroke'%3E%3Cpath d='M0.0 8.00 L4.0 8.41 L8.0 8.80 L12.0 9.18 L16.0 9.53 L20.0 9.84 L24.0 10.10 L28.0 10.32 L32.0 10.47 L36.0 10.57 L40.0 10.60 L44.0 10.57 L48.0 10.47 L52.0 10.32 L56.0 10.10 L60.0 9.84 L64.0 9.53 L68.0 9.18 L72.0 8.80 L76.0 8.41 L80.0 8.00 L84.0 7.59 L88.0 7.20 L92.0 6.82 L96.0 6.47 L100.0 6.16 L104.0 5.90 L108.0 5.68 L112.0 5.53 L116.0 5.43 L120.0 5.40 L124.0 5.43 L128.0 5.53 L132.0 5.68 L136.0 5.90 L140.0 6.16 L144.0 6.47 L148.0 6.82 L152.0 7.20 L156.0 7.59 L160.0 8.00'/%3E%3Cpath d='M0.0 14.09 L4.0 14.44 L8.0 14.76 L12.0 15.04 L16.0 15.27 L20.0 15.44 L24.0 15.55 L28.0 15.60 L32.0 15.58 L36.0 15.50 L40.0 15.36 L44.0 15.16 L48.0 14.91 L52.0 14.61 L56.0 14.27 L60.0 13.90 L64.0 13.51 L68.0 13.10 L72.0 12.69 L76.0 12.29 L80.0 11.91 L84.0 11.56 L88.0 11.24 L92.0 10.96 L96.0 10.73 L100.0 10.56 L104.0 10.45 L108.0 10.40 L112.0 10.42 L116.0 10.50 L120.0 10.64 L124.0 10.84 L128.0 11.09 L132.0 11.39 L136.0 11.73 L140.0 12.10 L144.0 12.49 L148.0 12.90 L152.0 13.31 L156.0 13.71 L160.0 14.09'/%3E%3Cpath d='M0.0 19.98 L4.0 20.22 L8.0 20.40 L12.0 20.53 L16.0 20.59 L20.0 20.59 L24.0 20.53 L28.0 20.40 L32.0 20.22 L36.0 19.98 L40.0 19.69 L44.0 19.36 L48.0 18.99 L52.0 18.61 L56.0 18.20 L60.0 17.80 L64.0 17.39 L68.0 17.01 L72.0 16.64 L76.0 16.31 L80.0 16.02 L84.0 15.78 L88.0 15.60 L92.0 15.47 L96.0 15.41 L100.0 15.41 L104.0 15.47 L108.0 15.60 L112.0 15.78 L116.0 16.02 L120.0 16.31 L124.0 16.64 L128.0 17.01 L132.0 17.39 L136.0 17.80 L140.0 18.20 L144.0 18.61 L148.0 18.99 L152.0 19.36 L156.0 19.69 L160.0 19.98'/%3E%3Cpath d='M0.0 25.50 L4.0 25.58 L8.0 25.60 L12.0 25.55 L16.0 25.44 L20.0 25.27 L24.0 25.04 L28.0 24.76 L32.0 24.44 L36.0 24.09 L40.0 23.71 L44.0 23.31 L48.0 22.90 L52.0 22.49 L56.0 22.10 L60.0 21.73 L64.0 21.39 L68.0 21.09 L72.0 20.84 L76.0 20.64 L80.0 20.50 L84.0 20.42 L88.0 20.40 L92.0 20.45 L96.0 20.56 L100.0 20.73 L104.0 20.96 L108.0 21.24 L112.0 21.56 L116.0 21.91 L120.0 22.29 L124.0 22.69 L128.0 23.10 L132.0 23.51 L136.0 23.90 L140.0 24.27 L144.0 24.61 L148.0 24.91 L152.0 25.16 L156.0 25.36 L160.0 25.50'/%3E%3Cpath d='M0.0 30.57 L4.0 30.47 L8.0 30.32 L12.0 30.10 L16.0 29.84 L20.0 29.53 L24.0 29.18 L28.0 28.80 L32.0 28.41 L36.0 28.00 L40.0 27.59 L44.0 27.20 L48.0 26.82 L52.0 26.47 L56.0 26.16 L60.0 25.90 L64.0 25.68 L68.0 25.53 L72.0 25.43 L76.0 25.40 L80.0 25.43 L84.0 25.53 L88.0 25.68 L92.0 25.90 L96.0 26.16 L100.0 26.47 L104.0 26.82 L108.0 27.20 L112.0 27.59 L116.0 28.00 L120.0 28.41 L124.0 28.80 L128.0 29.18 L132.0 29.53 L136.0 29.84 L140.0 30.10 L144.0 30.32 L148.0 30.47 L152.0 30.57 L156.0 30.60 L160.0 30.57'/%3E%3C/g%3E%3C/svg%3E");--sv-stave-canto:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='36' viewBox='0 0 220 36' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23000' stroke-width='1' vector-effect='non-scaling-stroke'%3E%3Cpath d='M0.0 8.00 L4.0 8.18 L8.0 8.36 L12.0 8.54 L16.0 8.71 L20.0 8.87 L24.0 9.01 L28.0 9.15 L32.0 9.27 L36.0 9.37 L40.0 9.46 L44.0 9.52 L48.0 9.57 L52.0 9.59 L56.0 9.60 L60.0 9.58 L64.0 9.55 L68.0 9.49 L72.0 9.42 L76.0 9.32 L80.0 9.21 L84.0 9.08 L88.0 8.94 L92.0 8.79 L96.0 8.62 L100.0 8.45 L104.0 8.27 L108.0 8.09 L112.0 7.91 L116.0 7.73 L120.0 7.55 L124.0 7.38 L128.0 7.21 L132.0 7.06 L136.0 6.92 L140.0 6.79 L144.0 6.68 L148.0 6.58 L152.0 6.51 L156.0 6.45 L160.0 6.42 L164.0 6.40 L168.0 6.41 L172.0 6.43 L176.0 6.48 L180.0 6.54 L184.0 6.63 L188.0 6.73 L192.0 6.85 L196.0 6.99 L200.0 7.13 L204.0 7.29 L208.0 7.46 L212.0 7.64 L216.0 7.82 L220.0 8.00'/%3E%3Cpath d='M0.0 13.49 L4.0 13.66 L8.0 13.83 L12.0 13.98 L16.0 14.12 L20.0 14.24 L24.0 14.35 L28.0 14.44 L32.0 14.51 L36.0 14.56 L40.0 14.59 L44.0 14.60 L48.0 14.59 L52.0 14.56 L56.0 14.51 L60.0 14.44 L64.0 14.35 L68.0 14.24 L72.0 14.12 L76.0 13.98 L80.0 13.83 L84.0 13.66 L88.0 13.49 L92.0 13.32 L96.0 13.14 L100.0 12.95 L104.0 12.77 L108.0 12.59 L112.0 12.42 L116.0 12.25 L120.0 12.10 L124.0 11.95 L128.0 11.82 L132.0 11.71 L136.0 11.61 L140.0 11.53 L144.0 11.46 L148.0 11.42 L152.0 11.40 L156.0 11.40 L160.0 11.42 L164.0 11.46 L168.0 11.53 L172.0 11.61 L176.0 11.71 L180.0 11.82 L184.0 11.95 L188.0 12.10 L192.0 12.25 L196.0 12.42 L200.0 12.59 L204.0 12.77 L208.0 12.95 L212.0 13.14 L216.0 13.32 L220.0 13.49'/%3E%3Cpath d='M0.0 18.94 L4.0 19.08 L8.0 19.21 L12.0 19.32 L16.0 19.42 L20.0 19.49 L24.0 19.55 L28.0 19.58 L32.0 19.60 L36.0 19.59 L40.0 19.57 L44.0 19.52 L48.0 19.46 L52.0 19.37 L56.0 19.27 L60.0 19.15 L64.0 19.01 L68.0 18.87 L72.0 18.71 L76.0 18.54 L80.0 18.36 L84.0 18.18 L88.0 18.00 L92.0 17.82 L96.0 17.64 L100.0 17.46 L104.0 17.29 L108.0 17.13 L112.0 16.99 L116.0 16.85 L120.0 16.73 L124.0 16.63 L128.0 16.54 L132.0 16.48 L136.0 16.43 L140.0 16.41 L144.0 16.40 L148.0 16.42 L152.0 16.45 L156.0 16.51 L160.0 16.58 L164.0 16.68 L168.0 16.79 L172.0 16.92 L176.0 17.06 L180.0 17.21 L184.0 17.38 L188.0 17.55 L192.0 17.73 L196.0 17.91 L200.0 18.09 L204.0 18.27 L208.0 18.45 L212.0 18.62 L216.0 18.79 L220.0 18.94'/%3E%3Cpath d='M0.0 24.29 L4.0 24.39 L8.0 24.47 L12.0 24.54 L16.0 24.58 L20.0 24.60 L24.0 24.60 L28.0 24.58 L32.0 24.54 L36.0 24.47 L40.0 24.39 L44.0 24.29 L48.0 24.18 L52.0 24.05 L56.0 23.90 L60.0 23.75 L64.0 23.58 L68.0 23.41 L72.0 23.23 L76.0 23.05 L80.0 22.86 L84.0 22.68 L88.0 22.51 L92.0 22.34 L96.0 22.17 L100.0 22.02 L104.0 21.88 L108.0 21.76 L112.0 21.65 L116.0 21.56 L120.0 21.49 L124.0 21.44 L128.0 21.41 L132.0 21.40 L136.0 21.41 L140.0 21.44 L144.0 21.49 L148.0 21.56 L152.0 21.65 L156.0 21.76 L160.0 21.88 L164.0 22.02 L168.0 22.17 L172.0 22.34 L176.0 22.51 L180.0 22.68 L184.0 22.86 L188.0 23.05 L192.0 23.23 L196.0 23.41 L200.0 23.58 L204.0 23.75 L208.0 23.90 L212.0 24.05 L216.0 24.18 L220.0 24.29'/%3E%3Cpath d='M0.0 29.52 L4.0 29.57 L8.0 29.59 L12.0 29.60 L16.0 29.58 L20.0 29.55 L24.0 29.49 L28.0 29.42 L32.0 29.32 L36.0 29.21 L40.0 29.08 L44.0 28.94 L48.0 28.79 L52.0 28.62 L56.0 28.45 L60.0 28.27 L64.0 28.09 L68.0 27.91 L72.0 27.73 L76.0 27.55 L80.0 27.38 L84.0 27.21 L88.0 27.06 L92.0 26.92 L96.0 26.79 L100.0 26.68 L104.0 26.58 L108.0 26.51 L112.0 26.45 L116.0 26.42 L120.0 26.40 L124.0 26.41 L128.0 26.43 L132.0 26.48 L136.0 26.54 L140.0 26.63 L144.0 26.73 L148.0 26.85 L152.0 26.99 L156.0 27.13 L160.0 27.29 L164.0 27.46 L168.0 27.64 L172.0 27.82 L176.0 28.00 L180.0 28.18 L184.0 28.36 L188.0 28.54 L192.0 28.71 L196.0 28.87 L200.0 29.01 L204.0 29.15 L208.0 29.27 L212.0 29.37 L216.0 29.46 L220.0 29.52'/%3E%3C/g%3E%3C/svg%3E");--sv-stave-ferro:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='36' viewBox='0 0 12 36' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23000' stroke-width='1'%3E%3Cpath d='M0 8.5 H12'/%3E%3Cpath d='M0 13.5 H12'/%3E%3Cpath d='M0 18.5 H12'/%3E%3Cpath d='M0 23.5 H12'/%3E%3Cpath d='M0 28.5 H12'/%3E%3C/g%3E%3C/svg%3E");--sv-stave-grigio:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='36' viewBox='0 0 220 36' preserveAspectRatio='none'%3E%3Cpath d='M0.0 8.5 H58.0 M70.0 7.5 H102.0 M109.0 7.5 H220.0 M0.0 13.5 H74.0 M80.0 12.5 H149.0 M161.0 14.5 H220.0 M0.0 18.5 H43.0 M55.0 17.5 H161.0 M176.0 17.5 H220.0 M0.0 23.5 H167.0 M178.0 22.5 H220.0 M0.0 28.5 H94.0 M102.0 27.5 H127.0 M142.0 29.0 H220.0' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E")}
+:root{--sv-boat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath d='M11 1v12H4zM12.5 3l6.5 10h-6.5z'/%3E%3Cpath d='M1 14.5h22l-3.2 4.5H4.2z'/%3E%3C/svg%3E");--sv-chevd:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23a9b4b9' stroke-width='1.6'/%3E%3C/svg%3E");--sv-chevl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%234a5357' stroke-width='1.6'/%3E%3C/svg%3E");--sv-crown:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20'%3E%3Cpath d='M3 17h24v2H3zM3 15L1 4l7 5 7-8 7 8 7-5-2 11z'/%3E%3Ccircle cx='1.5' cy='3.5' r='1.5'/%3E%3Ccircle cx='15' cy='1.5' r='1.5'/%3E%3Ccircle cx='28.5' cy='3.5' r='1.5'/%3E%3C/svg%3E");--sv-drop:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16'%3E%3Cpath d='M6 0C6 0 0 7 0 10.5A6 6 0 0 0 12 10.5C12 7 6 0 6 0z'/%3E%3C/svg%3E");--sv-head:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 10'%3E%3Cellipse cx='7' cy='5' rx='6' ry='4' transform='rotate%28-24 7 5%29'/%3E%3C/svg%3E");--sv-headv:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 10'%3E%3Cpath fill-rule='evenodd' d='M1.6 7.6C.6 5.3 2.6 2.2 6 1.1s6.7-.3 7.4 2c.9 2.3-1.1 5.4-4.5 6.5S2.4 9.9 1.6 7.6zm2.5-.3c.6.9 2.5 1 4.3.2s2.8-2.4 2.2-3.3-2.5-1-4.3-.2-2.8 2.4-2.2 3.3z'/%3E%3C/svg%3E");--sv-note:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cellipse cx='6' cy='15.5' rx='4.6' ry='3.3' transform='rotate%28-24 6 15.5%29'/%3E%3Crect x='9.6' y='1' width='1.4' height='14'/%3E%3Cpath d='M11 1c0 4 5 5 4 10-1-3-2-4-4-4z'/%3E%3C/svg%3E");--sv-notes:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='36' viewBox='0 0 300 36' preserveAspectRatio='none'%3E%3Cellipse cx='26' cy='23' rx='3.4' ry='2.4' transform='rotate%28-24 26 23%29'/%3E%3Crect x='28.6' y='10' width='1' height='13'/%3E%3Cellipse cx='64' cy='15.5' rx='3.4' ry='2.4' transform='rotate%28-24 64 15.5%29'/%3E%3Crect x='66.6' y='2.5' width='1' height='13'/%3E%3Cellipse cx='78' cy='13' rx='3.4' ry='2.4' transform='rotate%28-24 78 13%29'/%3E%3Crect x='80.6' y='0' width='1' height='13'/%3E%3Cellipse cx='132' cy='20.5' rx='3.4' ry='2.4' transform='rotate%28-24 132 20.5%29'/%3E%3Cellipse cx='190' cy='25.5' rx='3.4' ry='2.4' transform='rotate%28-24 190 25.5%29'/%3E%3Crect x='192.6' y='12.5' width='1' height='13'/%3E%3Cellipse cx='204' cy='23' rx='3.4' ry='2.4' transform='rotate%28-24 204 23%29'/%3E%3Crect x='206.6' y='10' width='1' height='13'/%3E%3Cellipse cx='252' cy='10.5' rx='3.4' ry='2.4' transform='rotate%28-24 252 10.5%29'/%3E%3Cpath d='M66.6 2.5 L81.6 0 L81.6 2.4 L66.6 4.9z'/%3E%3Cpath d='M192.6 12.5 L207.6 10 L207.6 12.4 L192.6 14.9z'/%3E%3C/svg%3E");--sv-peg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 36'%3E%3Crect x='3' y='2' width='6' height='32' rx='3'/%3E%3C/svg%3E");--sv-spring:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 32'%3E%3Cpath d='M12 1C12 1 3 12 3 18.5a9 9 0 0 0 18 0C21 12 12 1 12 1z'/%3E%3C/svg%3E");--sv-stave-acqua:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='36' viewBox='0 0 160 36' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23000' stroke-width='1' vector-effect='non-scaling-stroke'%3E%3Cpath d='M0.0 8.00 L4.0 8.41 L8.0 8.80 L12.0 9.18 L16.0 9.53 L20.0 9.84 L24.0 10.10 L28.0 10.32 L32.0 10.47 L36.0 10.57 L40.0 10.60 L44.0 10.57 L48.0 10.47 L52.0 10.32 L56.0 10.10 L60.0 9.84 L64.0 9.53 L68.0 9.18 L72.0 8.80 L76.0 8.41 L80.0 8.00 L84.0 7.59 L88.0 7.20 L92.0 6.82 L96.0 6.47 L100.0 6.16 L104.0 5.90 L108.0 5.68 L112.0 5.53 L116.0 5.43 L120.0 5.40 L124.0 5.43 L128.0 5.53 L132.0 5.68 L136.0 5.90 L140.0 6.16 L144.0 6.47 L148.0 6.82 L152.0 7.20 L156.0 7.59 L160.0 8.00'/%3E%3Cpath d='M0.0 14.09 L4.0 14.44 L8.0 14.76 L12.0 15.04 L16.0 15.27 L20.0 15.44 L24.0 15.55 L28.0 15.60 L32.0 15.58 L36.0 15.50 L40.0 15.36 L44.0 15.16 L48.0 14.91 L52.0 14.61 L56.0 14.27 L60.0 13.90 L64.0 13.51 L68.0 13.10 L72.0 12.69 L76.0 12.29 L80.0 11.91 L84.0 11.56 L88.0 11.24 L92.0 10.96 L96.0 10.73 L100.0 10.56 L104.0 10.45 L108.0 10.40 L112.0 10.42 L116.0 10.50 L120.0 10.64 L124.0 10.84 L128.0 11.09 L132.0 11.39 L136.0 11.73 L140.0 12.10 L144.0 12.49 L148.0 12.90 L152.0 13.31 L156.0 13.71 L160.0 14.09'/%3E%3Cpath d='M0.0 19.98 L4.0 20.22 L8.0 20.40 L12.0 20.53 L16.0 20.59 L20.0 20.59 L24.0 20.53 L28.0 20.40 L32.0 20.22 L36.0 19.98 L40.0 19.69 L44.0 19.36 L48.0 18.99 L52.0 18.61 L56.0 18.20 L60.0 17.80 L64.0 17.39 L68.0 17.01 L72.0 16.64 L76.0 16.31 L80.0 16.02 L84.0 15.78 L88.0 15.60 L92.0 15.47 L96.0 15.41 L100.0 15.41 L104.0 15.47 L108.0 15.60 L112.0 15.78 L116.0 16.02 L120.0 16.31 L124.0 16.64 L128.0 17.01 L132.0 17.39 L136.0 17.80 L140.0 18.20 L144.0 18.61 L148.0 18.99 L152.0 19.36 L156.0 19.69 L160.0 19.98'/%3E%3Cpath d='M0.0 25.50 L4.0 25.58 L8.0 25.60 L12.0 25.55 L16.0 25.44 L20.0 25.27 L24.0 25.04 L28.0 24.76 L32.0 24.44 L36.0 24.09 L40.0 23.71 L44.0 23.31 L48.0 22.90 L52.0 22.49 L56.0 22.10 L60.0 21.73 L64.0 21.39 L68.0 21.09 L72.0 20.84 L76.0 20.64 L80.0 20.50 L84.0 20.42 L88.0 20.40 L92.0 20.45 L96.0 20.56 L100.0 20.73 L104.0 20.96 L108.0 21.24 L112.0 21.56 L116.0 21.91 L120.0 22.29 L124.0 22.69 L128.0 23.10 L132.0 23.51 L136.0 23.90 L140.0 24.27 L144.0 24.61 L148.0 24.91 L152.0 25.16 L156.0 25.36 L160.0 25.50'/%3E%3Cpath d='M0.0 30.57 L4.0 30.47 L8.0 30.32 L12.0 30.10 L16.0 29.84 L20.0 29.53 L24.0 29.18 L28.0 28.80 L32.0 28.41 L36.0 28.00 L40.0 27.59 L44.0 27.20 L48.0 26.82 L52.0 26.47 L56.0 26.16 L60.0 25.90 L64.0 25.68 L68.0 25.53 L72.0 25.43 L76.0 25.40 L80.0 25.43 L84.0 25.53 L88.0 25.68 L92.0 25.90 L96.0 26.16 L100.0 26.47 L104.0 26.82 L108.0 27.20 L112.0 27.59 L116.0 28.00 L120.0 28.41 L124.0 28.80 L128.0 29.18 L132.0 29.53 L136.0 29.84 L140.0 30.10 L144.0 30.32 L148.0 30.47 L152.0 30.57 L156.0 30.60 L160.0 30.57'/%3E%3C/g%3E%3C/svg%3E");--sv-stave-canto:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='36' viewBox='0 0 220 36' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23000' stroke-width='1' vector-effect='non-scaling-stroke'%3E%3Cpath d='M0.0 8.00 L4.0 8.18 L8.0 8.36 L12.0 8.54 L16.0 8.71 L20.0 8.87 L24.0 9.01 L28.0 9.15 L32.0 9.27 L36.0 9.37 L40.0 9.46 L44.0 9.52 L48.0 9.57 L52.0 9.59 L56.0 9.60 L60.0 9.58 L64.0 9.55 L68.0 9.49 L72.0 9.42 L76.0 9.32 L80.0 9.21 L84.0 9.08 L88.0 8.94 L92.0 8.79 L96.0 8.62 L100.0 8.45 L104.0 8.27 L108.0 8.09 L112.0 7.91 L116.0 7.73 L120.0 7.55 L124.0 7.38 L128.0 7.21 L132.0 7.06 L136.0 6.92 L140.0 6.79 L144.0 6.68 L148.0 6.58 L152.0 6.51 L156.0 6.45 L160.0 6.42 L164.0 6.40 L168.0 6.41 L172.0 6.43 L176.0 6.48 L180.0 6.54 L184.0 6.63 L188.0 6.73 L192.0 6.85 L196.0 6.99 L200.0 7.13 L204.0 7.29 L208.0 7.46 L212.0 7.64 L216.0 7.82 L220.0 8.00'/%3E%3Cpath d='M0.0 13.49 L4.0 13.66 L8.0 13.83 L12.0 13.98 L16.0 14.12 L20.0 14.24 L24.0 14.35 L28.0 14.44 L32.0 14.51 L36.0 14.56 L40.0 14.59 L44.0 14.60 L48.0 14.59 L52.0 14.56 L56.0 14.51 L60.0 14.44 L64.0 14.35 L68.0 14.24 L72.0 14.12 L76.0 13.98 L80.0 13.83 L84.0 13.66 L88.0 13.49 L92.0 13.32 L96.0 13.14 L100.0 12.95 L104.0 12.77 L108.0 12.59 L112.0 12.42 L116.0 12.25 L120.0 12.10 L124.0 11.95 L128.0 11.82 L132.0 11.71 L136.0 11.61 L140.0 11.53 L144.0 11.46 L148.0 11.42 L152.0 11.40 L156.0 11.40 L160.0 11.42 L164.0 11.46 L168.0 11.53 L172.0 11.61 L176.0 11.71 L180.0 11.82 L184.0 11.95 L188.0 12.10 L192.0 12.25 L196.0 12.42 L200.0 12.59 L204.0 12.77 L208.0 12.95 L212.0 13.14 L216.0 13.32 L220.0 13.49'/%3E%3Cpath d='M0.0 18.94 L4.0 19.08 L8.0 19.21 L12.0 19.32 L16.0 19.42 L20.0 19.49 L24.0 19.55 L28.0 19.58 L32.0 19.60 L36.0 19.59 L40.0 19.57 L44.0 19.52 L48.0 19.46 L52.0 19.37 L56.0 19.27 L60.0 19.15 L64.0 19.01 L68.0 18.87 L72.0 18.71 L76.0 18.54 L80.0 18.36 L84.0 18.18 L88.0 18.00 L92.0 17.82 L96.0 17.64 L100.0 17.46 L104.0 17.29 L108.0 17.13 L112.0 16.99 L116.0 16.85 L120.0 16.73 L124.0 16.63 L128.0 16.54 L132.0 16.48 L136.0 16.43 L140.0 16.41 L144.0 16.40 L148.0 16.42 L152.0 16.45 L156.0 16.51 L160.0 16.58 L164.0 16.68 L168.0 16.79 L172.0 16.92 L176.0 17.06 L180.0 17.21 L184.0 17.38 L188.0 17.55 L192.0 17.73 L196.0 17.91 L200.0 18.09 L204.0 18.27 L208.0 18.45 L212.0 18.62 L216.0 18.79 L220.0 18.94'/%3E%3Cpath d='M0.0 24.29 L4.0 24.39 L8.0 24.47 L12.0 24.54 L16.0 24.58 L20.0 24.60 L24.0 24.60 L28.0 24.58 L32.0 24.54 L36.0 24.47 L40.0 24.39 L44.0 24.29 L48.0 24.18 L52.0 24.05 L56.0 23.90 L60.0 23.75 L64.0 23.58 L68.0 23.41 L72.0 23.23 L76.0 23.05 L80.0 22.86 L84.0 22.68 L88.0 22.51 L92.0 22.34 L96.0 22.17 L100.0 22.02 L104.0 21.88 L108.0 21.76 L112.0 21.65 L116.0 21.56 L120.0 21.49 L124.0 21.44 L128.0 21.41 L132.0 21.40 L136.0 21.41 L140.0 21.44 L144.0 21.49 L148.0 21.56 L152.0 21.65 L156.0 21.76 L160.0 21.88 L164.0 22.02 L168.0 22.17 L172.0 22.34 L176.0 22.51 L180.0 22.68 L184.0 22.86 L188.0 23.05 L192.0 23.23 L196.0 23.41 L200.0 23.58 L204.0 23.75 L208.0 23.90 L212.0 24.05 L216.0 24.18 L220.0 24.29'/%3E%3Cpath d='M0.0 29.52 L4.0 29.57 L8.0 29.59 L12.0 29.60 L16.0 29.58 L20.0 29.55 L24.0 29.49 L28.0 29.42 L32.0 29.32 L36.0 29.21 L40.0 29.08 L44.0 28.94 L48.0 28.79 L52.0 28.62 L56.0 28.45 L60.0 28.27 L64.0 28.09 L68.0 27.91 L72.0 27.73 L76.0 27.55 L80.0 27.38 L84.0 27.21 L88.0 27.06 L92.0 26.92 L96.0 26.79 L100.0 26.68 L104.0 26.58 L108.0 26.51 L112.0 26.45 L116.0 26.42 L120.0 26.40 L124.0 26.41 L128.0 26.43 L132.0 26.48 L136.0 26.54 L140.0 26.63 L144.0 26.73 L148.0 26.85 L152.0 26.99 L156.0 27.13 L160.0 27.29 L164.0 27.46 L168.0 27.64 L172.0 27.82 L176.0 28.00 L180.0 28.18 L184.0 28.36 L188.0 28.54 L192.0 28.71 L196.0 28.87 L200.0 29.01 L204.0 29.15 L208.0 29.27 L212.0 29.37 L216.0 29.46 L220.0 29.52'/%3E%3C/g%3E%3C/svg%3E");--sv-stave-ferro:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='36' viewBox='0 0 12 36' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23000' stroke-width='1'%3E%3Cpath d='M0 8.5 H12'/%3E%3Cpath d='M0 13.5 H12'/%3E%3Cpath d='M0 18.5 H12'/%3E%3Cpath d='M0 23.5 H12'/%3E%3Cpath d='M0 28.5 H12'/%3E%3C/g%3E%3C/svg%3E");--sv-stave-grigio:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='36' viewBox='0 0 220 36' preserveAspectRatio='none'%3E%3Cpath d='M0.0 8.5 H58.0 M70.0 7.5 H102.0 M109.0 7.5 H220.0 M0.0 13.5 H74.0 M80.0 12.5 H149.0 M161.0 14.5 H220.0 M0.0 18.5 H43.0 M55.0 17.5 H161.0 M176.0 17.5 H220.0 M0.0 23.5 H167.0 M178.0 22.5 H220.0 M0.0 28.5 H94.0 M102.0 27.5 H127.0 M142.0 29.0 H220.0' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E")}
 @charset "UTF-8";
 /* CASCADIA GDR - skin (cascadiaprove.forumfree.it). Codice di Skylark. Tutti i diritti riservati.
    Direzione: Shadows & Starlight (notte d'inchiostro, titoli gotici con alone, finestra ad arco, cornici a doppio filo,
@@ -1456,19 +1456,19 @@ html.cs-skin .cs-strip2+.container ul.nav{opacity:.75}
 /* ---------- 17.4 le lame: tutti i bottoni ---------- */
 html.cs-skin input[type=submit], html.cs-skin input[type=button]:not(.codebuttons), html.cs-skin input[type=reset], html.cs-skin button.forminput,
 html.cs-skin .container :is(form,.darkbar,.navsub) button:not([class*=cs-]):not(.codebuttons), html.cs-skin .navsub .buttons a, html.cs-skin a.button, html.cs-skin .buttons a,
-html.cs-skin .cs-pop-s button, .cs-sg-go, .cs-wait a{
+html.cs-skin .cs-pop-s button, .cs-sg-go, .cs-wait a, .cs-blade{
   -webkit-appearance:none;appearance:none;display:inline-flex!important;align-items:center;justify-content:center;gap:10px;height:34px!important;padding:0 24px!important;
   border:0!important;border-radius:0!important;box-shadow:none!important;font:700 10.5px/1 var(--f-ui)!important;letter-spacing:.2em!important;text-transform:uppercase!important;
   color:var(--blade-tx)!important;background:linear-gradient(180deg,var(--steel-hi),transparent 46%),linear-gradient(90deg,var(--steel-b),var(--steel-a) 50%,var(--steel-b))!important;
   clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,10px 100%,0 50%);cursor:pointer;transition:filter .2s,transform .2s!important;text-shadow:none!important}
-html.cs-skin input[type=submit]:hover, html.cs-skin input[type=button]:not(.codebuttons):hover, html.cs-skin button.forminput:hover, html.cs-skin .navsub .buttons a:hover, html.cs-skin a.button:hover, html.cs-skin .buttons a:hover, html.cs-skin .cs-pop-s button:hover, .cs-sg-go:hover, .cs-wait a:hover{filter:brightness(1.3);transform:none}
+html.cs-skin input[type=submit]:hover, html.cs-skin input[type=button]:not(.codebuttons):hover, html.cs-skin button.forminput:hover, html.cs-skin .navsub .buttons a:hover, html.cs-skin a.button:hover, html.cs-skin .buttons a:hover, html.cs-skin .cs-pop-s button:hover, .cs-sg-go:hover, .cs-wait a:hover, .cs-blade:hover{filter:brightness(1.3);transform:none}
 html.cs-light input[type=submit]:hover, html.cs-light .navsub .buttons a:hover, html.cs-light .buttons a:hover, html.cs-light .cs-sg-go:hover, html.cs-light .cs-wait a:hover{filter:brightness(1.06)}
 html.cs-skin input[type=submit]:active, html.cs-skin .buttons a:active{transform:translateY(1px)}
 html.cs-skin .navsub .buttons a span{display:inline-flex;align-items:center;gap:8px;color:inherit!important;background:none!important;border:0!important;padding:0!important}
 /* la lama principale (invia, cerca, apri una giocata): d'argento, si accende d'acqua */
-html.cs-skin #send input[type=submit], html.cs-skin #topic input[type=submit][name=submit], html.cs-skin form input[type=submit][accesskey=s], .cs-sg-go, .cs-wait a, html.cs-skin .cs-pop-s button{
+html.cs-skin #send input[type=submit], html.cs-skin #topic input[type=submit][name=submit], html.cs-skin form input[type=submit][accesskey=s], .cs-sg-go, .cs-wait a, html.cs-skin .cs-pop-s button, .cs-blade.is-silver{
   color:#101315!important;background:linear-gradient(180deg,rgba(255,255,255,.7),transparent 50%),linear-gradient(90deg,#9aa6ac,#eef3f5 50%,#9aa6ac)!important;height:38px!important;padding:0 30px!important}
-html.cs-light #send input[type=submit], html.cs-light #topic input[type=submit][name=submit], html.cs-light form input[type=submit][accesskey=s], html.cs-light .cs-sg-go, html.cs-light .cs-wait a{color:#f3f5f6!important;background:linear-gradient(180deg,rgba(255,255,255,.18),transparent 50%),linear-gradient(90deg,#1e2427,#465157 50%,#1e2427)!important}
+html.cs-light #send input[type=submit], html.cs-light #topic input[type=submit][name=submit], html.cs-light form input[type=submit][accesskey=s], html.cs-light .cs-sg-go, html.cs-light .cs-wait a, html.cs-light .cs-blade.is-silver{color:#f3f5f6!important;background:linear-gradient(180deg,rgba(255,255,255,.18),transparent 50%),linear-gradient(90deg,#1e2427,#465157 50%,#1e2427)!important}
 .cs-sg-go::after, .cs-wait a::after{display:none!important}
 /* i bottoni piccoli dei messaggi (modifica, citazione, mp...): parole, non riquadri */
 html.cs-skin .mini_buttons a, html.cs-skin li.post .mini_buttons a, html.cs-skin .profile .mini_buttons a{display:inline-flex!important;align-items:center;gap:6px;height:auto!important;padding:4px 2px!important;margin:0 8px 0 0!important;border:0!important;background:none!important;box-shadow:none!important;
@@ -1605,3 +1605,313 @@ html.cs-skin .big_list>li.row-mp>.aa img{display:none!important}
 html.cs-skin .big_list>li.row-mp>.aa::before{content:"";width:13px;height:10px;background:var(--ln3);-webkit-mask:var(--sv-headv) no-repeat center/contain}
 html.cs-skin .big_list>li.row-mp.on>.aa::before, html.cs-skin .big_list>li.row-mp.new>.aa::before{background:var(--note);-webkit-mask-image:var(--sv-head);filter:drop-shadow(0 0 6px var(--note))}
 html.cs-skin ul.nav img{display:none!important}
+
+/* ============ 18. IL VELO: il sito e' il fiume ============
+   Sotto i tre archi nasce il Velo e scende per tutta la pagina, da nord a sud come sulla mappa:
+   la sorgente (almanacco, notizie, approdo), l'Impero (un ponte d'acciaio), il grigio (acqua ferma),
+   Cascadia (le cascate), le Corti (il fiume diventa un pentagramma), la foce nel Mare d'Argento (chi c'e', i numeri).
+   Niente riquadri: fasce a tutta larghezza, ognuna nel suo materiale; le sezioni sono approdi ai lati del fiume. */
+
+/* ---------- 18.0 la pagina si apre: niente scatola centrale ---------- */
+html.cs-has-velo body{overflow-x:clip}
+html.cs-has-velo .container{max-width:none!important;width:auto!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+html.cs-has-velo .container::before, html.cs-has-velo .container::after{display:none!important}
+html.cs-has-velo ul.board, html.cs-has-velo ul.stats, html.cs-has-velo #cs-home{display:none!important}
+.cs-velo{position:relative;max-width:1220px;margin:0 auto;padding:0 44px;box-sizing:border-box;color:var(--tx)}
+.cs-velo *{box-sizing:border-box}
+/* le fasce escono dalla colonna e prendono tutto lo schermo */
+.cs-src::before, .cs-reach::before, .cs-sea::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);pointer-events:none}
+.cs-src, .cs-reach, .cs-sea{position:relative;isolation:isolate}
+/* entrano piano */
+.cs-rise{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.cs-rise.in{opacity:1;transform:none}
+html.cs-lite .cs-rise{opacity:1;transform:none;transition:none}
+
+/* ---------- 18.1 la sorgente ---------- */
+.cs-src{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);padding:96px 0 150px}
+.cs-src::before{background:linear-gradient(180deg,rgba(6,7,8,0),rgba(6,7,8,.86) 90px,rgba(8,10,11,.94))}
+html.cs-light .cs-src::before{background:linear-gradient(180deg,rgba(236,235,231,0),rgba(236,235,231,.9) 90px,rgba(236,235,231,.96))}
+.cs-src-col{position:relative;padding:0 36px}
+.cs-src-col+.cs-src-col::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:1px;background:linear-gradient(180deg,transparent,var(--ln2) 20%,var(--ln2) 80%,transparent)}
+.cs-src-k, .cs-cross-k{display:inline-flex;align-items:baseline;gap:10px;font:600 9.5px/1 var(--f-ui);letter-spacing:.32em;text-transform:uppercase;color:var(--mu)}
+.cs-cross-k em{font:italic 400 19px/1 var(--f-rd);letter-spacing:0;text-transform:none;color:var(--hd)}
+.cs-src-day{display:flex;align-items:center;gap:14px;margin:22px 0 0}
+.cs-src-day big{font:400 76px/.8 var(--f-cap);color:var(--hd);text-shadow:var(--glow)}
+.cs-src-day b{display:block;font:500 24px/1 var(--f-cap);letter-spacing:.06em;color:var(--hd);text-transform:uppercase}
+.cs-src-day small{display:block;margin-top:7px;font:600 9.5px/1.3 var(--f-ui);letter-spacing:.2em;text-transform:uppercase;color:var(--water)}
+.cs-src-line{margin:20px 0 0;font:italic 400 16.5px/1.55 var(--f-rd);color:var(--tx2)}
+.cs-src-clocks{display:flex;gap:16px;margin-top:24px}
+.cs-src-clocks span{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:80px;text-align:center}
+.cs-src-clocks small{font:600 8.5px/1.3 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+.cs-src-mid{text-align:center}
+.cs-src-t{margin:14px 0 0!important;padding:0!important;font:400 64px/.95 var(--f-bl)!important;color:var(--hd)!important;text-shadow:var(--glow);border:0!important;background:none!important}
+.cs-src-stave{width:min(340px,90%);height:26px;margin:8px auto 0}
+.cs-src-stave::before{-webkit-mask-size:160px 26px,auto!important}
+.cs-src-p{margin:18px auto 0;max-width:440px;font:400 16px/1.65 var(--f-rd);color:var(--tx)}
+.cs-src-news{margin:24px auto 0;max-width:440px;padding:16px 0 0;border-top:1px solid var(--ln)}
+.cs-src-news small{display:block;font:600 9px/1 var(--f-ui);letter-spacing:.3em;text-transform:uppercase;color:var(--water)}
+.cs-src-news b{display:block;margin-top:10px;font:400 26px/1 var(--f-bl);color:var(--hd)}
+.cs-src-news p{margin:10px 0 0;font:400 14px/1.6 var(--f-ui);color:var(--tx2);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.cs-src-go{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
+.cs-src-port .cs-src-k{margin-bottom:14px}
+.cs-src-row{display:grid;grid-template-columns:16px minmax(0,1fr) auto;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--ln);color:var(--tx)!important;transition:padding .3s}
+.cs-src-row:hover{padding-left:6px}
+.cs-src-row b{display:block;font:400 24px/1 var(--f-bl);color:var(--hd)}
+.cs-src-row small{display:block;margin-top:5px;font:400 12px/1.45 var(--f-ui);color:var(--tx2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cs-src-row em{font:400 22px/1 var(--f-cap);font-style:normal;color:var(--mu)}
+.cs-src-mk{width:12px;height:9px;background:var(--ln3);-webkit-mask:var(--sv-headv) no-repeat center/contain}
+.cs-src-row.is-new .cs-src-mk{background:var(--note);-webkit-mask-image:var(--sv-head);filter:drop-shadow(0 0 6px var(--note))}
+.cs-src-links{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:16px}
+.cs-src-links a, .cs-src-links button{padding:0;border:0;background:none;cursor:pointer;font:600 9.5px/1.8 var(--f-ui);letter-spacing:.18em;text-transform:uppercase;color:var(--tx2)!important}
+.cs-src-links a:hover, .cs-src-links button:hover{color:var(--hi)!important}
+/* la sorgente: una goccia, e da li' parte il fiume */
+.cs-spring{position:absolute;left:50%;bottom:0;width:18px;height:118px;transform:translateX(-50%)}
+.cs-spring::before{content:"";position:absolute;left:0;top:0;width:18px;height:24px;background:var(--water);-webkit-mask:var(--sv-spring) no-repeat center/contain;filter:drop-shadow(0 0 10px var(--water))}
+.cs-spring::after{content:"";position:absolute;left:8px;top:30px;bottom:0;width:2px;background:linear-gradient(180deg,var(--water),color-mix(in srgb,var(--water) 40%,#59666e))}
+
+/* ---------- 18.2 il fiume e i suoi tratti ---------- */
+.cs-reach{padding:0 0 40px}
+.cs-reach-river{position:absolute;z-index:0;left:50%;top:0;bottom:0;width:2px;transform:translateX(-50%);overflow:hidden;pointer-events:none}
+.cs-reach-river::after{content:"";position:absolute;left:0;right:0;top:-400px;bottom:0;background:repeating-linear-gradient(180deg,transparent 0 300px,rgba(255,255,255,.75) 350px,transparent 400px);animation:csDownR 5s linear infinite;will-change:transform}
+@keyframes csDownR{to{transform:translateY(400px)}}
+html.cs-light .cs-reach-river::after{background:repeating-linear-gradient(180deg,transparent 0 300px,rgba(20,40,46,.55) 350px,transparent 400px)}
+html.cs-lite .cs-reach-river::after{animation:none}
+/* i materiali delle fasce */
+.cs-reach[data-realm=ferro]::before{background:repeating-linear-gradient(90deg,rgba(255,255,255,.014) 0 1px,transparent 1px 4px),linear-gradient(180deg,rgba(13,16,18,.93),rgba(10,12,14,.97))}
+.cs-reach[data-realm=grigio]::before{background:linear-gradient(180deg,rgba(17,17,17,.96),rgba(14,14,14,.97))}
+.cs-reach[data-realm=acqua]::before{background:radial-gradient(60% 40% at 50% 0,rgba(90,140,150,.12),transparent 70%),linear-gradient(180deg,rgba(7,12,14,.93),rgba(6,10,12,.97))}
+.cs-reach[data-realm=fascino]::before{background:radial-gradient(70% 45% at 50% 0,color-mix(in srgb,var(--acc) 14%,transparent),transparent 70%),linear-gradient(180deg,rgba(12,11,14,.93),rgba(10,9,12,.97))}
+html.cs-light .cs-reach[data-realm=ferro]::before{background:repeating-linear-gradient(90deg,rgba(0,0,0,.018) 0 1px,transparent 1px 4px),linear-gradient(180deg,rgba(226,229,231,.95),rgba(232,234,235,.97))}
+html.cs-light .cs-reach[data-realm=grigio]::before{background:linear-gradient(180deg,rgba(225,225,225,.96),rgba(231,231,231,.97))}
+html.cs-light .cs-reach[data-realm=acqua]::before{background:radial-gradient(60% 40% at 50% 0,rgba(61,119,125,.12),transparent 70%),linear-gradient(180deg,rgba(228,236,237,.95),rgba(236,240,240,.97))}
+html.cs-light .cs-reach[data-realm=fascino]::before{background:radial-gradient(70% 45% at 50% 0,color-mix(in srgb,var(--acc) 16%,transparent),transparent 70%),linear-gradient(180deg,rgba(236,232,237,.95),rgba(240,237,240,.97))}
+/* il confine tra due tratti: un filo sottile a tutta larghezza */
+.cs-reach+.cs-reach::after{content:"";position:absolute;top:0;left:calc(50% - 50vw);right:calc(50% - 50vw);height:1px;background:linear-gradient(90deg,transparent,var(--ln2),transparent)}
+/* il fiume cambia con il luogo */
+.cs-reach[data-realm=ferro] .cs-reach-river{width:2px;background:linear-gradient(180deg,#4b565d,#8d9ca5 50%,#4b565d)}
+.cs-reach[data-realm=grigio] .cs-reach-river{width:2px;background:repeating-linear-gradient(180deg,#5e5e5e 0 9px,transparent 9px 17px)}
+.cs-reach[data-realm=grigio] .cs-reach-river::after{display:none}
+.cs-reach[data-realm=acqua] .cs-reach-river{width:3px;background:linear-gradient(180deg,color-mix(in srgb,var(--water) 60%,transparent),var(--water));box-shadow:0 0 12px var(--water2)}
+.cs-reach[data-realm=fascino] .cs-reach-river{width:27px;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--note) 55%,transparent) 0 1px,transparent 1px 6.5px)}
+.cs-reach[data-realm=fascino] .cs-reach-river::after{left:0;right:0}
+
+/* ---------- 18.3 gli attraversamenti (le testate dei tratti) ---------- */
+.cs-cross{position:relative;z-index:1;display:flex;justify-content:center;padding:120px 0 30px;text-align:center}
+.cs-cross-in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;max-width:min(940px,100%);padding:24px 46px 26px}
+.cs-reach{--band:#0b0d0f}
+.cs-reach[data-realm=grigio]{--band:#101010} .cs-reach[data-realm=acqua]{--band:#071012} .cs-reach[data-realm=fascino]{--band:#0d0c10}
+html.cs-light .cs-reach{--band:#e9ebeb} html.cs-light .cs-reach[data-realm=grigio]{--band:#e2e2e2} html.cs-light .cs-reach[data-realm=acqua]{--band:#e6eded} html.cs-light .cs-reach[data-realm=fascino]{--band:#ece9ed}
+/* il fiume passa dietro il nome: un varco stretto, niente macchie */
+.cs-reach:not([data-realm=ferro]) .cs-cross-in::before{content:"";position:absolute;z-index:-1;left:50%;top:-10px;bottom:-10px;width:46px;transform:translateX(-50%);background:linear-gradient(180deg,transparent,var(--band) 12%,var(--band) 88%,transparent)}
+.cs-reach[data-realm=fascino] .cs-cross-in::before{width:60px}
+.cs-cross-t{margin:16px 0 0!important;padding:0!important;border:0!important;background:none!important;display:flex;flex-direction:column;align-items:center}
+.cs-cross-t b{font:400 clamp(44px,5.4vw,72px)/.95 var(--f-bl);color:var(--hd);text-shadow:var(--glow)}
+.cs-cross-stave{width:min(380px,80vw);height:30px;margin:14px auto 0}
+.cs-cross .cs-verse{margin-top:14px}
+/* l'Impero: un ponte d'acciaio attraversa il fiume, il nome inciso */
+.cs-bridge{position:absolute;z-index:1;top:calc(120px + 8px);height:150px;left:calc(50% - 50vw + 0px);right:calc(50% - 50vw + 0px);
+  background:radial-gradient(circle at 50% 50%,#c9d1d5 0 1.4px,#59636a 1.6px 2.6px,transparent 3px) 0 8px/34px 16px repeat-x,radial-gradient(circle at 50% 50%,#c9d1d5 0 1.4px,#59636a 1.6px 2.6px,transparent 3px) 0 calc(100% - 8px)/34px 16px repeat-x,
+  repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px),linear-gradient(180deg,#2b3135,#3f474c 18%,#252b2f 50%,#353c41 82%,#1e2326);
+  box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 -1px 0 rgba(0,0,0,.6) inset,0 30px 50px -30px rgba(0,0,0,.9)}
+html.cs-light .cs-bridge{background:radial-gradient(circle at 50% 50%,#ffffff 0 1.4px,#9aa4aa 1.6px 2.6px,transparent 3px) 0 8px/34px 16px repeat-x,radial-gradient(circle at 50% 50%,#ffffff 0 1.4px,#9aa4aa 1.6px 2.6px,transparent 3px) 0 calc(100% - 8px)/34px 16px repeat-x,
+  repeating-linear-gradient(90deg,rgba(0,0,0,.025) 0 1px,transparent 1px 3px),linear-gradient(180deg,#d4d9dc,#eef1f2 18%,#c9cfd2 50%,#e5e9eb 82%,#c2c9cc);box-shadow:0 30px 40px -30px rgba(0,0,0,.35)}
+.cs-bridge .cs-fil{display:none}
+.cs-reach[data-realm=ferro] .cs-cross-in{padding-top:30px}
+.cs-reach[data-realm=ferro] .cs-cross-k, .cs-reach[data-realm=ferro] .cs-cross-k em{color:color-mix(in srgb,var(--engr) 70%,transparent)}
+.cs-reach[data-realm=ferro] .cs-cross-in{max-width:none}
+.cs-reach[data-realm=ferro] .cs-cross-t b{white-space:nowrap;font:600 clamp(22px,2.6vw,36px)/1.1 var(--f-cap);letter-spacing:.24em;text-transform:uppercase;color:var(--engr);text-shadow:0 1px 0 rgba(0,0,0,.8),0 -1px 0 rgba(255,255,255,.1)}
+html.cs-light .cs-reach[data-realm=ferro] .cs-cross-t b{text-shadow:0 1px 0 rgba(255,255,255,.9)}
+.cs-reach[data-realm=ferro] .cs-cross-stave{margin-top:74px}
+.cs-reach[data-realm=ferro] .cs-verse{margin-top:30px}
+/* la citta': il fiume si allarga in una cascata dietro il nome */
+.cs-falls{position:absolute;z-index:0;left:50%;top:40px;width:220px;height:380px;transform:translateX(-50%);overflow:hidden;pointer-events:none;
+  -webkit-mask:linear-gradient(180deg,transparent,#000 22%,#000 70%,transparent),linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+.cs-falls i{position:absolute;left:0;right:0;top:-240px;bottom:0;will-change:transform;
+  background:repeating-linear-gradient(90deg,transparent 0 5px,rgba(210,230,236,.3) 5px 6px,transparent 6px 11px,rgba(210,230,236,.14) 11px 13px,transparent 13px 19px),
+  repeating-linear-gradient(180deg,transparent 0 60px,rgba(255,255,255,.2) 100px,transparent 140px,transparent 240px);animation:csFallR 2.4s linear infinite}
+.cs-falls i:nth-child(2){left:7px;opacity:.6;animation-duration:3.3s}
+.cs-falls i:nth-child(3){left:-9px;opacity:.4;animation-duration:1.9s}
+@keyframes csFallR{to{transform:translateY(240px)}}
+html.cs-light .cs-falls i{background:repeating-linear-gradient(90deg,transparent 0 5px,rgba(30,70,80,.14) 5px 6px,transparent 6px 11px,rgba(30,70,80,.07) 11px 13px,transparent 13px 19px),repeating-linear-gradient(180deg,transparent 0 60px,rgba(30,70,80,.16) 100px,transparent 140px,transparent 240px)}
+html.cs-lite .cs-falls i{animation:none}
+.cs-reach[data-realm=acqua] .cs-cross-t b{background:linear-gradient(180deg,#f4f8f9 10%,#a9b8bd 60%,#e4ecee);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 12px rgba(170,200,210,.3))}
+html.cs-light .cs-reach[data-realm=acqua] .cs-cross-t b{background:linear-gradient(180deg,#2a3538 10%,#5d7177 60%,#1d2427);-webkit-background-clip:text;background-clip:text;filter:none}
+.cs-cross .cs-ripples{left:50%!important;top:auto!important;bottom:-6px!important;width:420px!important;height:90px!important;transform:translateX(-50%)!important;z-index:0}
+/* le Corti: il fiume si divide in cinque corde, la corona sopra il nome */
+.cs-strings5{display:none}
+.cs-reach[data-realm=fascino] .cs-cross-t .cs-gl-crown{width:38px;height:25px;margin-bottom:10px;color:var(--note);filter:drop-shadow(0 0 10px color-mix(in srgb,var(--note) 60%,transparent))}
+.cs-reach[data-realm=fascino] .cs-cross-t b{background:linear-gradient(100deg,var(--hd) 32%,color-mix(in srgb,var(--note) 70%,#fff) 50%,var(--hd) 68%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--note) 30%,transparent))}
+.cs-reach[data-realm=fascino] .cs-cross:hover .cs-cross-t b{animation:csShimmer 2.2s linear 1}
+/* il grigio: tutto si spegne, le crepe attraversano il nome */
+.cs-reach[data-realm=grigio] .cs-cross-t b{color:#8b8b8b;text-shadow:none}
+html.cs-light .cs-reach[data-realm=grigio] .cs-cross-t b{color:#6a6a6a}
+.cs-cross .cs-cracks{position:absolute;z-index:3;left:50%;top:120px;width:520px;height:200px;transform:translateX(-50%);opacity:.7;pointer-events:none}
+
+/* ---------- 18.4 gli approdi: le sezioni ai lati del fiume ---------- */
+.cs-lands{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:128px;padding:40px 0 70px}
+.cs-land{position:relative;display:grid;align-items:center;gap:26px;margin-bottom:56px}
+.cs-land.is-l{grid-column:1;grid-template-columns:minmax(0,1fr) 168px;text-align:right}
+.cs-land.is-r{grid-column:2;grid-template-columns:168px minmax(0,1fr);margin-top:150px;margin-bottom:-94px}
+.cs-land.is-l .cs-land-win{order:2}
+.cs-lands[data-n="1"] .cs-land, .cs-lands[data-n="2"] .cs-land.is-r{margin-top:0;margin-bottom:56px}
+.cs-land-win{position:relative;display:block;height:232px}
+.cs-land-win .cs-arch-frame{position:absolute;inset:0;overflow:hidden;padding:6px;background:#060606;border-radius:9999px 9999px 0 0;box-shadow:0 0 0 1px var(--ln2),0 22px 40px -22px rgba(0,0,0,.95)}
+html.cs-light .cs-land-win .cs-arch-frame{background:#f6f5f2;box-shadow:0 0 0 1px rgba(0,0,0,.12),0 22px 34px -24px rgba(0,0,0,.4)}
+.cs-land-win .cs-arch-pic{display:block;width:100%;height:100%;border-radius:9999px 9999px 0 0;background:var(--img) center/cover;filter:grayscale(1) brightness(.72) contrast(1.1);transition:filter .7s,transform 1.4s cubic-bezier(.2,.7,.2,1)}
+html.cs-light .cs-land-win .cs-arch-pic{filter:grayscale(1) brightness(.98) contrast(.95)}
+.cs-land:hover .cs-land-win .cs-arch-pic{filter:grayscale(.1) brightness(.9);transform:scale(1.06)}
+/* il pontile che porta dall'approdo al fiume, e il segno sul fiume */
+.cs-land-pier{position:absolute;top:50%;width:64px;height:1px;pointer-events:none}
+.cs-land.is-l .cs-land-pier{right:-64px;background:linear-gradient(90deg,var(--ln3),var(--stave))}
+.cs-land.is-r .cs-land-pier{left:-64px;background:linear-gradient(270deg,var(--ln3),var(--stave))}
+.cs-land-pier::after{content:"";position:absolute;top:-5px;width:11px;height:11px}
+.cs-land.is-l .cs-land-pier::after{right:-5px} .cs-land.is-r .cs-land-pier::after{left:-6px}
+.cs-land[data-realm=ferro] .cs-land-pier::after{border-radius:50%;background:radial-gradient(circle at 35% 35%,#e3e9ec,#6c777e 60%,#2b3135)}
+.cs-land[data-realm=acqua] .cs-land-pier::after{width:9px;height:12px;top:-7px;background:var(--water);-webkit-mask:var(--sv-drop) no-repeat center/contain;filter:drop-shadow(0 0 6px var(--water))}
+.cs-land[data-realm=fascino] .cs-land-pier::after{width:13px;height:10px;top:-5px;background:var(--note);-webkit-mask:var(--sv-head) no-repeat center/contain}
+.cs-land[data-realm=grigio] .cs-land-pier::after{width:9px;height:9px;top:-4px;border:1px solid #777;transform:rotate(45deg)}
+.cs-land[data-realm=grigio] .cs-land-pier{background:repeating-linear-gradient(90deg,#666 0 5px,transparent 5px 9px)}
+.cs-land.is-new .cs-land-pier::after{animation:csBeat 2.4s ease-in-out infinite}
+@keyframes csBeat{50%{transform:scale(1.5);opacity:.6}}
+.cs-land[data-realm=grigio].is-new .cs-land-pier::after{animation:none}
+/* il testo dell'approdo */
+.cs-land-in{min-width:0}
+.cs-land-n{display:inline-flex;align-items:center;gap:10px;margin:0;font:600 9.5px/1 var(--f-ui);letter-spacing:.2em;text-transform:uppercase;color:var(--mu)}
+.cs-land-n b{font-weight:700;color:var(--tx)}
+.cs-land-n .cs-gl-note{color:var(--note)}
+.cs-land-t{display:block;margin-top:10px;font:400 clamp(30px,2.8vw,40px)/1 var(--f-bl);color:var(--hd)!important;text-shadow:var(--glow);transition:color .3s,letter-spacing .4s}
+.cs-land-t:hover{color:var(--hi)!important}
+.cs-land[data-realm=ferro] .cs-land-t{font:600 clamp(19px,1.7vw,24px)/1.2 var(--f-cap);letter-spacing:.24em;text-transform:uppercase;color:var(--engr)!important;text-shadow:0 1px 0 rgba(0,0,0,.7)}
+.cs-land[data-realm=grigio] .cs-land-t{color:#9a9a9a!important;text-shadow:none}
+.cs-land[data-realm=fascino] .cs-land-t{color:color-mix(in srgb,var(--hd) 85%,var(--g2))!important}
+.cs-land-d{margin:12px 0 0;font:400 13.5px/1.6 var(--f-ui);color:var(--tx2)}
+.cs-land-v{margin:10px 0 0;font:italic 400 15px/1.45 var(--f-rd);color:var(--mu)}
+.cs-land-v::before{content:"";display:inline-block;width:9px;height:11px;margin-right:7px;vertical-align:-1px;background:var(--note);-webkit-mask:var(--sv-note) no-repeat center/contain;opacity:.8}
+.cs-land.is-l .cs-land-v::before{margin:0 0 0 7px;order:2}
+.cs-land-subs{display:flex;flex-wrap:wrap;gap:4px 14px;margin:10px 0 0}
+.cs-land.is-l .cs-land-subs{justify-content:flex-end}
+.cs-land-subs a{font:600 9.5px/1.6 var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--tx2)!important;box-shadow:inset 0 -1px 0 var(--ln3)}
+.cs-land-last{display:flex;flex-direction:column;gap:4px;margin-top:16px;padding-top:12px;border-top:1px solid var(--ln);color:inherit!important}
+.cs-land.is-l .cs-land-last{align-items:flex-end}
+.cs-land-last small{font:600 8.5px/1 var(--f-ui);letter-spacing:.26em;text-transform:uppercase;color:var(--water)}
+.cs-land[data-realm=ferro] .cs-land-last small{color:var(--engr)}
+.cs-land[data-realm=fascino] .cs-land-last small{color:var(--note)}
+.cs-land[data-realm=grigio] .cs-land-last small{color:#8a8a8a}
+.cs-land-last b{font:600 11.5px/1.3 var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--hd)}
+.cs-land-last em{font:italic 400 14px/1.3 var(--f-rd);color:var(--tx2)}
+.cs-land[data-realm=grigio] .cs-land-win .cs-arch-pic{filter:grayscale(1) brightness(.55) contrast(.9)}
+/* l'Impero: finestre squadrate in cornice d'acciaio */
+.cs-land[data-realm=ferro] .cs-land-win .cs-arch-frame, .cs-land[data-realm=ferro] .cs-land-win .cs-arch-pic{border-radius:0}
+.cs-land[data-realm=ferro] .cs-land-win .cs-arch-frame{padding:7px;background:linear-gradient(135deg,#59636a,#2a2f33 40%,#4b555b 60%,#24292c);box-shadow:0 0 0 1px #11151a,inset 0 0 0 1px rgba(255,255,255,.1),0 22px 40px -22px rgba(0,0,0,.95)}
+html.cs-light .cs-land[data-realm=ferro] .cs-land-win .cs-arch-frame{background:linear-gradient(135deg,#d6dcdf,#9aa4aa 40%,#cdd3d6 60%,#8e989e)}
+/* le Corti: un rametto sopra l'arco */
+.cs-land[data-realm=fascino] .cs-land-win::before{content:"";position:absolute;z-index:3;top:-14px;left:50%;width:120px;height:36px;transform:translateX(-50%);background:var(--note);-webkit-mask:var(--sprig) no-repeat center/contain;opacity:.85;pointer-events:none}
+
+/* ---------- 18.5 la foce: i moli e il mare d'argento ---------- */
+.cs-sea{padding:170px 0 110px;text-align:center}
+.cs-sea::before{background:linear-gradient(180deg,rgba(6,9,10,.97),rgba(14,19,21,.96) 30%,rgba(20,27,30,.97))}
+html.cs-light .cs-sea::before{background:linear-gradient(180deg,rgba(236,240,240,.97),rgba(226,233,234,.97) 30%,rgba(218,227,229,.98))}
+/* le onde: il fiume si apre nel mare */
+.cs-sea-waves{position:absolute;z-index:0;top:30px;left:calc(50% - 50vw);right:calc(50% - 50vw);height:130px;overflow:hidden;pointer-events:none;-webkit-mask:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+.cs-sea-waves i{position:absolute;left:-160px;right:-160px;height:36px;background:var(--stave);-webkit-mask:var(--sv-stave-acqua) repeat-x 0 50%/160px 36px;will-change:transform;animation:csWave 9s linear infinite}
+.cs-sea-waves i:nth-child(1){top:0;opacity:.35;animation-duration:14s}
+.cs-sea-waves i:nth-child(2){top:28px;opacity:.55;animation-direction:reverse;animation-duration:11s}
+.cs-sea-waves i:nth-child(3){top:56px;opacity:.8}
+.cs-sea-waves i:nth-child(4){top:84px;opacity:.5;animation-direction:reverse;animation-duration:16s}
+@keyframes csWave{to{transform:translateX(160px)}}
+html.cs-lite .cs-sea-waves i{animation:none}
+.cs-sea-in{position:relative;z-index:1}
+.cs-sea-t{margin:16px 0 0!important;padding:0!important;border:0!important;background:linear-gradient(180deg,#f4f8f9 10%,#a9b8bd 60%,#e4ecee)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;font:400 clamp(46px,5.6vw,76px)/.95 var(--f-bl)!important;filter:drop-shadow(0 0 14px rgba(170,200,210,.28))}
+html.cs-light .cs-sea-t{background:linear-gradient(180deg,#2a3538 10%,#5d7177 60%,#1d2427)!important;-webkit-background-clip:text!important;background-clip:text!important;filter:none}
+/* i moli: fuori dal gioco */
+.cs-moli{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin:40px auto 0;max-width:820px}
+.cs-molo{flex:1 1 300px;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"b e" "s e";align-items:center;gap:4px 18px;padding:18px 22px;text-align:left;color:inherit!important;
+  background:linear-gradient(180deg,var(--steel-hi),transparent 50%),linear-gradient(90deg,color-mix(in srgb,var(--steel-b) 80%,transparent),color-mix(in srgb,var(--steel-a) 60%,transparent) 50%,color-mix(in srgb,var(--steel-b) 80%,transparent));
+  clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%,0 50%);transition:filter .25s}
+.cs-molo:hover{filter:brightness(1.2)}
+.cs-molo b{grid-area:b;font:400 27px/1 var(--f-bl);color:var(--hd)}
+.cs-molo small{grid-area:s;font:400 12.5px/1.45 var(--f-ui);color:var(--tx2)}
+.cs-molo em{grid-area:e;font:600 9px/1.3 var(--f-ui);font-style:normal;letter-spacing:.18em;text-transform:uppercase;color:var(--mu);text-align:right}
+/* l'idrometro: i numeri del forum come segni di piena */
+.cs-gauge{display:flex;justify-content:center;flex-wrap:wrap;margin:56px auto 0;max-width:860px}
+.cs-gauge span{position:relative;flex:1 1 160px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px 18px 16px}
+.cs-gauge span+span::before{content:"";position:absolute;left:0;top:0;bottom:0;width:12px;background:repeating-linear-gradient(180deg,var(--ln3) 0 1px,transparent 1px 8px) 0 0/6px 100% no-repeat,repeating-linear-gradient(180deg,var(--ln3) 0 1px,transparent 1px 32px) 0 0/12px 100% no-repeat}
+.cs-gauge b{font:400 60px/.9 var(--f-cap);color:var(--hd);text-shadow:var(--glow)}
+.cs-gauge small{font:600 9.5px/1 var(--f-ui);letter-spacing:.3em;text-transform:uppercase;color:var(--water)}
+/* il porto: chi e' in acqua adesso, ognuno con la sua vela */
+.cs-harbor{max-width:860px;margin:48px auto 0;padding-top:22px;border-top:1px solid var(--ln)}
+.cs-harbor-h{display:flex;justify-content:space-between;align-items:baseline}
+.cs-harbor-h small{font:600 9.5px/1 var(--f-ui);letter-spacing:.3em;text-transform:uppercase;color:var(--mu)}
+.cs-harbor-h a{font:600 9.5px/1 var(--f-ui);letter-spacing:.18em;text-transform:uppercase;color:var(--tx2)!important}
+.cs-boats{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:16px 26px;margin-top:20px;padding:6px 0 26px;
+  background:var(--stave2);-webkit-mask:none}
+.cs-boats::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;background:var(--stave);-webkit-mask:var(--sv-stave-acqua) repeat-x 0 50%/160px 22px,linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect;opacity:.7}
+.cs-boats{background:none}
+.cs-boat{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--hd)!important;animation:csBob 4s ease-in-out infinite}
+.cs-boat:nth-child(2n){animation-delay:-1.3s} .cs-boat:nth-child(3n){animation-delay:-2.6s}
+.cs-boat i{width:30px;height:25px;background:currentColor;-webkit-mask:var(--sv-boat) no-repeat center/contain}
+.cs-boat span{font:600 10.5px/1 var(--f-ui);letter-spacing:.16em;text-transform:uppercase}
+.cs-boat:hover{color:var(--water)!important}
+@keyframes csBob{50%{transform:translateY(-4px) rotate(-1.5deg)}}
+html.cs-lite .cs-boat{animation:none}
+.cs-boats-empty{font:italic 400 15px/1 var(--f-rd);color:var(--mu)}
+.cs-harbor-n{margin:16px 0 0;font:italic 400 14.5px/1.4 var(--f-rd);color:var(--tx2)}
+.cs-sea-foot{display:flex;justify-content:center;flex-wrap:wrap;gap:16px 60px;margin-top:40px}
+.cs-sea-foot span{display:flex;flex-direction:column;align-items:center;gap:6px}
+.cs-sea-foot small{font:600 9px/1 var(--f-ui);letter-spacing:.28em;text-transform:uppercase;color:var(--mu)}
+.cs-sea-foot a, .cs-sea-foot b{font:400 24px/1 var(--f-bl);color:var(--hd)!important}
+.cs-sea-foot em{font:italic 400 13.5px/1 var(--f-rd);color:var(--tx2)}
+
+/* ---------- 18.6 sui telefoni: il fiume va sul bordo, gli approdi a destra ---------- */
+@media (max-width:900px){
+  .cs-velo{padding:0 18px}
+  .cs-src{grid-template-columns:1fr;gap:44px;padding:60px 0 130px}
+  .cs-src-col+.cs-src-col::before{left:20%;right:20%;top:-22px;bottom:auto;width:auto;height:1px}
+  .cs-reach-river, .cs-spring{left:22px}
+  .cs-lands{grid-template-columns:1fr;column-gap:0;padding-left:52px}
+  .cs-land.is-l, .cs-land.is-r{grid-column:1;grid-template-columns:110px minmax(0,1fr);text-align:left;margin:0 0 40px}
+  .cs-land.is-l .cs-land-win{order:0}
+  .cs-land-win{height:160px}
+  .cs-land.is-l .cs-land-pier, .cs-land.is-r .cs-land-pier{left:-30px;right:auto;width:30px;background:linear-gradient(270deg,var(--ln3),var(--stave))}
+  .cs-land.is-l .cs-land-pier::after, .cs-land.is-r .cs-land-pier::after{left:-6px;right:auto}
+  .cs-land.is-l .cs-land-n{flex-direction:row}
+  .cs-land.is-l .cs-land-subs{justify-content:flex-start}
+  .cs-land.is-l .cs-land-last{align-items:flex-start}
+  .cs-cross{padding-top:80px}
+  .cs-bridge{top:88px;height:150px}
+  .cs-gauge b{font-size:44px}
+}
+
+/* ---------- 18.7 le pagine interne: niente colonna incorniciata, il fiume scorre a sinistra ---------- */
+html.cs-skin:not(.cs-home) .container{max-width:1100px!important;background:none!important;box-shadow:none!important}
+html.cs-skin:not(.cs-home) .container::before{display:none!important}
+html.cs-skin{--river:linear-gradient(180deg,transparent,color-mix(in srgb,var(--water) 70%,transparent) 160px,var(--water) 50%,color-mix(in srgb,var(--water) 70%,transparent) calc(100% - 160px),transparent)}
+html[data-zone=ferro]{--river:linear-gradient(180deg,transparent,#56636b 160px,#8d9ca5 50%,#56636b calc(100% - 160px),transparent)}
+html[data-zone=grigio]{--river:repeating-linear-gradient(180deg,#5e5e5e 0 9px,transparent 9px 17px)}
+.cs-page-river{position:absolute;z-index:0;left:-46px;top:0;bottom:0;width:2px;background:var(--river);pointer-events:none;overflow:hidden}
+.cs-page-river::after{content:"";position:absolute;left:0;right:0;top:-400px;bottom:0;background:repeating-linear-gradient(180deg,transparent 0 300px,rgba(255,255,255,.7) 350px,transparent 400px);animation:csDownR 5s linear infinite;will-change:transform}
+html[data-zone=grigio] .cs-page-river::after, html.cs-lite .cs-page-river::after{display:none}
+html[data-zone=fascino] .cs-page-river{width:27px;left:-58px;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--note) 50%,transparent) 0 1px,transparent 1px 6.5px);-webkit-mask:linear-gradient(180deg,transparent,#000 160px,#000 calc(100% - 160px),transparent)}
+/* i segni sul fiume: un pontile e un nodo (chiodo, goccia, nota o rombo, secondo il luogo) */
+html.cs-has-river li.post, html.cs-has-river #forum .big_list>li.cs-topic, html.cs-has-river .cs-soglia{position:relative;overflow:visible!important}
+html.cs-has-river li.post>.anchor, html.cs-has-river #forum .big_list>li.cs-topic::before, html.cs-has-river .cs-soglia>.cs-sg-deco::before{content:"";position:absolute;z-index:3;display:block;top:42px;left:var(--rx,-46px);right:auto;width:calc(var(--rx,-46px) * -1);height:1px;background:linear-gradient(90deg,var(--stave),var(--ln2));pointer-events:none}
+html.cs-has-river #forum .big_list>li.cs-topic::before{top:50%}
+html.cs-has-river .cs-soglia>.cs-sg-deco{overflow:visible}
+html.cs-has-river .cs-soglia>.cs-sg-deco::before{top:110px}
+html.cs-has-river li.post::after, html.cs-has-river #forum .big_list>li.cs-topic::after, html.cs-has-river .cs-soglia::after{content:"";position:absolute;z-index:4;top:36px;left:var(--rx,-46px);width:13px;height:13px;transform:translateX(-50%);pointer-events:none;
+  background:var(--water);-webkit-mask:var(--sv-drop) no-repeat center/9px 12px;filter:drop-shadow(0 0 6px var(--water))}
+html.cs-has-river #forum .big_list>li.cs-topic::after{top:calc(50% - 6px)}
+html.cs-has-river .cs-soglia::after{top:104px;width:18px;height:18px;-webkit-mask-size:12px 16px}
+html[data-zone=ferro].cs-has-river li.post::after, html[data-zone=ferro].cs-has-river #forum .big_list>li.cs-topic::after, html[data-zone=ferro].cs-has-river .cs-soglia::after{-webkit-mask:none!important;width:11px!important;height:11px!important;border-radius:50%!important;background:radial-gradient(circle at 35% 35%,#e3e9ec,#6c777e 60%,#2b3135)!important;filter:none!important}
+html[data-zone=fascino].cs-has-river li.post::after, html[data-zone=fascino].cs-has-river #forum .big_list>li.cs-topic::after, html[data-zone=fascino].cs-has-river .cs-soglia::after{background:var(--note)!important;-webkit-mask:var(--sv-head) no-repeat center/13px 10px!important;filter:drop-shadow(0 0 6px var(--note))!important}
+html[data-zone=grigio].cs-has-river li.post::after, html[data-zone=grigio].cs-has-river #forum .big_list>li.cs-topic::after, html[data-zone=grigio].cs-has-river .cs-soglia::after{-webkit-mask:none!important;width:9px!important;height:9px!important;background:none!important;border:1px solid #777!important;transform:translateX(-50%) rotate(45deg)!important;filter:none!important}
+html.cs-has-river li.post>.anchor{overflow:visible;margin:0!important;padding:0!important}
+html.cs-has-river li.post>.anchor a{position:absolute}
+@media (max-width:1240px){ .cs-page-river, html.cs-has-river li.post::after, html.cs-has-river #forum .big_list>li.cs-topic::after, html.cs-has-river .cs-soglia::after, html.cs-has-river li.post>.anchor, html.cs-has-river #forum .big_list>li.cs-topic::before, html.cs-has-river .cs-soglia>.cs-sg-deco::before{display:none!important} }
+/* il fondo pagina: niente riquadro, una fascia che continua il fiume */
+html.cs-skin .cs-foot{position:relative;isolation:isolate;background:none!important;box-shadow:none!important;border:0!important}
+html.cs-has-velo .cs-foot{margin-top:0!important}
+html.cs-has-velo .cs-foot::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);background:linear-gradient(180deg,rgba(20,27,30,.97),rgba(10,12,13,.98))}
+html.cs-light.cs-has-velo .cs-foot::before{background:linear-gradient(180deg,rgba(218,227,229,.98),rgba(232,234,234,.98))}
+/* l'Impero: finestre squadrate anche lungo il fiume */
+.cs-land[data-realm=ferro] .cs-land-win .cs-arch-frame, .cs-land[data-realm=ferro] .cs-land-win .cs-arch-pic{border-radius:0!important}
