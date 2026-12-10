@@ -1588,3 +1588,20 @@ html.cs-skin li.post .Break{clear:both;height:0;overflow:hidden;font-size:0;line
 html.cs-skin li.post .title2.bottom .rt{gap:4px}
 .cs-strip-v span{text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 14px rgba(0,0,0,.8)}
 html.cs-light .cs-strip-v span{text-shadow:0 1px 3px rgba(255,255,255,.95),0 0 14px rgba(255,255,255,.85)}
+/* i titoletti dei moduli (oggetto, messaggio...): tra due pezzi di pentagramma */
+html.cs-skin h3.sunbar::before, html.cs-skin h3.sunbar::after{width:110px!important;height:18px!important;vertical-align:middle;background:var(--stave)!important;border:0!important;
+  -webkit-mask:var(--sv-stave-acqua) repeat-x 0 50%/160px 18px,linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+html.cs-skin #poll img, html.cs-skin #ADDCRON img{display:none!important}
+html.cs-skin #poll, html.cs-skin #ADDCRON{display:inline-flex;align-items:center;gap:7px;margin-right:16px;font:600 10px/1 var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--tx2)!important}
+html.cs-skin #poll::before, html.cs-skin #ADDCRON::before{content:"";width:6px;height:8px;background:var(--water);-webkit-mask:var(--sv-drop) no-repeat center/contain}
+html.cs-skin #poll:hover, html.cs-skin #ADDCRON:hover{color:var(--hi)!important}
+/* il ritratto nel profilo: ad arco, come nei messaggi */
+html.cs-skin .profile .left .avatar{display:block;width:210px;max-width:100%;padding:8px;margin:0 auto;border-radius:9999px 9999px 0 0;background:#060606;box-shadow:0 0 0 1px var(--ln2),0 18px 34px -20px rgba(0,0,0,.9)}
+html.cs-light .profile .left .avatar{background:#f4f3f0}
+html.cs-skin .profile .left .avatar img{display:block;width:100%!important;height:auto!important;max-width:none!important;aspect-ratio:5/8;object-fit:cover;border:0!important;border-radius:9999px 9999px 0 0;margin:0!important;padding:0!important;box-shadow:none!important}
+/* il messenger: le buste diventano teste di nota (piena = da leggere) */
+html.cs-skin .big_list>li.row-mp>.aa{display:grid!important;place-items:center}
+html.cs-skin .big_list>li.row-mp>.aa img{display:none!important}
+html.cs-skin .big_list>li.row-mp>.aa::before{content:"";width:13px;height:10px;background:var(--ln3);-webkit-mask:var(--sv-headv) no-repeat center/contain}
+html.cs-skin .big_list>li.row-mp.on>.aa::before, html.cs-skin .big_list>li.row-mp.new>.aa::before{background:var(--note);-webkit-mask-image:var(--sv-head);filter:drop-shadow(0 0 6px var(--note))}
+html.cs-skin ul.nav img{display:none!important}

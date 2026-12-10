@@ -346,7 +346,7 @@ var CS_CANTI = {
     search: ["Getta la rete nella corrente:", "qualcosa torner\u00e0 a galla."],
     msg: ["Le lettere viaggiano sull'acqua", "e arrivano sempre bagnate."],
     usercp: ["Accorda il tuo strumento", "prima di suonare."],
-    closed: ["Le porte sono chiuse,", "ma l'acqua continua a cantare."]
+    closed: ["Chi bussa troppo presto", "sente solo l'acqua che cade."]
   }
 };
 

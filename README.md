@@ -9,15 +9,24 @@ il tempo si e' fermato. L'unica porta tra nord e sud e' Cascadia, la citta' sull
 Anno 112 del Patto (l'anno segue il calendario: il 2027 sara' il 113). Sistema: Forged in the Dark, da costruire.
 Ispirazioni: ACOTAR, Fourth Wing, Grishaverse, The Witcher, La Ruota del Tempo, Cronache del ghiaccio e del fuoco, Avatar.
 
-## L'identita'
+## L'identita': il Canto delle Acque
 
-Notte d'inchiostro, foto in bianco e nero, titoli gotici con l'alone, la cenere che cade; il colore passa solo dalle
-finestre. Il segno di Cascadia e' l'arco: tre archi nell'ingresso (le Corti a sinistra, la citta' nel mezzo, l'Impero a
-destra), una porta ad arco per ogni barra-titolo e divisore (con il colore della categoria sul bordo), una lunetta sui
-riquadri dell'Atlante, una finestra ad arco in ogni scheda. La homepage e' un trittico: le quattro Corti, la citta', i
-quattro regni. Il menu di ForumFree vive nel pannello a sinistra e apre finestre di opzioni; l'Atlante e' una finestra
-alta quanto lo schermo. La parola "atlante" e' una finestra sulla cascata a colori.
-UnifrakturMaguntia per i titoli, EB Garamond per le intestazioni, Open Sans per il resto.
+Notte d'inchiostro (o giorno di carta), foto in bianco e nero, titoli gotici; il colore passa solo dalle finestre.
+L'ingresso resta quello dei tre archi (le Corti a sinistra, la citta' nel mezzo, l'Impero a destra).
+La firma di Cascadia e' il **pentagramma d'acqua**: cinque righe che ondeggiano e su cui si appoggia ogni titolo.
+Ogni luogo ha il suo materiale:
+- **la citta'**: l'acqua, righe che scorrono, cerchi, titoli d'argento;
+- **l'Impero**: l'acciaio, corde tese con i piroli, targhe inchiodate, finestre squadrate;
+- **le Corti**: il canto e le corone, note del colore della stagione, rametti, corona sopra il titolo;
+- **il grigio**: l'acqua ferma, righe spezzate, crepe.
+I **ritornelli** sono versi originali (in `CS_CANTI`): uno per categoria, uno per sezione, uno per le pagine di servizio.
+I bottoni sono lame d'acciaio, i campi pozzi d'acqua scura, le spunte gocce; le discussioni non lette sono teste di nota
+piene. Il rail e' un'arpa: le sue corde vibrano al passaggio. Il **suono** (acqua e arpa) e' generato nel browser,
+nessun file audio, ed e' spento finche' non lo si accende dal rail.
+La homepage e' un trittico: le quattro Corti, la citta', i quattro regni. Le sezioni di gioco sono porte ad arco;
+dentro ogni sezione c'e' la soglia con la sua finestra. L'Atlante e' un libro a due pagine con i capitoli a finestre.
+Le forme (pentagrammi, note, corone, gocce, piroli) stanno in `tools/svgs.py` e diventano maschere SVG nel CSS.
+UnifrakturMaguntia per i titoli, EB Garamond per le intestazioni e i testi, Open Sans per il resto.
 Foto da Unsplash (licenza Unsplash). Niente e' copiato da altri siti.
 
 ## I file
