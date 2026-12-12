@@ -1824,3 +1824,10 @@ html.um-candele .um-arc-w{border-color:rgba(20,40,42,.35);-webkit-box-reflect:be
 html.um-candele .um-arcs-sea i{filter:none;opacity:.28}
 html.um-candele .um-arcs-sea::before{background:linear-gradient(90deg,transparent,rgba(43,111,117,.6),transparent)}
 html.um-candele .um-arc-t small{color:#9fd3d6}
+
+/* i titoli delle tabelle di ForumFree: come i titoli del resto (Playfair pieno, maiuscolo, ombra d'acqua) */
+html.um-on .mtitle, html.um-on .mback h1, html.um-on .mback h2{font:900 22px/1.15 var(--f-ti)!important;font-style:normal!important;letter-spacing:.01em!important;text-transform:uppercase!important;text-shadow:var(--sh-s)}
+html.um-on .send .mback .mtitle span{text-shadow:none}
+/* il pannello dei menu: niente barre di scorrimento per l'emblema in filigrana */
+.um-pop-card{overflow-x:hidden!important}
+.um-pop-ghost{right:0!important;bottom:0!important;width:190px!important;height:190px!important}
