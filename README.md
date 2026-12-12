@@ -1,62 +1,60 @@
-# Cascadia GDR
+# Cascadia · la città delle cento cascate
 
-Skin, script e concept di **Cascadia GDR**, gioco di ruolo play by forum fantasy medievale originale su ForumFree:
-[cascadiaprove.forumfree.it](https://cascadiaprove.forumfree.it). Codice di Skylark, tutti i diritti riservati.
+Skin, motore e manuale del forum **Cascadia** su ForumFree: [cascadiaprove.forumfree.it](https://cascadiaprove.forumfree.it).
+Gioco di ruolo play by forum in un mondo originale: a nord l'Impero del Ferro, a sud il Reame delle Stagioni,
+in mezzo la Stagione Morta, e sul fiume Velo una sola città sull'acqua. *Tra il ferro e il fascino, una città sull'acqua.*
+Codice di Skylark. Il forum carica i file da qui tramite jsDelivr, sempre con il codice di un commit preciso.
 
-A nord l'Impero del Ferro (quattro regni di uomini: Valdemora, Corvalle, Marenzia, Lisarna), a sud il Reame delle
-Stagioni (quattro Corti di fate: Primavera, Estate, Autunno, Inverno), in mezzo la Stagione Morta, una terra grigia dove
-il tempo si e' fermato. L'unica porta tra nord e sud e' Cascadia, la citta' sulle cento cascate del fiume Velo.
-Anno 112 del Patto (l'anno segue il calendario: il 2027 sara' il 113). Sistema: Forged in the Dark, da costruire.
-Ispirazioni: ACOTAR, Fourth Wing, Grishaverse, The Witcher, La Ruota del Tempo, Cronache del ghiaccio e del fuoco, Avatar.
+## L'impaginazione
 
-## L'identita': il Canto delle Acque
+La stessa di *Oltre la Foschia* (il modello), delle *Cronache dei Sette Regni*, di *Prythian* e di *Lilac & Gooseberries*
+(il motore è un fork di quello di Lilac & Gooseberries): colonna di icone a sinistra, barra piatta con la ricerca (Ctrl K),
+copertina a tutto schermo, striscia a sei colonne, capitoli con il capolettera, schede delle sezioni con la foto,
+mosaici dei luoghi con gli effetti sulle immagini, testate delle sezioni con il pannello informativo,
+giocate con il ritratto incorniciato, il manuale come un libro (l'Atlante).
 
-Notte d'inchiostro (o giorno di carta), foto in bianco e nero, titoli gotici; il colore passa solo dalle finestre.
-L'ingresso resta quello dei tre archi (le Corti a sinistra, la citta' nel mezzo, l'Impero a destra).
-La firma di Cascadia e' il **pentagramma d'acqua**: cinque righe che ondeggiano e su cui si appoggia ogni titolo.
-Ogni luogo ha il suo materiale:
-- **la citta'**: l'acqua, righe che scorrono, cerchi, titoli d'argento;
-- **l'Impero**: l'acciaio, corde tese con i piroli, targhe inchiodate, finestre squadrate;
-- **le Corti**: il canto e le corone, note del colore della stagione, rametti, corona sopra il titolo;
-- **il grigio**: l'acqua ferma, righe spezzate, crepe.
-I **ritornelli** sono versi originali (in `CS_CANTI`): uno per categoria, uno per sezione, uno per le pagine di servizio.
-I bottoni sono lame d'acciaio, i campi pozzi d'acqua scura, le spunte gocce; le discussioni non lette sono teste di nota
-piene. Il rail e' un'arpa: le sue corde vibrano al passaggio. Il **suono** (acqua e arpa) e' generato nel browser,
-nessun file audio, ed e' spento finche' non lo si accende dal rail.
-La homepage e' un trittico: le quattro Corti, la citta', i quattro regni. Le sezioni di gioco sono porte ad arco;
-dentro ogni sezione c'e' la soglia con la sua finestra. L'Atlante e' un libro a due pagine con i capitoli a finestre.
-Le forme (pentagrammi, note, corone, gocce, piroli) stanno in `tools/svgs.py` e diventano maschere SVG nel CSS.
-UnifrakturMaguntia per i titoli, EB Garamond per le intestazioni e i testi, Open Sans per il resto.
-Foto da Unsplash (licenza Unsplash). Niente e' copiato da altri siti.
+## La parte di Cascadia
+
+- **Colori**: nero d'acqua e un verde d'acqua per ciò che è vivo (tema scuro), schiuma chiara (tema chiaro).
+  Ogni regno ha la sua materia, solo nei dettagli: **ferro** (gli uomini), **acqua** (la città), **fascino** (le Corti), **grigio** (la Stagione Morta).
+- **Caratteri**: Playfair Display per i titoli, EB Garamond per leggere, IBM Plex Mono per le etichette,
+  UnifrakturMaguntia per il nome e i capilettera.
+- **L'ingresso**: tre archi sull'acqua (le Corti, la città, l'Impero), con i riflessi e le onde; passandoci sopra l'arpa suona la sua nota.
+- **Onde, note, canti**: righe d'onda al posto delle righe dritte, pentagrammi, tre note (ferro, acqua, fascino) in ogni capitolo,
+  un verso per ogni luogo.
+- **Effetti sulle immagini** (come in Lilac & Gooseberries): spruzzi delle cascate, pioggia, neve, cenere, scintille delle forge,
+  lanterne, petali, pulviscolo d'oro, foglie, bolle, nebbia e la pioggia sospesa del grigio. I luoghi all'aperto seguono il cielo di oggi.
+- **Il tasto degli effetti** e **il tasto del suono** nella colonna a sinistra: l'acqua e un'arpa in re minore, fatte nel browser, spente finché non le accendi.
+- **La prima pagina**: il livello del Velo (sale con le giocate della settimana), la Corona e il prossimo Passaggio, la bacheca,
+  le ultime giocate, chi c'è, una voce dai ponti; la Ruota delle Corti con gli orologi della trama; lo stato della città
+  (chi c'è, i personaggi per origine, le cifre) e i forum partner.
 
 ## I file
 
 | File | Che cosa fa |
 | --- | --- |
-| `cs-boot.js` | Si carica per primo: tema (notte predefinita, giorno a scelta) e stagione vera. |
-| `cs.css` | Tutta la grafica: rail, barra utente, ingresso ad arco, pannello d'apertura, sezioni a schede, discussioni, moduli, Ruota, Atlante, mappa. |
-| `cs.js` | I testi del mondo (`CS_MONDO`, `CS_ATLANTE`, `CS_PHOTO`) e lo script: rail, ingresso, pannello (almanacco, orologi, Corti), sezioni a schede, segnalibro, Atlante con mappa e Ruota delle Stagioni, Ruota (menu), porte chiuse. Con `localStorage cs:dev=1` si ferma, per provare una copia nuova. |
-| `forumfree/1-in-cima.html` | Riquadro HTML "in cima": carica i file del commit. |
-| `forumfree/3-homepage.html` | Riquadro "homepage": `<div id="cs-home">`, il pannello d'apertura lo disegna lo script. |
-| `forumfree/2-sotto-il-logo.html`, `4-in-fondo.html` | Vuoti. |
-| `forumfree/colori-e-stili.css` | Base di emergenza in Colori e stili. |
+| `cs-boot.js` | Si carica per primo: tema, ora del giorno, effetti spenti se spenti, porte chiuse per chi non ha un account. |
+| `cs.css` | Tutta la grafica. |
+| `cs.js` | Tutto il resto: prima pagina, sezioni, schede, giocate, l'Atlante, effetti e suono. |
+| `src/` | I sorgenti di `cs.js` (file numerati) e di `cs.css` (`src/css/`). |
+| `content/atlante.md` | Il manuale: diventa l'Atlante (libro dentro la sezione e finestra apribile da ovunque). |
+| `tools/build.py` | `python3 tools/build.py <commit>` rifà `cs.js`, `cs.css`, `cs-boot.js` e i riquadri con il commit giusto. |
+| `tools/sezioni.json` | Gli id delle sezioni di ForumFree, per nome. |
+| `forumfree/` | I riquadri HTML ("in cima", "homepage") e la base di "Colori e stili". |
 
-## Chi vede il sito
+## Come si aggiorna
 
-Le sezioni sono invisibili e chiuse a tutti tranne lo staff. La homepage mostra il concept solo agli amministratori e
-ai nick in `CS_CONF.vedono` (in `cs.js`); tutti gli altri vedono "Le porte sono chiuse".
+1. Cambiare i sorgenti, poi `python3 tools/build.py` e caricare `cs.js`, `cs.css`, `cs-boot.js` qui.
+2. Copiare il codice del nuovo commit nel riquadro "in cima" di ForumFree (Codice HTML), al posto di quello vecchio: compare tre volte.
+3. I testi della prima pagina (annunci, voci, orologi della trama, banner) si cambiano nel riquadro homepage, senza toccare il codice.
 
-## Aggiornare
+## Le porte chiuse
 
-1. Cambiare i file in GitHub (o rigenerarli con `tools/build.py`).
-2. Copiare il codice del nuovo commit nel riquadro "in cima" (tre volte), oppure incollare `forumfree/1-in-cima.html`.
+Finché lo staff non decide altrimenti, il forum lo vedono solo gli amministratori e i nick in `VEDONO` (`src/02-config.js`):
+tutti gli altri, ospiti compresi, trovano le porte chiuse. I riquadri visibili agli ospiti non contengono mai link alle sezioni.
 
-La vecchia skin di prova del forum (tentativiwheeloftime) e' conservata, spenta, in fondo a Colori e stili.
+## Regole
 
-
-## Bozze e pagine di ForumFree
-
-- Il riquadro **bozze** (solo admin) mette a confronto le varianti della fascia "atlante" e delle barre; la scelta resta salvata nel browser.
-- `cs.css` veste anche le pagine di ForumFree: profilo, messenger, pannello di controllo, lista utenti, utenti online, ricerca, editor e risposta rapida.
-- Le pagine d'errore di ForumFree non caricano i riquadri HTML: per quelle vale `forumfree/colori-e-stili.css`, da incollare in "Colori e stili".
-- Chi non e' ammesso vede le porte chiuse su ogni pagina, non solo in homepage.
+- Solo codice: niente immagini o file pesanti. Foto da Unsplash (licenza Unsplash), caricate dal loro sito.
+- Niente password, chiavi o dati privati: il progetto è pubblico.
+- Le pubblicità e i crediti di ForumFree non vengono toccati.
