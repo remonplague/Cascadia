@@ -314,6 +314,14 @@
     chiacchiere: ["Fuori dal gioco", "l'acqua scorre lo stesso."],
     alleanze: ["Due rive e un ponte:", "cos\xec si fanno le alleanze."],
     topic: ["Ogni storia \xe8 una corrente:", "chi scrive dopo, rema con te."],
+    schedario: ["Ogni nome scritto qui", "\xe8 una nota nuova nel canto."],
+    send: ["Intingi la penna nell'acqua,", "scrivi prima che la corrente cambi."],
+    profile: ["Un nome, un volto, una voce:", "il resto lo dir\xe0 la storia."],
+    members: ["Ogni voce del coro", "ha un posto sulla riva."],
+    online: ["Chi \xe8 sveglio stanotte", "ascolta le cascate con te."],
+    search: ["Getta la rete nella corrente:", "qualcosa torner\xe0 a galla."],
+    msg: ["Le lettere viaggiano sull'acqua", "e arrivano sempre bagnate."],
+    usercp: ["Accorda il tuo strumento", "prima di suonare."],
     closed: ["Chi bussa troppo presto", "sente solo l'acqua che cade."]
   };
   var DETTI = [
@@ -360,6 +368,8 @@
   var FORUM_CID = "1087232";
   /* chi vede il forum oltre agli amministratori (nick esatti): tutti gli altri trovano le porte chiuse */
   var VEDONO = ["Skylark"];
+  /* i forum alleati: { nome, link, banner } (si possono aggiungere anche dal riquadro homepage con data-banner) */
+  var PARTNERS = [];
 
   var PH = {
     bacheca: ufoto("1566232137428-27dd00f5c6bd", 600), atlante: ufoto("1697029749544-ffa7f15f9dd0", 600), alleanze: ufoto(PHID.ponti, 600),
@@ -419,6 +429,20 @@
 
   /* ---------- icone: disegnate per Cascadia, tratto sottile, con l'acqua dentro ---------- */
   var IC = {
+    user: '<circle cx="12" cy="8" r="3.8"/><path d="M4.6 20.5c.6-3.9 3.4-6 7.4-6s6.8 2.1 7.4 6"/>',
+    text: '<path d="M5 6.5V5h14v1.5M12 5v14M9 19h6"/>',
+    shield: '<path d="M12 3l8 3v6c0 5-3.5 8.2-8 9-4.5-.8-8-4-8-9V6Z"/><path d="M12 3v18M4.2 11.5h15.6"/>',
+    edit: '<path d="M4 20h4L19 9l-4-4L4 16Z"/><path d="m13.4 6.6 4 4"/>',
+    out: '<path d="M14.5 4H19v16h-4.5"/><path d="M10 16.5 14.5 12 10 7.5M14.5 12H3.5"/>',
+    img: '<rect x="3.5" y="4.5" width="17" height="15" rx="1"/><circle cx="9" cy="10" r="2"/><path d="m20.5 16-5-5-9 8.5"/>',
+    gear: '<circle cx="12" cy="12" r="3.1"/><circle cx="12" cy="12" r="6.4"/><path d="M12 2.6v3M12 18.4v3M2.6 12h3M18.4 12h3M5.4 5.4l2.1 2.1M16.5 16.5l2.1 2.1M5.4 18.6l2.1-2.1M16.5 7.5l2.1-2.1"/>',
+    flame: '<path d="M12 2.5c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5Z"/>',
+    folder: '<path d="M3.5 6.5h6l2 2h9v11h-17Z"/>',
+    lock: '<rect x="5" y="11" width="14" height="9.5" rx="1"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11M12 14.5V17"/>',
+    trash: '<path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 10.5v6M14 10.5v6"/>',
+    globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.2 3.8 8.5s-1.2 6.1-3.8 8.5M12 3.5C9.4 5.9 8.2 8.7 8.2 12s1.2 6.1 3.8 8.5"/>',
+    check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+    boat: '<path d="M3 15.5h18l-2.6 4H5.6Z"/><path d="M12 15.5V4M12 5l6 9h-6M12 7l-4.6 6.5H12"/>',
     home: '<path d="M6 16.5V10a6 6 0 0 1 12 0v6.5"/><path d="M10 16.5v-4.2a2 2 0 0 1 4 0v4.2"/><path d="M2.8 20c1.6-1.1 3-1.1 4.6 0s3 1.1 4.6 0 3-1.1 4.6 0 3 1.1 4.6 0"/>',
     book: '<path d="M12 6.6C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.6 2-1.6 5-2.1 8.5-1.6V5C17 4.5 14 5 12 6.6Z"/><path d="M12 6.6v13"/><path d="M5.6 10c.9-.6 1.9-.6 2.8 0M15.6 10c.9-.6 1.9-.6 2.8 0M5.6 13.2c.9-.6 1.9-.6 2.8 0M15.6 13.2c.9-.6 1.9-.6 2.8 0"/>',
     map: '<path d="M3.5 6.5 9 4l6 2.5 5.5-2.5v13L15 19.5 9 17l-5.5 2.5Z"/><path d="M5.8 8.6c2.2 1.2.8 3.4 3 4.8s3.8-.2 5 1.8.6 2.8 1.6 3.6"/>',
@@ -1052,6 +1076,10 @@
       "<b>" + esc(r.b) + "</b><small>" + (on ? "tiene la Corona" : esc(r.mesi.split(",")[0]) + "\u2026") + "</small></a>";
   }
 
+  /* i disegni delle tavole: le cascate sotto i tre archi, e una barca a vela */
+  var CASCATE = '<svg viewBox="0 0 132 96" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M30 58V40a9 9 0 0 1 18 0v18M84 58V40a9 9 0 0 1 18 0v18M52 58V30a14 14 0 0 1 28 0v28" stroke-width="1.3"/><path d="M58 34v22M66 28v28M74 34v22" stroke-width=".8" stroke-dasharray="2 2.6"/><path d="M22 58h88" stroke-width="1"/><path d="M8 68c9-5 18-5 27 0s18 5 27 0 18-5 27 0 18 5 27 0 9-3 10-2" stroke-width="1.2"/><path d="M20 78c8-4 16-4 24 0s16 4 24 0 16-4 24 0 16 4 22 0" stroke-width=".9"/><path d="M38 88c7-3 14-3 21 0s14 3 21 0 14-3 18 0" stroke-width=".7" stroke-dasharray="2 3"/><path d="M66 9c1.6 2.2 2.6 3.5 2.6 4.7a2.6 2.6 0 0 1-5.2 0c0-1.2 1-2.5 2.6-4.7Z" stroke-width="1"/></g></svg>';
+  var BARCA = '<svg viewBox="0 0 40 36" aria-hidden="true"><path class="um-b-h" d="M4 25h32l-5 7H9Z"/><path class="um-b-s" d="M19 4v19H8Z"/><path class="um-b-s2" d="M21 7l10 16H21Z"/><path class="um-b-m" d="M20 2v23"/></svg>';
+
   function homePage() {
     if (!/(^|\s)board(\s|$)/.test(d.body.id + " " + d.body.className) && !$("ul.board")) return;
     if (location.search && !/^\?(?:$|act=idx)/.test(location.search)) return;
@@ -1108,7 +1136,7 @@
 
     var vis = CATS.map(function (c) { return c.ids.filter(has); });
     var n = 0, ROM = ["I", "II", "III", "IV", "V", "VI", "VII"], out = "", ix = 0;
-    function cap(c, body, sub) { return '<section class="um-cap um-cap-' + CATS[c].k + '" id="um-s' + (++n) + '">' + chapter(ROM[n - 1], CATS[c].n, sub || CATS[c].sub, statLine(vis[c], F), ROM[n - 1]) + verso(CANTI[CATS[c].k], "um-ch-v") + body + "</section>"; }
+    function cap(c, body, sub) { return '<section class="um-cap um-cap-' + CATS[c].k + '" id="um-s' + (++n) + '">' + chapter(ROM[n - 1], CATS[c].n, sub || CATS[c].sub, "", ROM[n - 1]) + verso(CANTI[CATS[c].k], "um-ch-v") + body + "</section>"; }
     function card(k, i) {
       var s = SEC[k], o = F[s.id];
       return '<article class="um-cd' + (o.fresh ? " um-fresh" : "") + '"><a class="um-cd-img" href="' + o.href + '" style="--img:url(\'' + s.img + '\')"><em class="um-no">' + ("0" + i).slice(-2) + "</em>" + icon(s.ic, "um-cd-ic") + "</a>" +
@@ -1161,22 +1189,25 @@
     if (vis[6].length) out += cap(6, '<div class="um-cards um-cards-' + Math.min(4, vis[6].length) + '">' + vis[6].map(function (k) { return card(k, ++ix); }).join("") + "</div>");
     if (!vis[2].length && !vis[3].length && !vis[4].length) out += '<section class="um-closed"><h3>Le porte sono chiuse</h3><p>La citt\xe0 si sta preparando. I ponti si abbasseranno presto.</p></section>';
 
-    /* lo stato della citta': chi c'e', i personaggi per origine, le cifre (al posto del riquadro statistiche di ForumFree) */
-    var leg = ST.legend.map(function (l) { return "<span><b>" + esc(l[0]) + "</b> " + esc(l[1]) + "</span>"; }).join("");
-    var stato = '<section class="um-stato" id="um-s' + (++n) + '"><header><p class="um-k">Il registro delle cascate</p><h2>Lo stato della citt\xe0</h2>' + stave("um-stato-st") + "</header><div class=\"um-stato-g\">" +
-      '<div class="um-stato-c"><p class="um-k"><b>\u25a0</b> Sull\'acqua adesso</p>' +
-      (online ? '<p class="um-stato-on">' + ST.online.map(function (u) { return '<a href="' + esc(u.href) + '"><i class="um-live"></i>' + esc(u.n) + "</a>"; }).join("") + "</p>" : '<p class="um-it">Nessuno sui ponti, per ora.</p>') +
-      (leg ? '<p class="um-stato-leg">' + leg + "</p>" : "") +
-      '<p class="um-k um-stato-k2">' + icon("spark") + " L'ultimo arrivato</p>" + (ST.last ? '<a class="um-stato-last" href="' + esc(ST.last.href) + '"><b>' + esc(ST.last.n) + "</b><small>benvenuto a Cascadia</small></a>" : '<p class="um-it">Ancora nessuno.</p>') +
-      '<div class="um-stato-pg" data-um-lastpg></div></div>' +
-      '<div class="um-stato-c"><p class="um-k"><b>\u25a0</b> Personaggi per origine</p><div class="um-bars" data-um-bars>' + PATRIE.map(function (p) { return '<div class="um-obar um-obar-' + p.m + '" data-pk="' + p.k + '" style="--c:' + p.c + '">' + icon(MAT[p.m].ic) + "<span>" + esc(p.n) + "</span><i><b style=\"width:0\"></b></i><em>0</em></div>"; }).join("") + "</div></div>" +
-      '<div class="um-stato-c"><p class="um-k"><b>\u25a0</b> Le cifre</p><div class="um-cifre">' +
-      [[/utent|iscritt/i, "iscritti"], [/discuss/i, "discussioni"], [/messag/i, "messaggi"], [/record/i, "record online"]].map(function (x) { return "<span><b>" + esc(numOf(ST, x[0])) + "</b><small>" + x[1] + "</small></span>"; }).join("") + "</div>" +
-      '<div class="um-stato-wx">' + icon(sky.ic) + "<div><b>" + sky.t + "\xb0</b><span>" + esc(sky.n) + "</span></div><small>" + esc(ora.n.split(",")[0]) + "<i>" + esc(moon.n.toLowerCase()) + "</i></small></div>" +
-      '<p class="um-stato-velo"><i style="--lv:' + (V.lv * 10).toFixed(0) + '%"></i><span>Il Velo: <b>' + V.n.toLowerCase() + "</b>, " + V.lv.toFixed(1).replace(".", ",") + " braccia</span></p></div></div></section>" +
-      '<section class="um-partner"><header><span class="um-badge">Alleanze</span><h3>Forum partner</h3><a class="um-k" href="' + fHref("alleanze") + '">Chiedi l\'affiliazione ' + icon("right") + "</a></header><div class=\"um-partner-g\">" +
-      (C.banner.length ? C.banner.map(function (b) { return '<a href="' + esc(b.href || "#") + '" target="_blank" rel="noopener" title="' + esc(b.n) + '"><img src="' + esc(b.img) + '" alt="' + esc(b.n) + '" loading="lazy"></a>'; }).join("") : "") +
-      [0, 1, 2, 3, 4, 5].slice(C.banner.length).map(function () { return "<span>Il tuo banner qui</span>"; }).join("") + "</div></section>";
+    /* lo stato della citta': tre tavole come in Lilac & Gooseberries, e il Porto con le barche della versione di prima */
+    var recN = numOf(ST, /record/i), guests = 0, anon = 0;
+    ST.legend.forEach(function (l) { if (/visitat|ospit/i.test(l[1])) guests = num(l[0]); if (/anonim/i.test(l[1])) anon = num(l[0]); });
+    var boats = ST.online.map(function (u, i) {
+      return '<a class="um-boat" href="' + esc(u.href) + '" style="--d:' + (i * 0.7 % 3.5).toFixed(2) + "s;--x:" + (6 + (i * 23) % 80) + '%">' + BARCA + "<span>" + esc(u.n) + "</span></a>";
+    }).join("");
+    var stato = '<section class="um-f3" id="um-s' + (++n) + '" aria-label="Lo stato della citt\xe0">' +
+      '<div class="um-f3a"><span class="um-f3-map">' + CASCATE + "</span><div>" +
+      '<p class="um-k"><b>\u25a0</b> Lo stato della citt\xe0</p>' +
+      '<p class="um-f3-st"><b data-um-pg>\u2026</b> personaggi a Cascadia \xb7 ' + esc(moon.n.toLowerCase()) + "</p>" +
+      '<p class="um-f3-on"><b>' + esc(numOf(ST, /utent|iscritt/i)) + "</b> iscritti \xb7 <b>" + esc(numOf(ST, /discuss/i)) + "</b> discussioni \xb7 <b>" + esc(numOf(ST, /messag/i)) + "</b> messaggi</p>" +
+      '<div class="um-f3-wx">' + icon(sky.ic) + "<div><b>" + sky.t + "\xb0</b><span>" + esc(sky.n) + "</span></div><small>" + esc(st.n) + "<i>" + esc(ora.n.split(",")[0]) + "</i></small></div>" +
+      '<p class="um-f3-road um-road-' + (V.lv < 3 ? 0 : V.lv < 5 ? 1 : V.lv < 7.5 ? 2 : 3) + '"><i></i><span>Il Velo \xe8 ' + esc(V.n.toLowerCase()) + ": " + esc(V.t.replace(/^[^:]*:\s*/, "")) + "</span></p></div></div>" +
+      '<div class="um-f3b um-porto"><p class="um-k"><b>\u25a0</b> Il Porto d\'Argento <i>\xb7</i> in acqua adesso</p>' +
+      '<div class="um-sea"><i class="um-sea-w"></i><i class="um-sea-w"></i>' + (boats || '<span class="um-sea-0">Nessuna vela, per ora.</span>') + "</div>" +
+      '<p class="um-porto-n">' + (guests === 1 ? "Una barca senza bandiera" : guests ? guests + " barche senza bandiera" : "Nessuna barca senza bandiera") + (anon ? " \xb7 " + (anon === 1 ? "una passa" : anon + " passano") + " in silenzio" : "") + "</p>" +
+      '<div class="um-porto-f">' + (ST.last ? '<span><small>l\'ultimo arrivato al porto</small><a href="' + esc(ST.last.href) + '">' + esc(ST.last.n) + "</a></span>" : "") +
+      (recN && recN !== "0" ? "<span><small>la piena pi\xf9 alta</small><b>" + esc(recN) + " in acqua</b></span>" : "") + "</div></div>" +
+      '<a class="um-f3c" href="' + fHref("attesa") + '">' + emblem("um-f3-emb") + '<span class="um-f3-dest"><b>Scegli la tua riva.</b><b>Scrivi il tuo canto.</b>' + stave("um-f3-st2") + "<em>Lo Schedario " + icon("right") + "</em></span></a></section>";
 
     home.innerHTML = hero + strip + '<div class="um-col">' + out + stato + "</div>";
     var cont = $(".container");
@@ -1204,14 +1235,13 @@
     /* il registro: volti, origini e l'ultimo personaggio, dalle schede approvate */
     registry().then(function (reg) {
       var la = $('.um-sch-list a[href$="f=' + S.libro + '"] span', home); if (la && reg.list.length) la.textContent = reg.list.length;
-      var pg = $("[data-um-pg]", home); if (pg) pg.textContent = reg.list.length;
+      $$("[data-um-pg]", home).forEach(function (pg) { pg.textContent = reg.list.length; });
       var cnt = {};
       reg.list.forEach(function (x) { var t = norm(x.desc + " " + x.title), p = PATRIE.filter(function (k) { return k.re.test(t); })[0]; if (p) cnt[p.k] = (cnt[p.k] || 0) + 1; });
       var abit = Object.keys(cnt).length, stt = $("[data-um-reg]", home), mx = 0;
       Object.keys(cnt).forEach(function (k) { mx = Math.max(mx, cnt[k]); });
       if (stt) stt.innerHTML = "<b>" + reg.list.length + "</b> " + (reg.list.length === 1 ? "personaggio sigillato" : "personaggi sigillati") + " / <b>" + abit + "</b> " + (abit === 1 ? "origine" : "origini") + " / <b>" + (stt.getAttribute("data-wait") || 0) + "</b> in revisione";
       $$(".um-cgi", home).forEach(function (a) { var v = cnt[a.getAttribute("data-pk")]; if (v) { a.classList.add("on"); $("i", a).textContent = v; } });
-      $$("[data-um-bars] .um-obar", home).forEach(function (b) { var v = cnt[b.getAttribute("data-pk")] || 0; $("em", b).textContent = v; $("i b", b).style.width = (mx ? Math.round(v / mx * 100) : 0) + "%"; b.classList.toggle("on", v > 0); });
       var last = reg.list.slice().sort(function (a, b) { return +b.tid - +a.tid; }).slice(0, 4);
       var vv = $("[data-um-volti]", home); if (vv) vv.textContent = reg.list.length + (reg.list.length === 1 ? " volto" : " volti");
       return Promise.all(last.map(function (x) { return sheet(x.tid); })).then(function (cs) {
@@ -1222,8 +1252,6 @@
         }).join("");
         var k = cs.filter(Boolean).length;
         if (wall) wall.innerHTML = html + [0, 1, 2, 3].slice(k).map(function () { return '<span class="um-face um-face-0"><i></i><b>Il prossimo volto</b><small>ancora sulla corrente</small></span>'; }).join("");
-        var c0 = cs.filter(Boolean)[0], box = $("[data-um-lastpg]", home);
-        if (c0 && box) { var p0 = patriaOf(c0); box.innerHTML = '<p class="um-k">' + icon("star") + ' L\'ultimo personaggio</p><a class="um-stato-card" href="/?t=' + c0.tid + '" style="--c:' + charCol(c0) + '"><span>' + (c0.ritratto ? '<img src="' + esc(c0.ritratto) + '" alt="" loading="lazy">' : "") + "</span><div><b>" + esc(c0.nome) + "</b><small>" + esc([c0.popolo, p0 ? p0.n : c0.origine].filter(Boolean).join(" \xb7 ")) + "</small>" + (c0.giocatore ? "<em>interpretato da " + esc(c0.giocatore) + "</em>" : "") + "</div></a>"; }
       });
     }).catch(function () {});
   }
@@ -1922,18 +1950,312 @@
     H.classList.add("um-book-on");
   }
   function closeBook() { H.classList.remove("um-book-on"); }
+  /* ======================================================================
+     LE ALTRE PAGINE (dal motore di Lilac & Gooseberries, con l'acqua di Cascadia): la testata per le pagine di ForumFree
+     (profilo, iscritti, chi c'e', messaggi, ricerca, scrivi, account), il profilo come nelle Cronache, gli iscritti come schede,
+     i menu della barra in alto che si aprono in un pannello, i forum alleati e i titoli di coda
+     ====================================================================== */
+  var PAGE = {
+    profile: ["Il profilo", "chi vive sull'acqua", "profile"],
+    members: ["Gli iscritti", "tutte le voci del coro", "members"],
+    online: ["Chi \xe8 sull'acqua", "gli utenti collegati adesso", "online"],
+    msg: ["La corrispondenza", "lettere che viaggiano sull'acqua", "msg"],
+    search: ["La ricerca", "nei messaggi, nelle discussioni, nei nomi", "search"],
+    post: ["Scrivi", "una discussione nuova o una risposta", "send"],
+    usercp: ["Il mio account", "impostazioni, avatar, firma", "usercp"],
+    notifications: ["Le notifiche", "quello che la corrente ha portato mentre eri via", "msg"],
+    stats: ["Le statistiche", "i numeri della citt\xe0", "members"],
+    help: ["La guida", "come funziona ForumFree", "search"],
+    boardrules: ["Il regolamento", "le leggi delle due rive", "search"]
+  };
+  function pageBand() {
+    if ($(".um-pros, .um-th") || H.classList.contains("um-p-home")) return;
+    var act = (param("act") || "").toLowerCase(), k = act === "usercp" ? "usercp" : /notific/.test(act) ? "notifications" : act;
+    var cont = $(".container");
+    if (!cont || !act || /^(login|reg|lostpass)/.test(act)) return;
+    var info = PAGE[k], mt = $(".container .mtitle");
+    var title = info ? info[0] : mt ? mt.textContent.trim() : d.title.split(" - ")[0];
+    var sub = info ? info[1] : "";
+    var f = param("f"), s = f ? secOf(f) : null;
+    if (k === "post" && s) { title = /CODE=0?2\b/i.test(location.search) ? "Rispondi" : "Scrivi"; sub = s.n; }
+    if (k === "profile") { var nk = $(".profile .nick"); sub = nk ? "di " + nk.textContent.trim() + ", sull'acqua di Cascadia" : sub; }
+    var img = s ? s.img : CASCADIA.img, v = info ? CANTI[info[2]] : CANTI.topic;
+    var band = el("section", "um-pros um-pros-page", '<div class="um-pros-img" style="--img:url(\'' + img + '\')"></div>' +
+      '<div class="um-pros-t"><p class="um-crumbs"><a href="/">Cascadia</a>' + (s ? '<i>\u25c6</i><a href="' + fHref(s.k) + '">' + esc(s.n) + "</a>" : "") + "<i>\u25c6</i><b>" + esc(info ? info[0] : title) + "</b></p>" +
+      "<h1>" + esc(title) + "</h1>" + (sub ? '<p class="um-pros-p">' + esc(sub) + "</p>" : "") + verso(v, "um-pros-v") + "</div>" + stave("um-pros-st"));
+    if (s && s.col) band.style.setProperty("--c", s.col);
+    var nav = $(".container > ul.nav");
+    cont.insertBefore(band, nav ? nav.nextSibling : cont.firstChild);
+    if (nav) nav.classList.add("um-nav-ff");
+    if (s && s.luogo) fxOn(band, fxOf(s.luogo, new Date()), 0.6);
+    else fxOn(band, "spray", 0.5);
+    H.classList.add("um-p-page", "um-p-" + (k || "x"));
+  }
+
+  /* ---------- il profilo, come nelle Cronache: testata, ritratto, personaggio, schede a linguette ---------- */
+  function profilePage() {
+    if (d.body.id !== "profile") return;
+    var pr = $(".profile");
+    if (!pr || $(".um-prof")) return;
+    var mid = param("MID") || "";
+    var nick = (($(".nick", pr) || {}).textContent || "").trim();
+    var stEl = $(".u_status dd", pr), st = stEl ? stEl.textContent.replace(/[*]/g, "").trim() : "";
+    var on = /online|\u2714/i.test(st + " " + (stEl ? stEl.innerHTML : "")) && !/offline/i.test(st);
+    var grp = (($(".profile-group dd", pr) || {}).textContent || "").trim();
+    if (/^(utente|member)/i.test(grp)) grp = "Cittadino";
+    var av = $(".left .avatar img", pr) || $(".left img", pr), mpA = $(".profile-mp dd a", pr), postsA = $("a.member_posts", pr);
+    var u = me(), editA = u && String(u.id) === String(mid) ? $('a[href*="act=UserCP"][href*="CODE=01"], a[href*="CODE=01"]') : null;
+    var SKIP = /profile-(title|www|location|interests|credits)/;
+    var FI = { group: "shield", gender: "user", lang: "text", posts: "quill", joined: "calendar", lastaction: "clock", favs: "heart", lastforum: "eye", search: "scroll", mp: "mail", email: "mail", contacts: "users", scripts: "gear" };
+    function btn(a, ic, t) { return a ? '<a class="um-prof-btn" href="' + esc(a.getAttribute("href")) + '">' + icon(ic) + "<span>" + t + "</span></a>" : ""; }
+    function facts(list) {
+      var box = el("div", "um-prof-facts", "");
+      list.forEach(function (dl) {
+        if (!dl || !dl.className || SKIP.test(dl.className)) return;
+        var dt = $("dt", dl), dd = $("dd", dl), k = (dl.className.match(/profile-([a-z]+)/) || [])[1];
+        if (!dd) return;
+        var f = el("div", "um-prof-fact", icon(FI[k] || "drop") + "<span>" + esc(((dt || {}).textContent || "Discussioni").replace(/:\s*$/, "").trim()) + "</span><b></b>"), b = $("b", f);
+        while (dd.firstChild) b.appendChild(dd.firstChild);
+        if (k === "group" && /^(utente|member)$/i.test(b.textContent.trim())) b.textContent = "Cittadino";
+        if (k === "posts") b.textContent = b.textContent.replace(/\s*[(][\s\S]*/, "");
+        if (!b.textContent.trim() && !$("img", b)) b.textContent = "-";
+        box.appendChild(f);
+      });
+      return box;
+    }
+    function dls(id) { var li = $("#" + id, pr); return li ? $$(":scope > dl", li) : []; }
+    var t1 = dls("tab1"), t2 = dls("tab2"), t3 = dls("tab3");
+    var main = t1.concat(t2.filter(function (x) { return /profile-(posts|joined|lastaction)/.test(x.className); }));
+    var rest = t2.filter(function (x) { return main.indexOf(x) < 0; });
+    var joined = (($(".profile-joined dd", pr) || {}).textContent || "").split(",")[0].trim();
+    var root = el("section", "um-prof",
+      '<header class="um-prof-hero"><span class="um-prof-wm" aria-hidden="true">' + emblem() + '</span><div class="um-prof-who"><span class="um-prof-chip">Profilo</span><h2 class="um-prof-name">' + esc(nick) + "</h2>" +
+      '<p class="um-prof-sub"><span' + (on ? ' class="is-on"' : "") + "><i></i>" + (on ? "Sull'acqua adesso" : "Lontano dai ponti") + "</span>" + (grp ? "<span><b>" + esc(grp) + "</b></span>" : "") + (joined ? "<span>In citt\xe0 dal " + esc(joined) + "</span>" : "") + "</p></div>" +
+      '<nav class="um-prof-acts">' + btn(mpA, "mail", "Lettera") + btn(postsA, "quill", "Messaggi") + btn(editA, "edit", "Modifica") + "</nav></header>" +
+      '<div class="um-prof-body"><aside class="um-prof-side"><figure class="um-prof-pic">' + (av ? '<img src="' + esc(av.getAttribute("src")) + '" alt="">' : "") + "</figure>" +
+      '<div class="um-prof-plate"><i>' + emblem() + "</i><b>" + esc(grp || "Cittadino") + "</b><small>Gruppo</small></div>" + verso(CANTI.profile, "um-prof-v") + "</aside>" +
+      '<div class="um-prof-main"><div class="um-prof-char is-none"><span><small>Personaggio</small><b>Nessuna scheda sigillata</b></span></div><nav class="um-prof-tabs">' +
+      ["Generale", "Statistiche", "Contatti", "Firma", "Tracker"].map(function (x, i) { return '<button type="button"' + (i ? "" : ' class="is-on"') + ">" + x + "</button>"; }).join("") + "</nav></div></div>");
+    var mainEl = $(".um-prof-main", root), panes = [];
+    function pane(kid) { var p = el("div", "um-prof-pane" + (panes.length ? "" : " is-on"), ""); if (kid) p.appendChild(kid); mainEl.appendChild(p); panes.push(p); return p; }
+    pane(facts(main));
+    pane(facts(rest));
+    pane(facts(t3));
+    var sig = $("#tab4", pr), q = el("div", "um-prof-sig", "");
+    if (sig) while (sig.firstChild) q.appendChild(sig.firstChild);
+    pane(q.textContent.trim() || $("img", q) ? q : el("p", "um-prof-empty", "Nessuna firma."));
+    var tw = pane(null), tb = $(".um-prof-tabs button:last-child", root);
+    function mvTr() { var tr = $("#tab102", pr); if (!tr) return false; tr.className = ""; tr.style.display = "block"; tw.appendChild(tr); tb.style.display = ""; return true; }
+    if (!mvTr()) {
+      tb.style.display = "none";
+      try { var mo = new MutationObserver(function () { if (mvTr()) mo.disconnect(); }); mo.observe(pr, { childList: true, subtree: true }); } catch (e) {}
+    }
+    $$(".um-prof-tabs button", root).forEach(function (b, i) {
+      b.addEventListener("click", function () {
+        $$(".um-prof-tabs button", root).forEach(function (x, j) { x.classList.toggle("is-on", i === j); });
+        panes.forEach(function (p, j) { p.classList.toggle("is-on", i === j); });
+      });
+    });
+    pr.parentNode.insertBefore(root, pr);
+    pr.style.display = "none";
+    /* il personaggio: le schede approvate di questo giocatore */
+    registry().then(function (reg) {
+      var mine = reg.byUser[mid] || reg.byNick[norm(nick)] || [];
+      if (!mine.length) {
+        if (editA) $(".um-prof-char", root).insertAdjacentHTML("beforeend", '<a class="um-prof-btn" href="' + fHref("attesa") + '">' + icon("quill") + "<span>Scrivi la scheda</span></a>");
+        return null;
+      }
+      return Promise.all(mine.slice(0, 4).map(function (x) { return sheet(x.tid); }));
+    }).then(function (cs) {
+      if (!cs) return;
+      cs = cs.filter(Boolean);
+      if (!cs.length) return;
+      var c = cs[0], p = patriaOf(c);
+      root.style.setProperty("--c", charCol(c));
+      $(".um-prof-plate", root).innerHTML = "<i>" + (p ? icon(MAT[p.m].ic) : emblem()) + "</i><b>" + esc(p ? p.n : "Senza origine") + "</b><small>" + esc(popName(c) || grp) + "</small>";
+      var html = cs.map(function (x) {
+        var px = patriaOf(x);
+        return '<a class="um-prof-char" href="/?t=' + x.tid + '" style="--c:' + charCol(x) + '">' + (x.ritratto ? '<img src="' + esc(x.ritratto) + '" alt="">' : "") +
+          "<span><small>Personaggio</small><b>" + esc(x.nome) + "</b><em>" + esc([x.titolo || popName(x), px ? px.n : ""].filter(Boolean).join(" \xb7 ")) + "</em></span>" + icon("right") + "</a>";
+      }).join("");
+      var slot = $(".um-prof-char", root), wrap = el("div", "um-prof-chars", html);
+      slot.parentNode.replaceChild(wrap, slot);
+    }).catch(function () {});
+  }
+
+  /* ---------- gli iscritti come schede, con il personaggio ---------- */
+  function membersPage() {
+    if (d.body.id !== "members") return;
+    var ol = $(".members ol.big_list");
+    if (!ol || ol.classList.contains("um-mem")) return;
+    ol.classList.add("um-mem");
+    var rows = $$(":scope > li", ol);
+    registry().then(function (reg) {
+      rows.forEach(function (li) {
+        var m = li.className.match(/box_m(\d+)/), id = m ? m[1] : "", nk = $(".nick a", li);
+        var mine = (id && reg.byUser[id]) || (nk && reg.byNick[norm(nk.textContent)]) || [];
+        if (!mine.length || $(".um-mem-ch", li)) return;
+        sheet(mine[0].tid).then(function (c) {
+          if (!c) return;
+          var p = patriaOf(c), bb = $(".bb", li);
+          li.style.setProperty("--c", charCol(c));
+          (bb || li).insertAdjacentHTML("beforeend", '<a class="um-mem-ch" href="/?t=' + c.tid + '">' + (c.ritratto ? '<img src="' + esc(c.ritratto) + '" alt="">' : "") + "<span><small>Gioca come</small><b>" + esc(c.nome) + "</b><em>" + esc(p ? p.n : popName(c)) + "</em></span></a>");
+        }).catch(function () {});
+      });
+    }).catch(function () {});
+  }
+
+  /* ---------- il messenger: le lettere come schede, con il ritratto di chi scrive ---------- */
+  function msgPage() {
+    if (d.body.id !== "msg") return;
+    H.classList.add("um-p-msg");
+    $$(".cp li.row-mp, .msg li.row-mp").forEach(function (li) {
+      if (li.classList.contains("um-letter")) return;
+      li.classList.add("um-letter");
+      var aa = $(".aa", li);
+      if (aa && !$(".um-i", aa)) aa.insertAdjacentHTML("afterbegin", icon(/\bon\b/.test(li.className) ? "mail" : "drop"));
+    });
+  }
+
+  /* ---------- la barra in alto: i menu si aprono con un clic, in un pannello ---------- */
+  var PNAME = { account: "Il mio account", msg: "La corrispondenza", disc: "Discussioni", admin: "Amministrazione", mod: "Moderazione", notif: "Le notifiche" };
+  var PKI = { account: "user", msg: "mail", disc: "scroll", admin: "key", mod: "seal", notif: "bell" };
+  var PW = [
+    [/esci|logout/, "out"], [/password/, "key"], [/avatar|album|logo|immagin|emotic/, "img"], [/upload/, "up"],
+    [/firma|modifica (profilo|titolo|nome)|modifica$/, "edit"], [/profilo|utente|convalida/, "user"],
+    [/impostaz|opzion|colori|skin|codice|script|grafica|tabs|men[u\xf9]/, "gear"], [/email|newsletter|messagg|invia|rubrica|messenger/, "mail"],
+    [/notific/, "bell"], [/attive|popolari/, "flame"], [/cartell|archivi/, "folder"], [/chiudi|apri discus|blocca/, "lock"],
+    [/rilievo|annuncio|importante/, "pin"], [/spost|trasferisc|unisci|dividi/, "arrow"], [/elimin|cancell|ban\b/, "trash"],
+    [/gruppi|staff|utenti|membri|livelli/, "users"], [/cerca|search/, "search"], [/online/, "eye"], [/preferit|top /, "star"],
+    [/forumfree|crea il tuo|mobile|app|blog|forum/, "globe"], [/lette|approva/, "check"], [/discussion|post|iscrizion|sezion/, "scroll"],
+    [/pagine|wiki|guida|aiuto|categorie|regolam/, "book"], [/note|blocco/, "quill"]
+  ];
+  function pico(label) {
+    var f = norm(label);
+    for (var i = 0; i < PW.length; i++) if (PW[i][0].test(f)) return icon(PW[i][1]);
+    return icon("drop");
+  }
+  var POP = null, PLAST = null;
+  function closePop() {
+    if (!POP) return;
+    var p = POP;
+    p.classList.remove("is-open");
+    H.classList.remove("um-pop-on");
+    setTimeout(function () { if (p.parentNode && !p.classList.contains("is-open")) p.parentNode.removeChild(p); }, 220);
+    POP = null;
+    if (PLAST && PLAST.focus) PLAST.focus();
+  }
+  function kindOf(li) {
+    var a = $(":scope > a", li);
+    if (!a) return "";
+    if (li.classList.contains("um-li-me")) return "account";
+    var t = norm((a.getAttribute("title") || "") + " " + a.textContent);
+    if (/messenger/.test(t)) return "msg";
+    if (/amministraz/.test(t)) return "admin";
+    if (/moderaz/.test(t)) return "mod";
+    if (/discussioni/.test(t)) return "disc";
+    if (/notific/.test(t)) return "notif";
+    return "";
+  }
+  function openPop(li, kind, trigger) {
+    closePop();
+    var ul = $(":scope > ul", li), top = $(":scope > a", li);
+    if (!ul) return;
+    var groups = [{ h: "", items: [] }], links = [];
+    function add(a, label) {
+      links.push(a);
+      var href = a.getAttribute("href") || "#";
+      groups[groups.length - 1].items.push('<a class="um-pop-i" href="' + esc(/^javascript:/i.test(href) ? "#" : href) + '"' + (a.target ? ' target="' + esc(a.target) + '" rel="noopener"' : "") +
+        ' data-i="' + (links.length - 1) + '"><i>' + pico(label) + "</i><span>" + esc(label) + "</span></a>");
+    }
+    var th = top && (top.getAttribute("href") || "");
+    if (th && !/^(#|javascript:)/i.test(th) && (kind === "account" || kind === "msg")) add(top, kind === "account" ? "Il mio profilo" : "Apri la corrispondenza");
+    $$(":scope > li", ul).forEach(function (x) {
+      var sub = $(":scope > ul", x), a = $(":scope > a", x), label = (a ? a.textContent : x.textContent).trim().replace(/\s+/g, " ");
+      if (sub) {
+        groups.push({ h: label, items: [] });
+        $$("a", sub).forEach(function (s) { var tx = s.textContent.trim(); if (tx) add(s, tx); });
+        groups.push({ h: "", items: [] });
+        return;
+      }
+      if (a && label) { add(a, label); return; }
+      if (label) groups.push({ h: label, items: [] });
+      else if (groups[groups.length - 1].items.length) groups.push({ h: "", items: [] });
+    });
+    var u = me(), who = kind === "account" && u ? u.nick : PNAME[kind];
+    var pic = kind === "account" ? $(".um-me-pic img", top) || $(".avatar img", top) : null, plays = kind === "account" ? $(".um-me-t", top) : null;
+    var h = '<div class="um-pop-bg" data-x="1"></div><div class="um-pop-card" role="dialog" aria-modal="true" aria-labelledby="um-pop-t"><span class="um-pop-ghost" aria-hidden="true">' + emblem() + "</span>" + stave("um-pop-st") +
+      '<header class="um-pop-h">' + (pic ? '<span class="um-pop-ava"><img src="' + esc(pic.getAttribute("src")) + '" alt=""></span>' : '<span class="um-pop-seal">' + icon(PKI[kind] || "drop") + "</span>") +
+      '<div class="um-pop-tt"><small>Cascadia \xb7 ' + esc(PNAME[kind] || "") + '</small><h2 id="um-pop-t">' + esc(who || "") + "</h2>" +
+      (plays && $("b", plays) && $("small", plays) && /gioca/i.test($("small", plays).textContent) ? "<p>Gioca come <b>" + esc($("b", plays).textContent) + "</b></p>" : "") +
+      '</div><button type="button" class="um-pop-x" data-x="1" aria-label="Chiudi">' + icon("x") + '</button></header><div class="um-pop-body">';
+    groups.forEach(function (g) { if (g.items.length) h += '<section class="um-pop-g">' + (g.h ? "<h3>" + esc(g.h) + "</h3>" : "") + '<div class="um-pop-grid">' + g.items.join("") + "</div></section>"; });
+    h += "</div></div>";
+    var p = el("div", "um-pop um-pop-" + kind, h);
+    d.body.appendChild(p);
+    POP = p;
+    PLAST = trigger;
+    H.classList.add("um-pop-on");
+    p.addEventListener("click", function (e) {
+      if (e.target.closest("[data-x]")) { e.preventDefault(); closePop(); return; }
+      var it = e.target.closest(".um-pop-i");
+      if (!it) return;
+      var orig = links[+it.getAttribute("data-i")];
+      if (!orig) return;
+      var hr = orig.getAttribute("href") || "", special = !hr || /^(#|javascript:)/i.test(hr) || orig.getAttribute("onclick");
+      if (special) { e.preventDefault(); closePop(); setTimeout(function () { orig.click(); }, 30); }
+    });
+    requestAnimationFrame(function () { p.classList.add("is-open"); var f = $(".um-pop-i", p); if (f) f.focus({ preventScroll: true }); });
+  }
+  function topMenus() {
+    $$(".menuwrap.um-mw li.menu").forEach(function (li) {
+      if (li.getAttribute("data-um-m")) return;
+      var kind = kindOf(li), top = $(":scope > a", li);
+      if (!kind || !top || !$(":scope > ul", li)) return;
+      li.setAttribute("data-um-m", kind);
+      li.classList.add("um-m");
+      top.setAttribute("aria-haspopup", "dialog");
+      if (!top.getAttribute("title")) top.setAttribute("title", PNAME[kind]);
+      top.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); openPop(li, kind, top); }, true);
+    });
+    d.addEventListener("keydown", function (e) { if (e.key === "Escape") closePop(); });
+  }
+
+  /* ---------- in fondo: i forum alleati e i titoli di coda (come in Oltre la Foschia e in Lilac & Gooseberries) ---------- */
+  function partners() {
+    if ($("#um-partners") || d.body.classList.contains("guest") || !me()) return;
+    var cont = $(".container");
+    if (!cont) return;
+    var list = PARTNERS.slice();
+    $$("#um-cfg [data-banner]").forEach(function (n) { var p = n.getAttribute("data-banner").split("|"); if (p[0]) list.push({ banner: p[0], link: p[1] || "", nome: p[2] || "" }); });
+    list = list.filter(function (p) { return p && p.link; });
+    var cells = list.map(function (p) {
+      return '<a class="um-pt" href="' + esc(p.link) + '" target="_blank" rel="noopener" title="' + esc(p.nome || "") + '">' + (p.banner ? '<img src="' + esc(p.banner) + '" alt="' + esc(p.nome || "Forum alleato") + '" loading="lazy">' : "<span>" + esc(p.nome || p.link) + "</span>") + "</a>";
+    }).join("");
+    for (var i = list.length; i < 6; i++) cells += '<a class="um-pt um-pt-0" href="' + fHref("alleanze") + '"><span>Il tuo banner qui</span></a>';
+    var sec = el("section", "um-partners", '<div class="um-pt-h"><span class="um-k"><b>\u25a0</b> Alleanze</span><h3>Forum alleati</h3>' + verso(CANTI.alleanze, "um-pt-v") + '<a href="' + fHref("alleanze") + '">Chiedi l\'alleanza ' + icon("right") + '</a></div><div class="um-pt-g">' + cells + "</div>");
+    sec.id = "um-partners";
+    var home = $("#um-home .um-col");
+    (home || cont).appendChild(sec);
+  }
+  function credits() {
+    if ($("#um-cred")) return;
+    var dt = DETTI[Math.floor(seeded(new Date().toDateString())() * DETTI.length)];
+    var c = el("section", "um-cred",
+      stave("um-cred-st") + '<p class="um-cred-name" aria-hidden="true">Cascadia</p>' +
+      '<p class="um-cred-q">\xab' + esc(dt[0]) + "\xbb <i>" + esc(dt[1]) + "</i></p>" +
+      '<div class="um-cred-row"><p>Skin e codice di <b>Skylark</b> per <span>Cascadia</span></p>' +
+      "<p>" + emblem("um-cred-emb") + "La citt\xe0 delle cento cascate \xb7 anno " + annoDi() + " del Patto<br>gdr play by forum \xb7 mondo, nomi e storie originali</p>" +
+      '<p>Foto Unsplash \xb7 caratteri Google Fonts<br>stessa impaginazione di <i>Oltre la Foschia</i> <button type="button" class="um-theme"></button></p></div>');
+    c.id = "um-cred";
+    var f = $(".footer"), ad = $("#ffAdStart, .container.skin_tbl_width");
+    var at = f || null;
+    if (at) at.parentNode.insertBefore(c, ad && ad.compareDocumentPosition(at) & 4 ? ad : at); else d.body.appendChild(c);
+  }
 
   /* ======================================================================
      AVVIO
      ====================================================================== */
-  function footer() {
-    var f = $(".footer");
-    var dt = DETTI[Math.floor(seeded(new Date().toDateString())() * DETTI.length)];
-    var credit = el("div", "um-foot", stave("um-foot-st") + emblem() + '<p><b>Cascadia</b> \xb7 la citt\xe0 delle cento cascate, anno ' + annoDi() + " del Patto</p>" +
-      '<p class="um-foot-q">\xab' + esc(dt[0]) + "\xbb <i>" + esc(dt[1]) + "</i></p>" +
-      '<p class="um-foot-s">Gioco di ruolo play by forum con mondo, nomi e storie originali. Foto da Unsplash. Codice di Skylark.</p><button type="button" class="um-theme"></button>');
-    if (f) f.parentNode.insertBefore(credit, f); else d.body.appendChild(credit);
-  }
   /* le porte chiuse, per chi non e' ammesso: la stessa del riquadro di avvio */
   function gate() {
     H.classList.add("um-locked");
@@ -1950,9 +2272,8 @@
     try { if (localStorage.getItem("um:lite") === "1") H.classList.add("um-lite"); } catch (e) {}
     try { var an = $("#um-cfg [data-anno]"); if (an && +an.getAttribute("data-anno")) ANNO = +an.getAttribute("data-anno"); } catch (e) {}
     try { frame(); } catch (e) { if (W.console) console.warn("Cascadia: cornice", e); }
-    try { footer(); } catch (e) {}
     $$(".big_list > li[id^=f]").forEach(function (li) { var s = secOf(li.id.slice(1)); if (s && s.col) li.style.setProperty("--c", s.col); });
-    var run = [homePage, forumPage, topicPage];
+    var run = [homePage, forumPage, topicPage, profilePage, pageBand, membersPage, msgPage, topMenus, partners, credits];
     if (/[?&]act=Post/i.test(location.search) && isGame(param("f"))) run.push(function () { ventaglio(null); });
     run.forEach(function (fn) { try { fn(); } catch (e) { if (W.console) console.warn("Cascadia", e); } });
     theme();
